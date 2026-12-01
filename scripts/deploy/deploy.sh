@@ -25,6 +25,8 @@ release="$(date -u +%Y%m%dT%H%M%SZ)-${sha:0:12}"
 mkdir -p .artifacts
 archive=".artifacts/${release}.tar.gz"
 tar -czf "$archive" -C out .
+# Retention is housekeeping: a failure here is logged and never blocks the release.
+bash scripts/deploy/prune-release-archives.sh .artifacts 3 "$archive" || echo 'Warning: pruning old release archives failed.' >&2
 if [[ "$mode" == --dry-run ]]; then
     echo "Dry run complete: $archive. No remote operations performed."
     exit 0

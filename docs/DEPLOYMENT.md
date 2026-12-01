@@ -56,6 +56,12 @@ release.
 changes. It permits a dirty working tree for review and marks that fact in the
 release metadata. Dirty artifacts cannot pass the production live gate.
 
+Every run, including the dry run, keeps only the three newest release archives in the
+gitignored `.artifacts/` folder. Other entries there (previews, screenshots, generated images)
+are never removed automatically: `scripts/clean-artifacts.sh --dry-run` lists those older than
+14 days, and running it without `--dry-run` deletes them after you have checked the list
+(`--keep-ci-download` keeps `ci-download/` while a CI artifact deployment uses it).
+
 ## GitHub Actions
 
 The `CONTACT_ENDPOINT` and `GA_ID` repository variables supply public build
