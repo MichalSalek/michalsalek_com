@@ -7,10 +7,20 @@ import {portfolioRoutes} from '../src/content/portfolio.mjs';
 const base = (process.argv[2] ?? site.origin).replace(/\/$/, '');
 const local = JSON.parse(await readFile('out/release.json', 'utf8'));
 const expected = process.argv[3] ?? local.sha;
+const gatewayErrors = [502, 503, 504];
 async function request(path, options = {}) {
-    const response = await fetch(`${base}${path}`, {signal: AbortSignal.timeout(20000), ...options});
-    assert.equal(response.status, 200, `${path}: HTTP ${response.status}`);
-    return response;
+    // DECISION: A single gateway error between the CDN and the host says nothing about the release, so it gets two more
+    // attempts and a visible warning. A page that keeps failing, or answers any other status, still stops the release.
+    for (let attempt = 1; ; attempt++) {
+        const response = await fetch(`${base}${path}`, {signal: AbortSignal.timeout(20000), ...options});
+        if (gatewayErrors.includes(response.status) && attempt < 3) {
+            console.warn(`${path}: HTTP ${response.status}, attempt ${attempt} of 3 (cf-ray ${response.headers.get('cf-ray') ?? 'none'})`);
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            continue;
+        }
+        assert.equal(response.status, 200, `${path}: HTTP ${response.status}`);
+        return response;
+    }
 }
 const stamp = `?release=${expected}`;
 const live = await (await request(`/release.json${stamp}`, {cache: 'no-store'})).json();

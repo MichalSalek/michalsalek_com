@@ -35,7 +35,8 @@ illustration hashes. The live check compares every public HTML page and software
 illustration with the local build, and checks crawler
 access, static discovery files, old URL redirects and an actual HTTP 404. Both
 canonical URLs and an uncached release marker are checked. A cache must not hide
-an outdated release.
+an outdated release. A 502, 503 or 504 is retried twice with a warning in the log, because one
+gateway error is not evidence about the release; a repeated one stops it.
 
 Old releases are retained deliberately. Remove obsolete ones only after checking
 that neither `public_html` nor `previous` points to them. The original legacy
