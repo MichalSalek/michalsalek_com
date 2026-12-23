@@ -1,0 +1,10 @@
+import type {Locale, PagePath} from './site.mjs';
+export type BlogPath = `/blog/${string}/`;
+export type BlogPost = {slug: string; publishedAt: string; updatedAt: string; cover: string; contactTopic: string; projects: string[]} & Record<Locale, {title: string; description: string}>;
+export const blogPosts: BlogPost[];
+export const blogIndex: Record<Locale, {title: string; description: string}>;
+export const blogMessages: Record<Locale, {name: string; intro: string; contents: string; published: string; updated: string; minutes: string; project: string; next: string; all: string; related: string; feed: string}>;
+export function blogPath(post: Pick<BlogPost, 'slug'>): BlogPath;
+export function findBlogPost(path: PagePath | string): BlogPost | undefined;
+export function postsForProject(id: string): BlogPost[];
+export const blogRoutes: ('/blog/' | BlogPath)[];

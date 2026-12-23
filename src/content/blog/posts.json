@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "ai-shopping-assistant-without-invented-prices",
+    "publishedAt": "2026-12-23",
+    "updatedAt": "2026-12-23",
+    "cover": "demo-shop-assistant",
+    "contactTopic": "ai-assistant",
+    "projects": ["ai-shopping-assistant"],
+    "pl": {
+      "title": "Asystent AI w sklepie, który nie zmyśla cen",
+      "description": "Jak podzielić pracę między model językowy a kod sklepu, żeby ceny, sumy i koszyk zawsze pochodziły z katalogu. Przykład z działającego demo i publicznego kodu."
+    },
+    "en": {
+      "title": "An AI shopping assistant that does not invent prices",
+      "description": "How to split the work between a language model and shop code so that prices, totals and the cart always come from the catalogue. Based on a live demo with public code."
+    }
+  }
+]

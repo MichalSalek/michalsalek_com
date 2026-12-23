@@ -33,7 +33,7 @@ async function checkSequence(page: Page, vertical: boolean) {
 for (const locale of site.locales) {
     test(`${locale}: sitemap groups preserve every public destination exactly once`, async ({page}) => {
         await page.goto(localePath(locale, '/sitemap/'));
-        await expect(page.locator('.sitemap-groups section > h2')).toHaveCount(5);
+        await expect(page.locator('.sitemap-groups section > h2')).toHaveCount(6);
         const links = await page.locator('.sitemap-groups a').evaluateAll(elements => elements.map(element => element.getAttribute('href')));
         expect(links.sort()).toEqual(routes.map(path => localePath(locale, path)).sort());
     });

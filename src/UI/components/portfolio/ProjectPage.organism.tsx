@@ -1,5 +1,6 @@
 import Container from '@mui/material/Container';
 import type {ProjectPage as ProjectPageContent} from '@/src/content/load-page';
+import {blogMessages} from '@/src/content/blog.mjs';
 import {portfolioMessages} from '@/src/content/portfolio.mjs';
 import {keepShortWords} from '@/src/content/typography.mjs';
 import {useLocale} from '@/src/i18n/context';
@@ -54,6 +55,10 @@ export function ProjectPage({project, title}: {project: ProjectPageContent; titl
                 <li><AppLinkAtom href="/portfolio/">{labels.all}</AppLinkAtom></li>
                 <li><AppLinkAtom href={contactHref(locale, path, 'recruitment')} contactPlacement="project">{labels.recruitment}</AppLinkAtom></li>
             </ul>
+            {project.articles.length > 0 && <div className={styles.related}>
+                <p>{blogMessages[locale].related}</p>
+                <ul className={styles.links}>{project.articles.map(link => <li key={link.path}><AppLinkAtom href={link.path}>{link.title}</AppLinkAtom></li>)}</ul>
+            </div>}
             <div className={styles.related}>
                 <p>{labels.related}</p>
                 <ul className={styles.links}>{project.related.map(link => <li key={link.path}><AppLinkAtom href={link.path}>{link.title}</AppLinkAtom></li>)}</ul>

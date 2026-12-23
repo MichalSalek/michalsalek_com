@@ -37,7 +37,7 @@ for (const [path, hash] of Object.entries(local.assets)) {
     assert(response.headers.get('content-type')?.startsWith('image/'), `${path}: image content type`);
     assert.equal(createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex'), hash, `${path}: artwork differs from the built artifact`);
 }
-for (const path of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt', '/og-image.png']) await request(path);
+for (const path of ['/robots.txt', '/sitemap.xml', '/blog/feed.xml', '/pl/blog/feed.xml', '/llms.txt', '/llms-full.txt', '/og-image.png']) await request(path);
 for (const agent of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'ClaudeBot']) {
     for (const locale of site.locales) for (const path of ['/', ...portfolioRoutes]) {
         await request(localePath(locale, path), {headers: {'User-Agent': agent}});

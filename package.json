@@ -36,33 +36,34 @@
     "assets:preview": "npm run assets:catalog && serve assets/library --listen 4325"
   },
   "dependencies": {
+    "@emotion/cache": "11.14.0",
     "@emotion/react": "11.14.0",
+    "@emotion/server": "11.11.0",
     "@emotion/styled": "11.14.1",
     "@mui/icons-material": "9.5.0",
     "@mui/material": "9.5.0",
+    "@mui/material-nextjs": "9.5.0",
+    "marked": "18.4.4",
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "@emotion/cache": "11.14.0",
-    "@emotion/server": "11.11.0",
-    "@mui/material-nextjs": "9.5.0"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.64.1",
     "@types/node": "26.6.6",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "@typescript/native": "npm:typescript@7.0.2",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
-    "next-image-export-optimizer": "1.21.2",
     "fast-glob": "file:tooling/lint-glob",
-    "tinyglobby": "file:tooling/lint-glob",
-    "typescript": "npm:@typescript/typescript6@6.0.3",
-    "@playwright/test": "1.64.1",
-    "serve": "14.2.6",
+    "jsdom": "31.3.0",
     "lighthouse": "13.6.0",
-    "@typescript/native": "npm:typescript@7.0.2",
+    "next-image-export-optimizer": "1.21.2",
+    "serve": "14.2.6",
     "sharp": "0.35.5",
-    "jsdom": "31.3.0"
+    "tinyglobby": "file:tooling/lint-glob",
+    "typescript": "npm:@typescript/typescript6@6.0.3"
   },
   "overrides": {
     "@next/eslint-plugin-next@16.4.6": {

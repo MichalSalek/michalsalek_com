@@ -25,6 +25,7 @@ export const AppBarOrganism = () => {
             <AppLinkAtom className="brand-link" href="/"><CompanyNameAtom fullName/></AppLinkAtom>
             <div style={{flex: 1}}/>
             <AppLinkAtom className="portfolio-link" href="/portfolio/" aria-current={path.startsWith('/portfolio/') ? 'true' : undefined}>Portfolio</AppLinkAtom>
+            <AppLinkAtom className="portfolio-link blog-link" href="/blog/" aria-current={path.startsWith('/blog/') ? 'true' : undefined}>Blog</AppLinkAtom>
             <Link className="language-link" href={`${localePath(language, path)}${suffix}`} hrefLang={language} lang={language} aria-label={`${language.toUpperCase()}: ${messages.switchLanguage}`}><LanguageIcon fontSize="small"/><span>{language.toUpperCase()}</span></Link>
             <AppLinkAtom className="contact-link" href={contactHref(locale, path)} aria-label={messages.contact}><span>{messages.contact}</span><MailOutlineIcon/></AppLinkAtom>
         </Toolbar>

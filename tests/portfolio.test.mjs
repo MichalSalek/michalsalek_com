@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import sharp from 'sharp';
 import { owner, availability } from '../src/content/owner.mjs';
-import { portfolioProjects, openSourceProjects, portfolioMessages, sourceLink, portfolioIndex, portfolioPath, portfolioRoutes, findPortfolioProject, getPageMetadata, projectsForService } from '../src/content/portfolio.mjs';
+import { portfolioProjects, openSourceProjects, portfolioMessages, sourceLink, portfolioIndex, portfolioPath, portfolioRoutes, findPortfolioProject, projectsForService } from '../src/content/portfolio.mjs';
+import { getPageMetadata } from '../src/content/page-metadata.mjs';
 import { keepShortWords } from '../src/content/typography.mjs';
 import { routes, site, standardRoutes } from '../src/content/site.mjs';
 

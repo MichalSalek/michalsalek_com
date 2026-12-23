@@ -2,7 +2,10 @@ import {routes, relatedServices, type Locale, type PagePath} from './site.mjs';
 import type { Messages } from '@/src/i18n/context';
 import { readFile } from 'node:fs/promises';
 import type { VisualAsset } from './visuals.mjs';
-import {portfolioProjects, portfolioPath, findPortfolioProject, getPageMetadata, sourceLink, type PortfolioContent, type PortfolioProject, type ProjectKind, type ProjectLink} from './portfolio.mjs';
+import {portfolioProjects, portfolioPath, findPortfolioProject, sourceLink, type PortfolioContent, type PortfolioProject, type ProjectKind, type ProjectLink} from './portfolio.mjs';
+import {blogPath, blogPosts, findBlogPost, postsForProject} from './blog.mjs';
+import {renderArticle} from './markdown.mjs';
+import {getPageMetadata} from './page-metadata.mjs';
 import {keepShortWords} from './typography.mjs';
 import {compileEditorial, type EditorialDocument} from './editorial.mjs';
 
@@ -15,6 +18,12 @@ export type ProjectPage = Omit<PortfolioContent, 'decisions'> & {
     decisions: {title: string; text: string; code: {label: string; href: string}[]}[];
     related: {path: PagePath; title: string}[];
     next: {path: PagePath; title: string};
+    articles: {path: PagePath; title: string}[];
+};
+export type BlogEntry = {path: PagePath; title: string; description: string; publishedAt: string};
+export type BlogArticle = BlogEntry & {
+    slug: string; updatedAt: string; html: string; minutes: number; headings: {id: string; title: string}[];
+    projects: {path: PagePath; title: string}[]; next: {path: PagePath; title: string} | null;
 };
 export type SitePageProps = {
     locale: Locale;
@@ -30,13 +39,15 @@ export type SitePageProps = {
     navigation: {path: PagePath; title: string}[];
     portfolioCards: PortfolioCard[];
     project: ProjectPage | null;
+    blogEntries: BlogEntry[];
+    article: BlogArticle | null;
     editorial: EditorialDocument | null;
 };
 
 export async function loadPage(locale: Locale, path: PagePath): Promise<SitePageProps> {
     const dictionary = locale === 'pl' ? (await import('./pl.json')).default : (await import('./en.json')).default;
     const articles = locale === 'pl' ? (await import('./pl-articles.json')).default : (await import('./en-articles.json')).default;
-    const article = articles[path.slice(1, -1) as keyof typeof articles];
+    const serviceArticle = articles[path.slice(1, -1) as keyof typeof articles];
     const cards = path === '/' ? dictionary.cards.software : path === '/sound/' ? dictionary.cards.sound : [];
     const manifest = JSON.parse(await readFile('public/service-visuals/manifest.json', 'utf8')) as Record<Locale, Partial<Record<PagePath, {card: VisualAsset | null; hero: VisualAsset | null; share?: VisualAsset | null; article?: ArticleMedia[]}>>>;
     const artwork = manifest[locale][path]?.hero ?? null;
@@ -65,9 +76,22 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
             technologies: catalogueEntry.technologies, links: catalogueEntry.links, artwork: portfolioArtwork(catalogueEntry),
             decisions: content.decisions.map(({title, text, code = []}) => ({title: tidy(title), text: tidy(text), code: code.map(file => sourceLink(catalogueEntry, file))})),
             related: catalogueEntry.services.map(pageLink), next: {path: portfolioPath(following), title: tidy(following[locale].title)},
+            articles: postsForProject(catalogueEntry.id).map(post => ({path: blogPath(post), title: tidy(post[locale].title)})),
         };
     }
-    const sections = (article?.sections ?? []).map((section, index) => ({...section, media: (manifest[locale][path]?.article ?? []).filter(item => item.section === index)}));
+    const entry = (post: (typeof blogPosts)[number]): BlogEntry => ({path: blogPath(post), title: tidy(post[locale].title), description: tidy(post[locale].description), publishedAt: post.publishedAt});
+    const post = findBlogPost(path);
+    let article: BlogArticle | null = null;
+    if (post) {
+        const {html, headings, words} = renderArticle(locale, await readFile(`src/content/blog/${locale}/${post.slug}.md`, 'utf8'));
+        const following = blogPosts[(blogPosts.indexOf(post) + 1) % blogPosts.length];
+        article = {
+            ...entry(post), slug: post.slug, updatedAt: post.updatedAt, html, headings, minutes: Math.max(1, Math.round(words / 200)),
+            projects: post.projects.map(id => pageLink(portfolioPath(portfolioProjects.find(item => item.id === id)!))),
+            next: following === post ? null : {path: blogPath(following), title: tidy(following[locale].title)},
+        };
+    }
+    const sections = (serviceArticle?.sections ?? []).map((section, index) => ({...section, media: (manifest[locale][path]?.article ?? []).filter(item => item.section === index)}));
     const related = (relatedServices[path] ?? routes.filter(route => route.startsWith(path.startsWith('/sound/') ? '/sound/' : '/software/') && route !== path).slice(0, 2)).map(pageLink);
     const editorial = compileEditorial({locale, path, sections, intro: metadata.intro ?? [], related});
     if (!editorial && (path.startsWith('/software/') || /^\/sound\/.+\/$/.test(path))) throw new Error(`Missing individual editorial composition: ${path}`);
@@ -82,6 +106,8 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
         navigation: routes.map(pageLink),
         portfolioCards,
         project,
+        blogEntries: path === '/blog/' ? blogPosts.map(entry) : [],
+        article,
         editorial,
     };
 }

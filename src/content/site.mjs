@@ -1,3 +1,4 @@
+import {blogRoutes} from './blog.mjs';
 import {portfolioRoutes} from './portfolio.mjs';
 
 export const site = {
@@ -11,7 +12,7 @@ export const site = {
 
 // Public routes, sitemap, language links and export checks share this registry.
 export const standardRoutes = ['/', '/software/architecture/', '/software/backend/', '/software/frontend/', '/sound/', '/sound/studio/', '/sound/soundtracks/', '/contact/', '/sitemap/', '/software/ai-automation/', '/software/integrations/', '/software/custom-software/', '/software/websites/', '/software/automation/', '/software/reporting/', '/software/fullstack/'];
-export const routes = [...standardRoutes, ...portfolioRoutes];
+export const routes = [...standardRoutes, ...portfolioRoutes, ...blogRoutes];
 
 export const primaryServices = ['/software/ai-automation/', '/software/automation/', '/software/integrations/', '/software/websites/', '/software/custom-software/', '/software/reporting/'];
 export const servicesAnchor = 'services';
@@ -22,6 +23,7 @@ const sitemapSections = [
     {id: 'engineering', title: {pl: 'Zaplecze techniczne', en: 'Engineering'}, paths: routes.filter(path => path.startsWith('/software/') && !primaryServices.includes(path))},
     {id: 'sound', title: {pl: 'Dźwięk', en: 'Sound'}, paths: routes.filter(path => path.startsWith('/sound/'))},
     {id: 'portfolio', title: {pl: 'Portfolio', en: 'Portfolio'}, paths: routes.filter(path => path.startsWith('/portfolio/'))},
+    {id: 'blog', title: {pl: 'Blog', en: 'Blog'}, paths: blogRoutes},
 ];
 export const sitemapGroups = [...sitemapSections, {id: 'other', title: {pl: 'Pozostałe strony', en: 'Other pages'}, paths: routes.filter(path => !sitemapSections.some(section => section.paths.includes(path)))}];
 

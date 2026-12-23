@@ -1,5 +1,6 @@
 import {localePath, routes, site, type Locale, type PagePath} from '../../content/site.mjs';
 import {legacyContactTopics} from '../../content/contact-legacy-topics.mjs';
+import {findBlogPost} from '../../content/blog.mjs';
 import {findPortfolioProject, portfolioPath, portfolioProjects} from '../../content/portfolio.mjs';
 
 export const CONTACT_ANCHOR = 'project-contact';
@@ -24,7 +25,7 @@ export const contactTopics = {
 } as const;
 export type ContactTopic = keyof typeof contactTopics;
 export type ContactVariant = 'full' | 'compact';
-export type ContactPlacement = 'home' | 'service' | 'sound' | 'portfolio' | 'project' | 'contact' | 'header' | 'footer';
+export type ContactPlacement = 'home' | 'service' | 'sound' | 'portfolio' | 'project' | 'blog' | 'contact' | 'header' | 'footer';
 export type ContactContext = {topicId: ContactTopic; autoSubject: string; sourcePath: string; legacySubject?: string};
 const serviceTopics: Record<string, ContactTopic> = {
     'ai-automation': 'ai', automation: 'automation', integrations: 'integrations', websites: 'website',
@@ -36,10 +37,10 @@ export function isContactTopic(value: unknown): value is ContactTopic {
 }
 export function topicForPage(path: PagePath): ContactTopic {
     const parts = path.split('/').filter(Boolean);
-    const project = findPortfolioProject(path);
-    if (project) return isContactTopic(project.contactTopic) ? project.contactTopic : 'software';
+    const described = findPortfolioProject(path) ?? findBlogPost(path);
+    if (described) return isContactTopic(described.contactTopic) ? described.contactTopic : 'software';
     if (parts[1]) return isContactTopic(serviceTopics[parts[1]]) ? serviceTopics[parts[1]] : 'general';
-    return parts[0] === 'sound' ? 'sound' : path === '/' || path === '/portfolio/' ? 'software' : 'general';
+    return parts[0] === 'sound' ? 'sound' : path === '/' || path === '/portfolio/' || path === '/blog/' ? 'software' : 'general';
 }
 export function knownSource(value: unknown): string | null {
     if (typeof value !== 'string') return null;
@@ -64,7 +65,7 @@ export function contactHref(locale: Locale, path: PagePath, topic: ContactTopic 
     return path === '/contact/' && topic === 'general' ? '/contact/' : `/contact/?topic=${topic}&from=${encodeURIComponent(localePath(locale, path))}`;
 }
 export function contactPlacement(path: PagePath): ContactPlacement {
-    return path === '/' ? 'home' : path === '/portfolio/' ? 'portfolio' : path.startsWith('/portfolio/') ? 'project' : path === '/contact/' ? 'contact' : path === '/sound/' ? 'sound' : 'service';
+    return path === '/' ? 'home' : path === '/portfolio/' ? 'portfolio' : path.startsWith('/portfolio/') ? 'project' : path.startsWith('/blog/') ? 'blog' : path === '/contact/' ? 'contact' : path === '/sound/' ? 'sound' : 'service';
 }
 export function withContactSource(text: string, sourcePath: string): string {
     const suffix = `\n\n${site.origin}${knownSource(sourcePath) ?? '/'}`;

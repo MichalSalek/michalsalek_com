@@ -38,6 +38,7 @@ export const FooterPartial = () => {
             <div className={styles.bottom}>
                 <nav aria-label={locale === 'pl' ? 'Informacje o firmie' : 'Company information'}>
                     <AppLinkAtom href="/">{messages.breadcrumbHome}</AppLinkAtom>
+                    <AppLinkAtom href="/blog/">Blog</AppLinkAtom>
                     <AppLinkAtom href={contactHref(locale, currentPath)}>{messages.contact}</AppLinkAtom>
                     <AppLinkAtom href="/sitemap/">{messages.sitemap}</AppLinkAtom>
                 </nav>

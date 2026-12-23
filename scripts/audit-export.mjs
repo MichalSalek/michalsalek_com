@@ -6,6 +6,8 @@ import { createHash } from 'node:crypto';
 import { heroMedia } from '../src/content/media-plan.mjs';
 import sharp from 'sharp';
 import {findPortfolioProject, portfolioMessages, portfolioProjects, portfolioPath, sourceLink} from '../src/content/portfolio.mjs';
+import {blogPath, blogPosts, findBlogPost} from '../src/content/blog.mjs';
+import {articleSource} from '../src/content/markdown.mjs';
 import {availability, owner} from '../src/content/owner.mjs';
 import {editorialPlans} from '../src/content/editorial.mjs';
 import {explanationPlans, overviewExplanationPlans} from '../src/content/explanation-plans.mjs';
@@ -144,7 +146,25 @@ for (const locale of site.locales) {
             const published = [...project.links.map(link => link.href), ...content.decisions.flatMap(decision => (decision.code ?? []).map(file => sourceLink(project, file).href))];
             for (const href of published) assert.equal(links.filter(link => link === href).length, 1, `${label}: published project link ${href}`);
         }
-        if (path === '/portfolio/' || project) {
+        const post = findBlogPost(path);
+        if (post) {
+            const source = await readFile(`src/content/blog/${locale}/${post.slug}.md`, 'utf8');
+            const posting = json['@graph'].find(node => node['@type'] === 'BlogPosting');
+            assert.equal(posting?.headline, post[locale].title, `${label}: article schema`);
+            assert.deepEqual([posting.datePublished, posting.dateModified], [post.publishedAt, post.updatedAt], `${label}: article dates`);
+            assert(attr('meta[property="og:image"]', 'content').startsWith(`${site.origin}/service-visuals/`), `${label}: article preview image`);
+            assert(mirror.includes(articleSource(locale, source, site.origin)), `${label}: complete article in Markdown`);
+            const titles = [...source.matchAll(/^## (.+)$/gm)].map(match => match[1].trim());
+            assert.deepEqual(all('[data-blog-article] h2').map(heading => visible(heading.textContent)), titles.map(visible), `${label}: article sections`);
+            assert.equal(all('[data-blog-article] nav a').length, titles.length, `${label}: article contents`);
+        }
+        if (path === '/blog/') assert.deepEqual(all('main article h2 a').map(link => link.getAttribute('href')), blogPosts.map(item => localePath(locale, blogPath(item))), `${label}: every article listed`);
+        if (path.startsWith('/blog/')) assert.equal(attr('link[type="application/rss+xml"]', 'href'), `${pageUrl(locale, '/blog/')}feed.xml`, `${label}: feed link`);
+        for (const anchor of all('main a[href^="#"]')) assert.equal(all(`[id="${anchor.getAttribute('href').slice(1)}"]`).length, 1, `${label}: working page anchor`);
+        const updated = (project ?? post)?.updatedAt;
+        const entry = sitemap.split('\n').find(line => line.startsWith(`<url><loc>${pageUrl(locale, path)}</loc>`));
+        if (updated) assert(entry.includes(`<lastmod>${updated}</lastmod>`), `${label}: update date in the sitemap`);
+        {
             const person = json['@graph'].find(node => node['@type'] === 'Person');
             assert.deepEqual(person?.sameAs, Object.values(owner.links), `${label}: author profiles`);
         }
@@ -167,7 +187,12 @@ const notFound = parse(await readFile('out/404.html', 'utf8'));
 assert(notFound.attr('meta[name="robots"]', 'content')?.includes('noindex'), '404 noindex');
 for (const asset of ['robots.txt', 'llms.txt', 'llms-full.txt', 'og-image.png', '.htaccess', 'release.json']) await access(`out/${asset}`);
 const robots = await readFile('out/robots.txt', 'utf8');
-assert(robots.includes('Allow: /') && !robots.includes('Disallow: /'), 'Crawler access');
+assert(robots.includes('Allow: /\n'), 'Crawler access');
+assert.deepEqual(robots.match(/^Disallow: .*$/gm), site.locales.map(locale => `Disallow: ${localePath(locale, '/contact/')}?`), 'Only copies of the contact form are closed to crawlers');
+for (const locale of site.locales) {
+    const {document: feed} = new JSDOM(await readFile(`out${localePath(locale, '/blog/')}feed.xml`, 'utf8'), {contentType: 'application/xml'}).window;
+    assert.deepEqual([...feed.querySelectorAll('item > link')].map(link => link.textContent), blogPosts.map(post => pageUrl(locale, blogPath(post))), `${locale}: feed entries`);
+}
 const release = JSON.parse(await readFile('out/release.json', 'utf8'));
 for (const [path, hash] of Object.entries(release.assets)) {
     const source = await readFile(`out${path}`);

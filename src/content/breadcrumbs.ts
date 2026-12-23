@@ -1,5 +1,6 @@
 import {servicesAnchor, type PagePath, type StandardPagePath} from './site.mjs';
 import type { Messages } from '@/src/i18n/context';
+import {blogMessages, findBlogPost} from './blog.mjs';
 import {findPortfolioProject, portfolioMessages} from './portfolio.mjs';
 
 export type BreadcrumbItem = {path: PagePath; label: string; fragment?: string};
@@ -28,6 +29,12 @@ export function getBreadcrumbs(path: PagePath, messages: Messages, locale: 'pl' 
         items.push({path: '/portfolio/', label: portfolioMessages[locale].title});
         const project = findPortfolioProject(path);
         if (project) items.push({path, label: project[locale].short});
+        return items;
+    }
+    if (path.startsWith('/blog/')) {
+        items.push({path: '/blog/', label: blogMessages[locale].name});
+        const post = findBlogPost(path);
+        if (post) items.push({path, label: post[locale].title});
         return items;
     }
     if (path.startsWith('/software/')) items.push({path: '/', label: messages.breadcrumbSoftware, fragment: servicesAnchor});

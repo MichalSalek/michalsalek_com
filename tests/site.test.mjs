@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { routes, standardRoutes, localePath, pageUrl, pageHref, site } from '../src/content/site.mjs';
-import {getPageMetadata} from '../src/content/portfolio.mjs';
+import {getPageMetadata} from '../src/content/page-metadata.mjs';
 
 test('language counterparts have distinct, stable URLs', () => {
     for (const path of routes) {

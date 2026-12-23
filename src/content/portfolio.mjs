@@ -229,9 +229,3 @@ export function sourceLink(project, path) {
     return {label: path.split('/').slice(path.endsWith('README.md') ? -2 : -1).join('/'), href: `${project.repository.url}/blob/${project.repository.commit}/${path}`};
 }
 export const portfolioRoutes = ['/portfolio/', ...portfolioProjects.map(portfolioPath)];
-export function getPageMetadata(locale, path, pages) {
-    if (!['pl', 'en'].includes(locale)) throw new Error(`Unknown locale: ${locale}`);
-    const value = path === '/portfolio/' ? portfolioIndex[locale] : findPortfolioProject(path)?.[locale] ?? pages[path];
-    if (!value) throw new Error(`Missing page metadata: ${locale} ${path}`);
-    return {title: value.title, description: value.description, ...(value.intro ? {intro: value.intro} : {})};
-}

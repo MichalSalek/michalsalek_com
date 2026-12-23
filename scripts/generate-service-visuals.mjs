@@ -3,6 +3,7 @@ import {mkdir,readFile,readdir,unlink,writeFile} from 'node:fs/promises';
 import sharp from 'sharp';
 import {cardMedia,heroMedia,articleMedia} from '../src/content/media-plan.mjs';
 import {site,routes} from '../src/content/site.mjs';
+import {blogIndex,blogMessages,blogPath,blogPosts} from '../src/content/blog.mjs';
 import {findPortfolioProject,portfolioIndex,portfolioProjects} from '../src/content/portfolio.mjs';
 
 const library=new URL('../assets/library/',import.meta.url);
@@ -28,7 +29,7 @@ async function derivative(id,variant,caption,locale){
    const phone=entry.mobileSources?.[caption.locale];
    const art=await sharp(phone?await readFile(new URL(phone,library)):source).resize({width:560,height:490,fit:'contain',background:'#fff'}).png().toBuffer();
    const lines=titleLines(caption.title);
-   const text=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="white"/><text x="625" y="125" font-family="Arial,sans-serif" font-size="22" fill="#a13d25">Atomic Concept</text>${lines.map((line,index)=>`<text x="625" y="${215+index*50}" font-family="Arial,sans-serif" font-size="38" fill="#202522">${escapeXml(line)}</text>`).join('')}<text x="625" y="555" font-family="Arial,sans-serif" font-size="22" fill="#59645d">Portfolio</text></svg>`);
+   const text=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="white"/><text x="625" y="125" font-family="Arial,sans-serif" font-size="22" fill="#a13d25">Atomic Concept</text>${lines.map((line,index)=>`<text x="625" y="${215+index*50}" font-family="Arial,sans-serif" font-size="38" fill="#202522">${escapeXml(line)}</text>`).join('')}<text x="625" y="555" font-family="Arial,sans-serif" font-size="22" fill="#59645d">${escapeXml(caption.section??'Portfolio')}</text></svg>`);
    pipeline=sharp(text).composite([{input:art,left:32,top:70}]);
   }else pipeline=sharp(source,{density:144}).resize({width:1200,height:630,fit:entry.kind==='illustration'?'contain':'cover',background:'#fff',position:'centre'});
   const data=await pipeline.flatten({background:'#fff'}).jpeg({quality:94,chromaSubsampling:'4:4:4'}).toBuffer();
@@ -73,6 +74,8 @@ for(const locale of site.locales){manifest[locale]={};const pages=new Set([...Ob
  }
  const cover=portfolioProjects[0].cover;
  manifest[locale]['/portfolio/']={card:null,hero:null,share:{...await derivative(cover,'share',{locale,title:portfolioIndex[locale].title}),alt:portfolioIndex[locale].title},article:[]};
+ for(const [path,asset,title] of [['/blog/',blogPosts[0].cover,blogIndex[locale].title],...blogPosts.map(post=>[blogPath(post),post.cover,post[locale].title])])
+  manifest[locale][path]={card:null,hero:null,share:{...await derivative(asset,'share',{locale,title,section:blogMessages[locale].name}),alt:title},article:[]};
 }
 await writeFile(new URL('manifest.json',output),JSON.stringify(manifest,null,2)+'\n');
 for(const file of await readdir(output))if(!keep.has(file))await unlink(new URL(file,output));

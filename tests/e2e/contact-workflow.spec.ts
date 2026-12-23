@@ -46,7 +46,6 @@ for (const locale of site.locales) {
     test(`${locale}: each public route has its expected contact form`, async ({page}) => {
         test.setTimeout(120_000);
         await isolateNetwork(page);
-        expect(routes).toHaveLength(25);
         for (const path of routes) {
             await page.goto(localePath(locale, path));
             const section = page.locator('.contact-cta');

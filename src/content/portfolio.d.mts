@@ -27,4 +27,3 @@ export function findPortfolioProject(path: string): PortfolioProject | undefined
 export function projectsForService(locale: Locale, path: PagePath): {path: PortfolioPath; title: string}[];
 export function sourceLink(project: PortfolioProject, path: string): {label: string; href: string};
 export const portfolioRoutes: ('/portfolio/' | PortfolioPath)[];
-export function getPageMetadata(locale: Locale, path: PagePath, pages: Record<string, {title: string; description: string; intro?: string[]}>): {title: string; description: string; intro?: string[]};

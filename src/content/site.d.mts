@@ -1,6 +1,6 @@
 export type Locale = 'en' | 'pl';
 export type StandardPagePath = '/' | '/software/architecture/' | '/software/backend/' | '/software/frontend/' | '/sound/' | '/sound/studio/' | '/sound/soundtracks/' | '/contact/' | '/sitemap/' | '/software/ai-automation/' | '/software/integrations/' | '/software/custom-software/' | '/software/websites/' | '/software/automation/' | '/software/reporting/' | '/software/fullstack/';
-export type PagePath = StandardPagePath | '/portfolio/' | `/portfolio/${string}/`;
+export type PagePath = StandardPagePath | '/portfolio/' | `/portfolio/${string}/` | '/blog/' | `/blog/${string}/`;
 export const site: {origin: string; name: string; owner: string; email: string; defaultLocale: Locale; locales: Locale[]};
 export const routes: PagePath[];
 export const standardRoutes: StandardPagePath[];
