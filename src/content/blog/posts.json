@@ -5,14 +5,86 @@
     "updatedAt": "2026-12-23",
     "cover": "demo-shop-assistant",
     "contactTopic": "ai-assistant",
-    "projects": ["ai-shopping-assistant"],
+    "projects": [
+      "ai-shopping-assistant"
+    ],
     "pl": {
       "title": "Asystent AI w sklepie, który nie zmyśla cen",
       "description": "Jak podzielić pracę między model językowy a kod sklepu, żeby ceny, sumy i koszyk zawsze pochodziły z katalogu. Przykład z działającego demo i publicznego kodu."
     },
     "en": {
       "title": "An AI shopping assistant that does not invent prices",
-      "description": "How to split the work between a language model and shop code so that prices, totals and the cart always come from the catalogue. Based on a live demo with public code."
+      "description": "How to split the work between a language model and shop code so that prices and totals always come from the catalogue. Based on a live demo with public code."
+    }
+  },
+  {
+    "slug": "how-much-an-ai-assistant-costs-to-run",
+    "publishedAt": "2026-12-23",
+    "updatedAt": "2026-12-23",
+    "cover": "demo-shop-assistant",
+    "contactTopic": "ai",
+    "projects": [
+      "ai-shopping-assistant"
+    ],
+    "pl": {
+      "title": "Ile kosztuje działanie asystenta AI: jak policzyć to samemu",
+      "description": "Wzór na miesięczny koszt modelu językowego, przykład dla 1000 rozmów z cenami sześciu modeli i lista rzeczy, których ta kwota nie obejmuje."
+    },
+    "en": {
+      "title": "What an AI assistant costs to run and how to work it out",
+      "description": "A formula for the monthly cost of a language model, an example for 1,000 conversations with the prices of six models, and what that amount leaves out."
+    }
+  },
+  {
+    "slug": "postgresql-write-conflicts-under-load",
+    "publishedAt": "2026-12-23",
+    "updatedAt": "2026-12-23",
+    "cover": "demo-nailfolio",
+    "contactTopic": "backend",
+    "projects": [
+      "service-business-platform"
+    ],
+    "pl": {
+      "title": "24% wiadomości z błędem: konflikty zapisu w PostgreSQL",
+      "description": "Skąd wzięły się konflikty na poziomie Serializable w teście z 300 osobami i co zmieniły blokady wierszy oraz większa pula połączeń z bazą."
+    },
+    "en": {
+      "title": "24% of messages failed: write conflicts in PostgreSQL",
+      "description": "Where conflicts at the Serializable level came from in a test with 300 people, and what row locks and a larger connection pool changed."
+    }
+  },
+  {
+    "slug": "stripe-webhook-delivered-twice",
+    "publishedAt": "2026-12-23",
+    "updatedAt": "2026-12-23",
+    "cover": "demo-nailfolio",
+    "contactTopic": "integrations",
+    "projects": [
+      "service-business-platform"
+    ],
+    "pl": {
+      "title": "Webhook Stripe przychodzi dwa razy. Jak obsłużyć go raz",
+      "description": "Jak zmienić subskrypcję tylko raz, gdy Stripe powtórzy zdarzenie, i nie zgubić e-maila, gdy serwer padnie zaraz po zapisie. Z kodem i testem awarii."
+    },
+    "en": {
+      "title": "A Stripe webhook arrives twice. How to handle it once",
+      "description": "How to change a subscription only once when Stripe repeats an event, and not lose the email when the server dies right after the write. With code and a crash test."
+    }
+  },
+  {
+    "slug": "when-an-ai-provider-stops-answering",
+    "publishedAt": "2026-12-23",
+    "updatedAt": "2026-12-23",
+    "cover": "demo-shop-assistant",
+    "contactTopic": "ai",
+    "projects": [],
+    "pl": {
+      "title": "Co zrobić, gdy dostawca modelu AI przestaje odpowiadać",
+      "description": "Które błędy ponawiać, kiedy przejść do następnego dostawcy, jak liczyć budżet razem z nieudanymi próbami i co pokazać użytkownikowi."
+    },
+    "en": {
+      "title": "What to do when an AI model provider stops answering",
+      "description": "Which errors to retry, when to move to the next provider, how to count the budget including failed attempts, and what to show the user."
     }
   }
 ]
