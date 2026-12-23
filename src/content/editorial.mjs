@@ -1,7 +1,6 @@
 import {serviceEditorialPlans} from './editorial-services.mjs';
-import {projectEditorialPlans} from './editorial-projects.mjs';
 
-export const editorialPlans = {...serviceEditorialPlans, ...projectEditorialPlans};
+export const editorialPlans = serviceEditorialPlans;
 export const editorialPaths = Object.keys(editorialPlans);
 
 const pick = (selection, list, label) => {
@@ -25,17 +24,16 @@ export function compileWithPlan(plan, input) {
     const seen = new Set();
     const anchored = new Set();
     const ids = plan.chapters.map(chapter => chapter.id);
-    if (!['essay','split','panorama','compact','feature'].includes(plan.opening) || !['none','inline','rail'].includes(plan.toc) || !['glossary','notes','table','inline'].includes(plan.reference)) throw new Error(`Invalid editorial composition: ${path}`);
+    if (!['essay','split','panorama','compact','feature'].includes(plan.opening) || !['none','inline','rail'].includes(plan.toc) || !['glossary','notes','inline'].includes(plan.reference)) throw new Error(`Invalid editorial composition: ${path}`);
     if (new Set(ids).size !== ids.length || ids.some(id => !/^[a-z][a-z0-9-]*$/.test(id))) throw new Error(`Invalid editorial chapter identities: ${path}`);
     if (plan.cover !== 'opening' && !ids.includes(plan.cover)) throw new Error(`Unknown editorial cover placement: ${path}`);
-    if (input.role && plan.roleAt && plan.roleAt !== 'opening' && !ids.includes(plan.roleAt)) throw new Error(`Unknown editorial responsibility placement: ${path}`);
     const consume = key => {
         if (seen.has(key)) throw new Error(`Repeated editorial content: ${path} ${key}`);
         seen.add(key);
     };
     const chapters = plan.chapters.map(chapter => {
         if (!['prose','aside','split','sequence','ledger','decisions','feature','reference'].includes(chapter.layout)) throw new Error(`Unknown editorial chapter layout: ${path} ${chapter.id}`);
-        if (chapter.exhibit && !['review','records','states','lineage','permissions','layers','history','delivery','terrain','mix','score','publication'].includes(chapter.exhibit.kind)) throw new Error(`Unknown editorial exhibit: ${path} ${chapter.id}`);
+        if (chapter.exhibit && !['review','records','states','lineage','permissions','layers','history','mix','score','publication'].includes(chapter.exhibit.kind)) throw new Error(`Unknown editorial exhibit: ${path} ${chapter.id}`);
         if (chapter.exhibit?.icons && chapter.exhibit.icons.length !== chapter.exhibit.items.length) throw new Error(`Incomplete editorial drawings: ${path} ${chapter.id}`);
         const paragraphs = [], items = [], facts = [], anchors = [];
         for (const take of chapter.take) {
@@ -76,9 +74,8 @@ export function compileWithPlan(plan, input) {
         }
     }
     return {
-        kind: input.projectId ? 'project' : 'service', opening: plan.opening, cover: plan.cover, toc: plan.toc, reference: plan.reference, roleAt: plan.roleAt ?? 'opening',
-        intro: input.intro ?? [], audience: input.audience ?? '', role: input.role ?? '', category: input.category ?? '', projectId: input.projectId ?? '', stack: input.stack ?? [],
-        chapters, related: input.related ?? [], previous: input.previous ?? null, next: input.next ?? null,
+        opening: plan.opening, cover: plan.cover, toc: plan.toc, reference: plan.reference,
+        intro: input.intro ?? [], chapters, related: input.related ?? [],
     };
 }
 

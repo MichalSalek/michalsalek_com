@@ -1,86 +1,19 @@
 {
-  "intro": [
-    "The tool shows editors how their articles rank in Google search over time. They can compare measurements for the same query, language and device type."
-  ],
-  "audience": "Editors and SEO specialists responsible for the visibility of published articles.",
-  "role": "Michał Sałek took over an unfinished React frontend, migrated it from JavaScript to strict TypeScript and prepared it for deployment. He agreed the API contracts with the team responsible for the separate Ruby on Rails backend.",
-  "sections": [
+  "responsibility": "I took over the unfinished frontend, migrated it to TypeScript, built new views and prepared it for release. A separate team ran the Ruby on Rails backend.",
+  "problem": "The newsroom wanted to replace a paid service with its own tool built around how editors work. A single ranking check says little, so editors needed a history tied to each article and editor account.",
+  "decisions": [
     {
-      "id": "context",
-      "title": "Search visibility in editorial work",
-      "paragraphs": [
-        "For a publication with many articles, a single search result offers only a momentary view. Editors need to return to their own work, see associated queries and understand whether positions are rising, falling or staying broadly stable.",
-        "The goal was to replace a paid service with an internal tool suited to the department’s workflow. The application collects recurring position measurements, mainly from Google, and presents them in the context of an article and an editor’s account.",
-        "The value lies in keeping the context of successive measurements comparable, as well as seeing a current position. Separating results by language and device lets the department return to the relevant data when assessing a publication’s visibility."
-      ],
-      "items": [
-        {
-          "title": "Publication context",
-          "description": "Articles and queries are associated with accounts so each editor can focus on their own material."
-        },
-        {
-          "title": "Comparable history",
-          "description": "Language and mobile or desktop categories help users compare results within the same context."
-        }
-      ]
+      "title": "Migrating inherited code to TypeScript",
+      "text": "The unfinished interface was written in JavaScript. I moved it to TypeScript in strict mode and split it into modules by application feature. The types exposed mismatches with the data while the views were still being built."
     },
     {
-      "id": "delivery",
-      "title": "Taking over and delivering the application",
-      "paragraphs": [
-        "The work began with an existing, unfinished React interface. It included organizing the code, developing the views needed by the editorial department and preparing the application for deployment.",
-        "A separate Ruby on Rails backend provided the data. Request and response formats were agreed with the backend team so article, query and history views could use consistent API contracts.",
-        "The views were organized around articles and their associated queries. The application was intended to support regular editorial work and help users select topics for further analysis."
-      ],
-      "items": [
-        {
-          "title": "Working with an article",
-          "description": "Editors can move from their publication list to related queries and their history instead of looking across separate tools."
-        },
-        {
-          "title": "Following change",
-          "description": "A sequence of measurements makes trends easier to notice and helps editors choose content for further attention."
-        }
-      ]
+      "title": "API contracts agreed with the Rails team",
+      "text": "I agreed request and response formats with the backend team. Each view fetches only the data it needs, and editors move between an article and its ranking history without a full page reload."
     },
     {
-      "id": "engineering",
-      "title": "Engineering decisions",
-      "paragraphs": [
-        "The priority was to make the inherited interface easier to develop while keeping it aligned with the SEO department’s actual work. Clear structure and agreed data formats supported subsequent changes."
-      ],
-      "items": [
-        {
-          "title": "Strict TypeScript",
-          "description": "Migrating from JavaScript to strict typing helped expose inconsistencies while developing views and handling data."
-        },
-        {
-          "title": "Modular structure",
-          "description": "The code was organized around application features, making individual parts easier to locate and extend."
-        },
-        {
-          "title": "Agreed API contracts",
-          "description": "DTOs agreed with the backend developers connected the interface to data returned by Rails."
-        },
-        {
-          "title": "Updates without a page reload",
-          "description": "The interface fetches data for a particular view or operation through narrowly scoped endpoints. Editors can move between articles and measurement history without reloading the entire page."
-        }
-      ]
+      "title": "Comparing results for the same language and device",
+      "text": "Measurements are split by language and by device type, mobile or desktop. A trend therefore shows a change in ranking rather than a difference between devices."
     }
   ],
-  "stack": [
-    {
-      "term": "Interface",
-      "detail": "React and TypeScript with strict checks."
-    },
-    {
-      "term": "Integration",
-      "detail": "API and DTOs agreed with the Ruby on Rails backend developers."
-    },
-    {
-      "term": "Analysis",
-      "detail": "Article and query position histories grouped by language and device."
-    }
-  ]
+  "status": "The tool replaced a paid service. The client’s name and the code are confidential, so an illustration stands in for a screenshot."
 }

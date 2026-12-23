@@ -1,88 +1,19 @@
 {
-  "intro": [
-    "Sprzedawcy obuwia przygotowują produkty w panelu Shopify. Kupujący mogą uruchomić wirtualną przymierzalnię na stronie produktu i przejść do koszyka."
-  ],
-  "audience": "Sprzedawcy obuwia prowadzący sklepy Shopify oraz klienci przymierzający produkty w tych sklepach.",
-  "role": "Michał Sałek zaprojektował i rozwijał panel dla sprzedawców, integrację z motywem sklepu i reguły rezerwowania miejsc w planie. Odpowiadał też za rozpoznanie potrzeb, wdrożenie i utrzymanie aplikacji.",
-  "sections": [
+  "responsibility": "Architektura, panel sprzedawcy, serwer, rozszerzenie motywu sklepu, połączenie z koszykiem, wdrożenia i utrzymanie.",
+  "problem": "Przygotowanie buta do przymierzania trwa na tyle długo, że odbywa się w tle, i może się nie udać. Do tego plan sprzedawcy ma limit produktów. Sprzedawca musi widzieć, co jest gotowe, co czeka i co wymaga jego decyzji.",
+  "decisions": [
     {
-      "id": "context",
-      "title": "Od instalacji do strony produktu",
-      "paragraphs": [
-        "Sprzedawca instaluje aplikację w sklepie, wybiera produkty i uruchamia ich przygotowanie. Może zaznaczyć kilka pozycji naraz, sprawdzić postęp, ponowić nieudane zadania i zdecydować, które gotowe produkty mają być widoczne w sklepie.",
-        "Kupujący uruchamia wirtualną przymierzalnię obuwia na stronie produktu. Może zeskanować kod QR wyświetlony na komputerze, aby kontynuować na telefonie, a wybrany produkt dodać do koszyka sklepu."
-      ],
-      "items": [
-        {
-          "title": "Konfiguracja sklepu",
-          "description": "Panel prowadzi sprzedawcę przez ustawienia aplikacji i włączenie elementów w motywie Shopify."
-        },
-        {
-          "title": "Praca z katalogiem",
-          "description": "Statusy i działania zbiorcze pomagają przygotować produkty oraz rozpoznać pozycje oczekujące lub wymagające uwagi."
-        },
-        {
-          "title": "Plan i pojemność",
-          "description": "Sprzedawca widzi wykorzystane miejsca w planie. Produkty mogą czekać na wolne miejsce, a po jego zwolnieniu rozpocząć przygotowanie."
-        },
-        {
-          "title": "Zakupy",
-          "description": "Prezentacja korzysta z kontekstu strony produktu i łączy się z koszykiem sklepu."
-        }
-      ]
+      "title": "Limit planu przy równoczesnych zgłoszeniach",
+      "text": "Kilka butów zgłoszonych naraz do przygotowania mogłoby zająć więcej miejsc, niż pozwala plan. Miejsce jest więc rezerwowane w transakcji PostgreSQL z blokadą dla danego sklepu. Klucze idempotencji ograniczają skutki powtórzonych zgłoszeń."
     },
     {
-      "id": "delivery",
-      "title": "Proces dopasowany do pracy sprzedawcy",
-      "paragraphs": [
-        "Najpierw ustalono drogę produktu od wyboru w katalogu do udostępnienia kupującym. Panel pokazuje osobno postęp przygotowania, widoczność w sklepie i stan publikacji w Shopify. Sprzedawca wie dzięki temu, które działanie jest jeszcze potrzebne do udostępnienia prezentacji.",
-        "Prace prowadzono etapami, obejmując instalację, panel, integrację motywu i obsługę sytuacji wymagających ponowienia. Widoki stanu i wyniki działań zbiorczych pomagają sprzedawcy ustalić, co zostało uruchomione, co czeka i co wymaga sprawdzenia."
-      ],
-      "items": []
+      "title": "Ponawianie tylko nieudanych zadań",
+      "text": "Ponowić można tylko zadanie zakończone błędem. Zmniejsza to ryzyko, że to samo zadanie ruszy dwa razy równolegle. Gdy w planie brakuje miejsca, produkt czeka, a jego przygotowanie zaczyna się po zwolnieniu miejsca."
     },
     {
-      "id": "engineering",
-      "title": "Decyzje techniczne",
-      "paragraphs": [
-        "React Router i TypeScript obsługują aplikację panelową, a Shopify GraphQL API oraz App Bridge łączą ją z administracją sklepu. Polaris wspiera interfejs, natomiast rozszerzenia motywu w Liquid umieszczają elementy prezentacji na stronach produktów.",
-        "Przygotowanie produktów trwa poza pojedynczym żądaniem. Rezerwacje miejsc i klucze idempotencji pomagają kontrolować limity oraz ograniczać skutki powtórnych zgłoszeń. Mechanizmy synchronizacji i ponawiania obsługują zadania, które nie zakończyły się od razu. Przy równoczesnych zgłoszeniach miejsca są rezerwowane w transakcji z blokadą dla danego sklepu. Ponowienie przejmuje tylko zadania pozostające w stanie błędu, co ogranicza ryzyko równoległego uruchomienia tej samej pracy."
-      ],
-      "items": [
-        {
-          "title": "Granice modułów",
-          "description": "Reguły produktu są oddzielone od adapterów usług, a kontrole granic modułów pomagają utrzymać ten podział przy dalszym rozwoju."
-        },
-        {
-          "title": "Komunikacja w sklepie",
-          "description": "postMessage przekazuje potrzebny kontekst między osadzonym widokiem a stroną sklepu i wspiera przepływ do koszyka."
-        },
-        {
-          "title": "Dane i zadania",
-          "description": "PostgreSQL i Prisma przechowują dane aplikacji, stan przygotowania i rezerwacje miejsc w planie."
-        },
-        {
-          "title": "Diagnoza",
-          "description": "Ustrukturyzowane logi JSON oraz opcjonalne e-maile operacyjne pomagają analizować przebieg integracji i błędy."
-        }
-      ]
+      "title": "Osobny stan przygotowania, widoczności i publikacji",
+      "text": "Każdy z tych stanów wymaga od sprzedawcy innego działania, więc panel pokazuje je osobno. Przymierzalnię osadza na stronie produktu rozszerzenie motywu w Liquid. Przymierzalnia przekazuje dane do strony sklepu przez postMessage, co pozwala dodać produkt do koszyka. Po zeskanowaniu kodu QR z ekranu komputera można przymierzać buty na telefonie."
     }
   ],
-  "stack": [
-    {
-      "term": "React Router, React i TypeScript",
-      "detail": "Aplikacja i panel sprzedawcy."
-    },
-    {
-      "term": "Shopify GraphQL, App Bridge i Polaris",
-      "detail": "Integracja z administracją sklepu i interfejs panelu."
-    },
-    {
-      "term": "Liquid",
-      "detail": "Rozszerzenia motywu na stronach sklepu."
-    },
-    {
-      "term": "PostgreSQL i Prisma",
-      "detail": "Dane produktów, planów i przetwarzania."
-    }
-  ]
+  "status": "Aplikacja została wdrożona. Nazwa klienta i kod są poufne. Zrzut ekranu pokazuje katalog sprzedawcy z trzema przykładowymi produktami o różnym statusie przygotowania."
 }

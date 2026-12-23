@@ -1,82 +1,99 @@
-import {expect, test} from '@playwright/test';
-import {portfolioMessages, portfolioPath, portfolioProjects} from '../../src/content/portfolio.mjs';
+import {expect, test, type Page} from '@playwright/test';
+import {portfolioPath, portfolioProjects} from '../../src/content/portfolio.mjs';
 import {localePath, site} from '../../src/content/site.mjs';
 
+const featured = portfolioProjects.filter(project => project.featured);
+
+async function open(page: Page, path: string, width: number, height: number) {
+    await page.setViewportSize({width, height});
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${path} at ${width}px`).toBe(true);
+}
+
+/** The picture source that the browser really loaded, not only the declared one. */
+async function loadedSource(page: Page, selector: string) {
+    const image = page.locator(selector);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    return image.evaluate((img: HTMLImageElement) => img.currentSrc);
+}
+
 for (const locale of site.locales) {
-    test(`${locale}: portfolio cards keep their grid, actions and technology labels`, async ({page}) => {
-        for (const width of [1440, 1024, 390, 320]) {
-            await page.setViewportSize({width, height: 900});
-            await page.goto(localePath(locale, '/'));
-            await page.evaluate(() => document.fonts.ready);
-            const showcase = page.locator('section[aria-labelledby="portfolio-showcase-title"]');
-            const cards = showcase.locator('article');
-            await expect(cards).toHaveCount(3);
-            await expect(cards.locator('figure[data-asset-kind="illustration"]')).toHaveCount(3);
-            const metrics = await showcase.evaluate(section => {
-                const rect = (el: Element) => {
-                    const r = el.getBoundingClientRect();
-                    return {x: r.x, y: r.y, right: r.right, bottom: r.bottom, height: r.height};
-                };
-                const header = section.querySelector('header')!;
-                const rows = Array.from(section.querySelectorAll('article'));
-                return {
-                    header: Array.from(header.children).map(rect),
-                    cards: rows.map(row => {
-                        const copy = row.querySelector('a > div')!;
-                        const action = copy.querySelector(':scope > span:last-child')!;
-                        return {row: rect(row), image: rect(row.querySelector('figure')!), title: rect(row.querySelector('h3')!), action: rect(action),
-                            contentRight: rect(copy).right - parseFloat(getComputedStyle(copy).paddingRight)};
-                    }),
-                    profileStart: rect(document.querySelector('.home-intro-copy')!).x,
-                    overflow: document.documentElement.scrollWidth > window.innerWidth,
-                };
-            });
-            expect(metrics.overflow).toBe(false);
-            for (const card of metrics.cards) expect(Math.abs(card.action.right - card.contentRight)).toBeLessThan(1.1);
-            if (width >= 700) {
-                const [, left, right] = metrics.cards;
-                expect(Math.abs(metrics.header[0].y - metrics.header[1].y)).toBeLessThan(1.1);
-                expect(Math.abs(metrics.header[1].x - right.row.x)).toBeLessThan(1.1);
-                if (width >= 900) expect(Math.abs(metrics.profileStart - right.row.x)).toBeLessThan(1.1);
-                expect(Math.abs(metrics.cards[0].image.right - (left.row.right + right.row.x) / 2)).toBeLessThan(1.1);
-                expect(Math.abs(left.image.height - right.image.height)).toBeLessThan(1.1);
-                expect(Math.abs(left.title.y - right.title.y)).toBeLessThan(1.1);
-                expect(Math.abs(left.action.bottom - right.action.bottom)).toBeLessThan(1.1);
-            } else {
-                for (const card of metrics.cards) expect(card.image.bottom).toBeLessThanOrEqual(card.title.y);
+    test(`${locale}: featured cards align their screenshot and copy at every width`, async ({page}) => {
+        for (const width of [1440, 768, 390, 320]) for (const [path, count] of [['/', 3], ['/portfolio/', featured.length]] as const) {
+            await open(page, localePath(locale, path), width, 900);
+            const cards = page.locator('article:has(figure)');
+            await expect(cards).toHaveCount(count);
+            await expect(cards.locator('figure[data-asset-kind="screenshot"]')).toHaveCount(count);
+            const boxes = await cards.evaluateAll(elements => elements.map(element => {
+                const box = (selector: string) => { const {x, y, right, bottom} = element.querySelector(selector)!.getBoundingClientRect(); return {x, y, right, bottom}; };
+                return {image: box('figure'), title: box('h3'), scope: box('p:has(strong)')};
+            }));
+            for (const box of boxes) {
+                expect(box.title.x).toBeCloseTo(boxes[0].title.x, 0);
+                expect(box.image.right).toBeCloseTo(boxes[0].image.right, 0);
+                expect(box.scope.x).toBeCloseTo(box.title.x, 0);
+                if (width >= 700) {
+                    expect(box.image.right).toBeLessThan(box.title.x);
+                    expect(Math.abs(box.image.y - box.title.y)).toBeLessThan(8);
+                } else {
+                    expect(box.title.bottom).toBeLessThan(box.image.y);
+                    expect(box.image.bottom).toBeLessThan(box.scope.y);
+                }
             }
-        }
-        await page.goto(localePath(locale, '/portfolio/'));
-        for (const project of portfolioProjects) {
-            const card = page.locator(`article[id="${project.id}"]`);
-            await expect(card.locator('figure')).toHaveAttribute('data-asset-kind', 'illustration');
-            await expect(card.getByText('NDA', {exact: true})).toBeVisible();
-            await expect(card.getByRole('list', {name: portfolioMessages[locale].technologies}).locator('li')).toHaveText(project.technologies);
         }
     });
 
-    test(`${locale}: application demonstrations start below the opening viewport`, async ({page}) => {
-        for (const [width, height] of [[3840, 2160], [1920, 1080], [1440, 900], [390, 844]]) {
-            await page.setViewportSize({width, height});
-            for (const project of portfolioProjects.filter(item => ['b2b-service-platform', 'shopify-product-experience'].includes(item.id))) {
-                await page.goto(localePath(locale, portfolioPath(project)));
-                await page.evaluate(() => document.fonts.ready);
-                const demo = page.locator('[data-application-demo="true"]');
-                await expect(demo).toHaveCount(1);
-                const rect = await demo.boundingBox();
-                expect(rect!.y).toBeGreaterThanOrEqual(height);
-                await demo.scrollIntoViewIfNeeded();
-                const image = demo.locator('img');
-                await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
-                const fullImage = demo.getByRole('link');
-                await expect(fullImage).toHaveAttribute('href', /^\/service-visuals\/.+\.webp$/);
-                await expect(fullImage).toHaveAttribute('target', '_blank');
-                if (width === 1920) {
-                    const response = await page.request.get((await fullImage.getAttribute('href'))!);
-                    expect(response.status()).toBe(200);
-                    expect(response.headers()['content-type']).toContain('image/webp');
-                }
+    test(`${locale}: the card opens the description while app and code links keep their own target`, async ({page}) => {
+        await open(page, localePath(locale, '/portfolio/'), 1440, 900);
+        const project = featured.find(item => item.links.length > 1)!;
+        const card = page.locator(`article[id="${project.id}"]`);
+        for (const link of project.links) {
+            const target = card.locator(`a[href="${link.href}"]`);
+            await target.scrollIntoViewIfNeeded();
+            expect(await target.evaluate(element => { const {x, y, width, height} = element.getBoundingClientRect(); return element.contains(document.elementFromPoint(x + width / 2, y + height / 2)); })).toBe(true);
+        }
+        const image = (await card.locator('figure').boundingBox())!;
+        await page.mouse.click(image.x + image.width / 2, image.y + image.height / 2);
+        await expect(page).toHaveURL(new RegExp(`${localePath(locale, portfolioPath(project))}$`));
+    });
+
+    test(`${locale}: every project page shows its image on the first screen`, async ({page}) => {
+        test.setTimeout(90_000);
+        for (const [width, height] of [[1440, 900], [900, 900], [768, 1024], [390, 664]]) for (const project of portfolioProjects) {
+            await open(page, localePath(locale, portfolioPath(project)), width, height);
+            const image = page.locator('main article[data-project] figure');
+            await expect(image).toHaveCount(1);
+            await expect(image).toHaveAttribute('data-asset', project.cover);
+            if (project.featured) await expect(image).toHaveAttribute('data-asset-kind', 'screenshot');
+            const box = (await image.boundingBox())!;
+            if (width < 900) expect(box.width).toBeCloseTo((await page.locator('main article[data-project] h2').first().boundingBox())!.width, 0);
+            const visible = Math.min(height, box.y + box.height) - box.y;
+            expect(visible / box.height, `${project.id} at ${width}px`).toBeGreaterThan(0.75);
+            // The side column has its own scroll, so a long word would be clipped there without widening the page.
+            expect(await page.locator('main article[data-project] > header').evaluate(element => element.scrollWidth - element.clientWidth), `${project.id}: title fits its column`).toBeLessThanOrEqual(0);
+            const source = await loadedSource(page, 'main article[data-project] figure img');
+            if (await image.locator('source').count()) expect(source.includes('-mobile-'), source).toBe(width < 700);
+        }
+    });
+
+    test(`${locale}: project pages fit at 320px and keep comfortable targets`, async ({page}) => {
+        for (const project of portfolioProjects) {
+            await open(page, localePath(locale, portfolioPath(project)), 320, 844);
+            for (const link of await page.locator('main article a, main article + footer a').all()) {
+                const box = (await link.boundingBox())!;
+                expect(box.height, `${project.id}: ${await link.getAttribute('href')}`).toBeGreaterThanOrEqual(44);
+                expect(box.x + box.width).toBeLessThanOrEqual(320);
             }
+        }
+    });
+
+    test(`${locale}: portfolio pages stay short on a phone`, async ({page}) => {
+        // DECISION: The list never grows past its length from before the redesign; project pages stay under two thirds of theirs.
+        for (const [path, limit] of [['/portfolio/', 7455], ...portfolioProjects.map(project => [portfolioPath(project), 6200])] as [string, number][]) {
+            await open(page, localePath(locale, path), 390, 844);
+            expect(await page.evaluate(() => document.documentElement.scrollHeight), path).toBeLessThanOrEqual(limit);
         }
     });
 }

@@ -366,8 +366,8 @@
     "origin": "vector",
     "credit": null,
     "alt": {
-      "en": "Editorial layouts presenting a product and its media",
-      "pl": "Układy redakcyjne prezentujące produkt i multimedia"
+      "en": "Drawing of page layouts with product images and video",
+      "pl": "Rysunek układu podstron z obrazami produktu i wideo"
     }
   },
   {
@@ -377,8 +377,8 @@
     "origin": "vector",
     "credit": null,
     "alt": {
-      "en": "Article pages and a search visibility graph",
-      "pl": "Strony artykułów i wykres widoczności w wyszukiwarce"
+      "en": "Drawing of article pages and a graph of their Google rankings",
+      "pl": "Rysunek stron artykułów i wykresu ich pozycji w Google"
     }
   },
   {
@@ -415,6 +415,27 @@
     }
   },
   {
+    "id": "demo-nailfolio",
+    "kind": "screenshot",
+    "source": "demos/nailfolio-en-desktop.jpg",
+    "localizedSources": {
+      "en": "demos/nailfolio-en-desktop.jpg",
+      "pl": "demos/nailfolio-pl-desktop.jpg"
+    },
+    "mobileSources": {
+      "en": "demos/nailfolio-en-mobile.jpg",
+      "pl": "demos/nailfolio-pl-mobile.jpg"
+    },
+    "origin": "application-demo",
+    "credit": null,
+    "webpQuality": 88,
+    "alt": {
+      "pl": "Nailfolio na telefonie: kolekcja wzorów polubionych przez klientkę",
+      "en": "Nailfolio on a phone: a client’s collection of saved nail designs"
+    },
+    "notes": "Composed from the application's own store screenshots with sample accounts: two uncut phone views on desktop, one on phones."
+  },
+  {
     "id": "demo-business-account",
     "kind": "screenshot",
     "source": "demos/b2b-account-en-desktop.png",
@@ -429,12 +450,8 @@
     "origin": "application-demo",
     "credit": null,
     "alt": {
-      "pl": "Konto firmowe i członkowie zespołu w aplikacji SaaS",
-      "en": "Business account and team members in the SaaS application"
-    },
-    "caption": {
-      "pl": "Widok aplikacji z danymi demonstracyjnymi",
-      "en": "Application view with demonstration data"
+      "pl": "Ekran zespołu w panelu SaaS: konto firmowe i lista osób z adresami e-mail",
+      "en": "The team screen of the SaaS dashboard: a company account and a list of people with their email addresses"
     },
     "notes": "Rendered from application components in an isolated demonstration with neutral branding, synthetic data and intercepted writes."
   },
@@ -453,14 +470,65 @@
     "origin": "application-demo",
     "credit": null,
     "alt": {
-      "pl": "Katalog produktów ze stanem przygotowania i dostępnymi działaniami",
-      "en": "Product catalog with preparation status and available actions"
-    },
-    "caption": {
-      "pl": "Widok aplikacji z danymi demonstracyjnymi",
-      "en": "Application view with demonstration data"
+      "pl": "Katalog sprzedawcy: trzy pary butów o różnym statusie przygotowania do przymierzania",
+      "en": "The merchant catalogue: three pairs of shoes at different stages of try-on preparation"
     },
     "notes": "Rendered from application components in an isolated demonstration with neutral branding, synthetic data and intercepted writes."
+  },
+  {
+    "id": "demo-shop-assistant",
+    "kind": "screenshot",
+    "source": "demos/shop-assistant-en-desktop.png",
+    "localizedSources": {
+      "en": "demos/shop-assistant-en-desktop.png",
+      "pl": "demos/shop-assistant-pl-desktop.png"
+    },
+    "mobileSources": {
+      "en": "demos/shop-assistant-en-mobile.png",
+      "pl": "demos/shop-assistant-pl-mobile.png"
+    },
+    "origin": "application-demo",
+    "credit": null,
+    "webpQuality": 90,
+    "alt": {
+      "pl": "Rozmowa z asystentem sklepu: prośba o coś do porannej kawy, do 40 euro, i znaleziony zaparzacz z ceną",
+      "en": "A chat with the store assistant: a shopper asks for something for morning coffee, up to 40 euros, and gets a matching coffee dripper with its price"
+    },
+    "notes": "Captured from the public demo with sample products. The phone crop leaves out the collection counters above the product."
+  },
+  {
+    "id": "demo-project-assistant",
+    "kind": "screenshot",
+    "source": "demos/project-assistant-desktop.png",
+    "mobileSources": {
+      "en": "demos/project-assistant-mobile.png",
+      "pl": "demos/project-assistant-mobile.png"
+    },
+    "origin": "application-demo",
+    "credit": null,
+    "webpQuality": 90,
+    "alt": {
+      "pl": "Rozmowa z asystentem: zlecenie i pytanie agenta o wybór jednego z dwóch rozwiązań",
+      "en": "A conversation with the assistant in Polish: a task and the agent asking which of two solutions to choose"
+    },
+    "notes": "Captured from a temporary copy with sample tasks. The interface exists only in Polish."
+  },
+  {
+    "id": "demo-house-studio",
+    "kind": "screenshot",
+    "source": "demos/house-studio-desktop.png",
+    "mobileSources": {
+      "en": "demos/house-studio-mobile.png",
+      "pl": "demos/house-studio-mobile.png"
+    },
+    "origin": "application-demo",
+    "credit": null,
+    "webpQuality": 86,
+    "alt": {
+      "pl": "Przekrój przykładowego domu w pracowni 3D: stropy, schody i pokoje na pochyłym terenie",
+      "en": "A section through a sample house in the 3D studio: slabs, stairs and rooms on sloping ground"
+    },
+    "notes": "Rendered from a temporary copy with an invented house and terrain."
   },
   {
     "id": "request-automation-flow",

@@ -2,13 +2,20 @@ import {routes, relatedServices, type Locale, type PagePath} from './site.mjs';
 import type { Messages } from '@/src/i18n/context';
 import { readFile } from 'node:fs/promises';
 import type { VisualAsset } from './visuals.mjs';
-import {portfolioProjects, portfolioPath, findPortfolioProject, getPageMetadata, type PortfolioContent} from './portfolio.mjs';
+import {portfolioProjects, portfolioPath, findPortfolioProject, getPageMetadata, sourceLink, type PortfolioContent, type PortfolioProject, type ProjectKind, type ProjectLink} from './portfolio.mjs';
+import {keepShortWords} from './typography.mjs';
 import {compileEditorial, type EditorialDocument} from './editorial.mjs';
 
 export type ArticleMedia = {section: number; after: number; variant: 'wide' | 'inline'; asset: VisualAsset};
 export type Section = {title: string; subtitle: string; paragraphs: string[]; facts?: {term: string; detail: string}[]; media?: ArticleMedia[]};
 export type ServiceCard = {path: PagePath; title: string; paragraphs: string[]; artwork: VisualAsset | null};
-export type PortfolioCard = {id: string; path: PagePath; title: string; category: string; summary: string; technologies: string[]; artwork: VisualAsset};
+export type PortfolioCard = {id: string; path: PagePath; kind: ProjectKind; featured: boolean; title: string; product: string; scope: string; technologies: string[]; links: ProjectLink[]; artwork: VisualAsset};
+export type ProjectPage = Omit<PortfolioContent, 'decisions'> & {
+    id: string; kind: ProjectKind; product: string; technologies: string[]; links: ProjectLink[]; artwork: VisualAsset;
+    decisions: {title: string; text: string; code: {label: string; href: string}[]}[];
+    related: {path: PagePath; title: string}[];
+    next: {path: PagePath; title: string};
+};
 export type SitePageProps = {
     locale: Locale;
     path: PagePath;
@@ -22,6 +29,7 @@ export type SitePageProps = {
     sections: Section[];
     navigation: {path: PagePath; title: string}[];
     portfolioCards: PortfolioCard[];
+    project: ProjectPage | null;
     editorial: EditorialDocument | null;
 };
 
@@ -32,23 +40,37 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
     const cards = path === '/' ? dictionary.cards.software : path === '/sound/' ? dictionary.cards.sound : [];
     const manifest = JSON.parse(await readFile('public/service-visuals/manifest.json', 'utf8')) as Record<Locale, Partial<Record<PagePath, {card: VisualAsset | null; hero: VisualAsset | null; share?: VisualAsset | null; article?: ArticleMedia[]}>>>;
     const artwork = manifest[locale][path]?.hero ?? null;
-    const project = findPortfolioProject(path);
-    const projectIndex = project ? portfolioProjects.indexOf(project) : -1;
-    const neighbor = (index: number) => portfolioProjects[index] ? {path: portfolioPath(portfolioProjects[index]), title: portfolioProjects[index][locale].title} : null;
-    const portfolioCards = path === '/' || path === '/portfolio/' ? portfolioProjects.filter(item => path !== '/' || item.featured).map(item => {
-        const media = manifest[locale][portfolioPath(item)]?.card;
+    const portfolioArtwork = (item: PortfolioProject) => {
+        const media = manifest[locale][portfolioPath(item)]?.hero;
         if (!media) throw new Error(`Missing portfolio artwork: ${item.id}`);
-        return {id: item.id, path: portfolioPath(item), ...item[locale], technologies: item.technologies, artwork: media};
-    }) : [];
+        return media;
+    };
+    const tidy = (text: string) => keepShortWords(locale, text);
+    // The homepage introduces the first featured projects; the list shows all of them.
+    const listed = path === '/portfolio/' ? portfolioProjects : path === '/' ? portfolioProjects.filter(item => item.featured).slice(0, 3) : [];
+    const portfolioCards = listed.map(item => {
+        const {title, product, scope} = item[locale];
+        return {id: item.id, path: portfolioPath(item), kind: item.kind, featured: item.featured, title: tidy(title), product: tidy(product), scope: tidy(scope), technologies: item.technologies, links: item.links, artwork: portfolioArtwork(item)};
+    });
     const metadata = getPageMetadata(locale, path, dictionary.pages);
-    const projectContent = project ? JSON.parse(await readFile(`src/content/portfolio/${locale}/${project.id}.json`, 'utf8')) as PortfolioContent : null;
-    // Both service and project media must reach the compiler with their source paragraphs.
-    const sections = (projectContent?.sections ?? article?.sections ?? []).map((section, index) => ({subtitle: '', ...section, media: (manifest[locale][path]?.article ?? []).filter(item => item.section === index)}));
-    const related = (project?.services ?? relatedServices[path] ?? routes.filter(route => route.startsWith(path.startsWith('/sound/') ? '/sound/' : '/software/') && route !== path).slice(0, 2)).map(route => ({path: route, title: getPageMetadata(locale, route, dictionary.pages).title}));
-    const editorial = compileEditorial({locale, path, sections, intro: projectContent?.intro ?? metadata.intro ?? [],
-        audience: projectContent?.audience, role: projectContent?.role, stack: projectContent?.stack,
-        category: project?.[locale].category, projectId: project?.id, related, previous: project ? neighbor(projectIndex - 1) : null, next: project ? neighbor(projectIndex + 1) : null});
-    if (!editorial && (project || path.startsWith('/software/') || /^\/sound\/.+\/$/.test(path))) throw new Error(`Missing individual editorial composition: ${path}`);
+    const pageLink = (route: PagePath) => ({path: route, title: getPageMetadata(locale, route, dictionary.pages).title});
+    const catalogueEntry = findPortfolioProject(path);
+    let project: ProjectPage | null = null;
+    if (catalogueEntry) {
+        const content = JSON.parse(await readFile(`src/content/portfolio/${locale}/${catalogueEntry.id}.json`, 'utf8')) as PortfolioContent;
+        const following = portfolioProjects[(portfolioProjects.indexOf(catalogueEntry) + 1) % portfolioProjects.length];
+        project = {
+            id: catalogueEntry.id, kind: catalogueEntry.kind, product: tidy(catalogueEntry[locale].product),
+            responsibility: tidy(content.responsibility), problem: tidy(content.problem), status: tidy(content.status),
+            technologies: catalogueEntry.technologies, links: catalogueEntry.links, artwork: portfolioArtwork(catalogueEntry),
+            decisions: content.decisions.map(({title, text, code = []}) => ({title: tidy(title), text: tidy(text), code: code.map(file => sourceLink(catalogueEntry, file))})),
+            related: catalogueEntry.services.map(pageLink), next: {path: portfolioPath(following), title: tidy(following[locale].title)},
+        };
+    }
+    const sections = (article?.sections ?? []).map((section, index) => ({...section, media: (manifest[locale][path]?.article ?? []).filter(item => item.section === index)}));
+    const related = (relatedServices[path] ?? routes.filter(route => route.startsWith(path.startsWith('/sound/') ? '/sound/' : '/software/') && route !== path).slice(0, 2)).map(pageLink);
+    const editorial = compileEditorial({locale, path, sections, intro: metadata.intro ?? [], related});
+    if (!editorial && (path.startsWith('/software/') || /^\/sound\/.+\/$/.test(path))) throw new Error(`Missing individual editorial composition: ${path}`);
     const {intro: pageIntro, ...pageMetadata} = metadata;
     return {
         locale, path, ...pageMetadata, ...(!editorial && pageIntro ? {intro: pageIntro} : {}), messages: dictionary.ui,
@@ -57,8 +79,9 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
             if (path === '/' && !artwork) throw new Error(`Missing card artwork: ${locale} ${card.path}`);
             return {...card, path: card.path as PagePath, artwork};
         }), artwork, shareImage: manifest[locale][path]?.share ?? null, sections: editorial ? [] : sections,
-        navigation: routes.map(route => ({path: route, title: getPageMetadata(locale, route, dictionary.pages).title})),
+        navigation: routes.map(pageLink),
         portfolioCards,
+        project,
         editorial,
     };
 }

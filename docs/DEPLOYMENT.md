@@ -86,7 +86,8 @@ Picomatch dependency paths affected by
 When updating the pinned ESLint consumers, verify their file-search options
 against the adapter or remove the overrides once upstream supports an audited
 matcher. Next.js bundles its own build tooling and the host serves the static
-export without Node.js.
+export without Node.js. `generate-site-files.mjs` and `audit-export.mjs` read the
+exported HTML with jsdom.
 
 Configure these repository or production-environment secrets before using it:
 

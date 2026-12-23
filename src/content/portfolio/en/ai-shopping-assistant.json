@@ -1,0 +1,33 @@
+{
+  "responsibility": "Search, the cart, tests, deployment and the AI agent that calls store functions. The visual starting point and some photos come from the public repository dilums/kimi-k3-ecommerce-storefront.",
+  "problem": "A language model understands a shopper’s request well but can make up a price or a product. In this store the model only chooses a store function, supplies its arguments and writes the reply. Products, prices, totals and cart changes come from application code.",
+  "decisions": [
+    {
+      "title": "The application fills in and calculates prices",
+      "text": "Before a function runs, the application validates the model’s arguments against a Zod schema. The model writes placeholders in its reply, and the application replaces them with prices, totals and price differences calculated from the catalogue. The main agent tests use scripted model responses, so they need no paid calls.",
+      "code": [
+        "src/application/chat/native-tools.ts",
+        "src/application/chat/presentation-validation.ts",
+        "tests/agent-dry.test.ts"
+      ]
+    },
+    {
+      "title": "Retrying a message does not add the product twice",
+      "text": "Fixed rules in code, not the model, decide whether a message is an instruction to add something to the cart. Each addition made by a chat instruction has an ID that is saved together with the cart, so retrying the same message after an error or refreshing the page does not add the product a second time.",
+      "code": [
+        "src/application/chat/cart-authorization.ts",
+        "src/domain/cart/cart.ts",
+        "tests/cart.test.ts"
+      ]
+    },
+    {
+      "title": "Hard filters first, similarity second",
+      "text": "“Something for my morning coffee, up to €40” contains a need and a specific condition. The application turns the conditions given, such as price, category and availability, into a query filter. LanceDB ranks only the products that pass it by vector similarity. Matches that are too weak are dropped.",
+      "code": [
+        "src/infrastructure/catalog/lance-product-repository.ts",
+        "tests/catalog.test.ts"
+      ]
+    }
+  ],
+  "status": "This is a public demo with 86 sample products and no payments or order fulfilment. You can chat in Polish or English; the store interface is in English. When the model provider’s limit is reached, the assistant says when you can try again."
+}

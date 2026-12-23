@@ -1,97 +1,19 @@
 {
-  "intro": [
-    "A task sent by chat or email reaches the operator’s workstation. The assistant uses local or external models and records the work and its result for later review."
-  ],
-  "audience": "An owner managing projects and assigning work to their own workstation remotely.",
-  "role": "Michał Sałek designed, built and maintains the platform. He separated execution and result storage from sending the reply, so a delivery problem does not require repeating completed work.",
-  "sections": [
+  "responsibility": "The whole project: architecture, Python services, a web panel with chat, model adapters and maintenance.",
+  "problem": "An agent can work on a task for a long time, and the mail server, a program or the computer itself can fail before it finishes. After an interruption the system has to know what is already done and not do it again.",
+  "decisions": [
     {
-      "id": "context",
-      "title": "A task sent away from the workstation",
-      "paragraphs": [
-        "Browser chat and email threads are convenient places to start work, but the message alone should not be the only record of a request. The operator needs a durable job, execution status and a record of whether the response was delivered.",
-        "The system accepts instructions within the operator’s permissions and routes them to an appropriate executor. Depending on the task, the executor can work in a repository, run relevant checks and present the outcome. Changes are released only within the authorized scope."
-      ],
-      "items": [
-        {
-          "title": "Two ways to get in touch",
-          "description": "A browser conversation and an email thread feed into the same job handling process."
-        },
-        {
-          "title": "An accessible history",
-          "description": "Stored conversations, jobs and attempts help the operator see what was accepted and where the work stands."
-        },
-        {
-          "title": "Deliberate delivery",
-          "description": "Producing the result and delivering it are separate steps, which matters when email encounters a problem."
-        }
-      ]
+      "title": "Doing the work and sending the reply are separate states",
+      "text": "A task, its configuration and the confirmation that it was accepted are saved to SQLite in one transaction. The state of the work is separate from the state of delivery, so after a mail error only the email is sent again and the agent’s work is not repeated. If it is unclear whether the server accepted a message, the system sends it again with the same Message-ID."
     },
     {
-      "id": "delivery",
-      "title": "From message to project work",
-      "paragraphs": [
-        "The platform runs as supervised processes across Windows and WSL. Separate processes handle mail, HTTP, execution and chat, while jobs and their states are stored locally.",
-        "Profiles and adapters route work to local GPU models or paid providers. The operator can choose an execution profile suited to the task and receive the response in the channel associated with the conversation."
-      ],
-      "items": [
-        {
-          "title": "Accepting a request",
-          "description": "A message creates a durable job that can continue after the browser session has ended."
-        },
-        {
-          "title": "Repository work",
-          "description": "An executor performs authorized actions and checks; the result can include changes or a report."
-        },
-        {
-          "title": "Handling interruptions",
-          "description": "Process identity and job state help determine how to recover after a stop without automatically repeating work."
-        }
-      ]
+      "title": "Resuming without a second copy of the task",
+      "text": "After an interruption the system compares the process ID, its start time and the computer’s boot ID with the saved values. Until it confirms that the previous process has ended, it does not start the task again."
     },
     {
-      "id": "engineering",
-      "title": "Engineering decisions",
-      "paragraphs": [
-        "The central concern is being able to reconstruct what happened and distinguish completed work from a message that still needs to be delivered.",
-        "Remote panel access requires an authorized device, and email tasks are accepted from permitted senders. DKIM signature verification can also be required; access to sensitive settings has a separate approval step."
-      ],
-      "items": [
-        {
-          "title": "Durable storage",
-          "description": "SQLite in WAL mode stores conversations, jobs and states. Transactional intake and an outbox connect state changes to subsequent handling."
-        },
-        {
-          "title": "Separate states",
-          "description": "Execution and delivery have distinct statuses, so an email failure does not mean the work should be repeated."
-        },
-        {
-          "title": "Supervision and recovery",
-          "description": "Process identity and persisted state support recovery after interruption without blindly replaying operations already started."
-        },
-        {
-          "title": "Interchangeable executors",
-          "description": "Adapters and profiles route tasks to Ollama, llama.cpp or paid providers according to the available environment and task."
-        }
-      ]
+      "title": "Tasks only from a known sender",
+      "text": "Email tasks are accepted only from allowed senders, and a DKIM signature can be required. Remote access to the panel requires an authorised device. The agent can ask a question in the same thread and wait for the answer."
     }
   ],
-  "stack": [
-    {
-      "term": "Services",
-      "detail": "Python and FastAPI with separate supervised processes."
-    },
-    {
-      "term": "Data",
-      "detail": "SQLite in WAL mode, durable jobs and an outbox."
-    },
-    {
-      "term": "Channels",
-      "detail": "Browser chat and email through IMAP and SMTP."
-    },
-    {
-      "term": "Models",
-      "detail": "Local Ollama and llama.cpp alongside paid providers selected through profiles and adapters."
-    }
-  ]
+  "status": "This is a tool for my own use that runs on my computer and is still in development. The code is private. The screenshot, in Polish, shows a sample task in which the agent asks for a decision before changing the database."
 }

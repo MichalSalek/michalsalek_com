@@ -73,46 +73,6 @@ export const explanationPlans = {
         step('wave', 'Akcenty', 'Accents', 'Muzyka podkreśla wybrane momenty.', 'Music emphasizes selected moments.'),
         step('music', 'Zakończenie', 'Ending', 'Utwór kończy się wraz z ostatnim kadrem.', 'The track ends with the closing frame.'),
     ])],
-    '/portfolio/b2b-service-platform/': [diagram('delivery-work', 'flow', 'Zadanie poza żądaniem', 'Work outside the request', 'Schemat opisanego podziału obsługi operacji na zasobach.', 'Schematic of the described separation of asset operations.', [
-        step('screen', 'Żądanie', 'Request', 'Użytkownik rozpoczyna operację na zasobie w panelu.', 'A user starts an operation on a resource in the dashboard.'),
-        step('key', 'Dostęp', 'Access check', 'API sprawdza dostęp do zasobu w kontekście konta.', 'The API checks access to the resource in the account context.'),
-        step('task', 'Praca w tle', 'Background work', 'Operacja może być kontynuowana poza żądaniem.', 'The operation can continue outside the request.'),
-    ])],
-    '/portfolio/shopify-product-experience/': [diagram('integration', 'flow', 'Przygotowanie produktu w tle', 'Preparing a product in the background', 'Schemat opisanych zasad miejsc w planie i obsługi ponowień.', 'Schematic of the described plan capacity and retry handling.', [
-        step('task', 'Przygotowanie', 'Preparation', 'Produkt jest kierowany do przygotowania.', 'A product is sent for preparation.'),
-        step('database', 'Miejsce w planie', 'Plan capacity', 'Rezerwacja uwzględnia dostępne miejsce.', 'A reservation accounts for available capacity.'),
-        step('key', 'Klucz operacji', 'Operation key', 'Klucz ogranicza skutki ponownych zgłoszeń.', 'A key limits the effect of repeated submissions.'),
-        step('clock', 'Synchronizacja', 'Synchronization', 'Zadanie może być ponawiane poza pojedynczym żądaniem.', 'Work can be retried outside a single request.'),
-    ])],
-    '/portfolio/technology-product-website/': [diagram('site-foundations', 'flow', 'Od treści do strony', 'From content to page', 'Schemat technicznego sposobu publikacji opisanego serwisu.', 'Schematic of the website’s described publishing architecture.', [
-        step('document', 'Treść', 'Content', 'Informacje są oddzielone od komponentów.', 'Content is separate from components.'),
-        step('layers', 'Komponenty', 'Components', 'Wspólne układy prezentują różne treści.', 'Shared layouts present different content.'),
-        step('code', 'Generowanie', 'Generation', 'Statyczny eksport przygotowuje strony.', 'A static export prepares the pages.'),
-        step('globe', 'Publikacja', 'Publication', 'Cloudflare Pages udostępnia wygenerowane strony.', 'Cloudflare Pages serves the generated pages.'),
-    ])],
-    '/portfolio/editorial-search-analytics/': [diagram('editorial-work', 'flow', 'Praca z artykułem', 'Working with an article', 'Schemat opisanej ścieżki w narzędziu redakcyjnym.', 'Schematic of the described editorial workflow.', [
-        step('person', 'Redaktor', 'Editor', 'Otwiera listę swoich artykułów.', 'Opens a list of their articles.'),
-        step('document', 'Artykuł', 'Article', 'Wybiera publikację do sprawdzenia.', 'Selects a publication to inspect.'),
-        step('search', 'Zapytania', 'Queries', 'Przegląda powiązane zapytania.', 'Reviews associated search queries.'),
-        step('chart', 'Historia', 'History', 'Porównuje kolejne pomiary pozycji.', 'Compares successive position measurements.'),
-    ])],
-    '/portfolio/service-business-platform/': [diagram('service-work', 'hub', 'Kontekst obsługi klienta', 'Customer service context', 'Schemat opisanych elementów pracy usługodawcy i klienta.', 'Schematic of the described work of the professional and client.', [
-        step('person', 'Relacja', 'Relationship', 'Połączone konta tworzą kontekst współpracy.', 'Connected accounts provide the relationship context.'),
-        step('mail', 'Wiadomości', 'Messages', 'Klient i usługodawca mogą rozmawiać.', 'The client and professional can exchange messages.'),
-        step('document', 'Inspiracje', 'Inspiration', 'Klient może przekazywać inspiracje.', 'The client can share inspiration.'),
-        step('clock', 'Historia wizyt', 'Visit history', 'Zapisy pomagają wrócić do wcześniejszych ustaleń.', 'Records help revisit earlier details.'),
-    ])],
-    '/portfolio/remote-ai-assistant/': [diagram('recovery', 'flow', 'Wynik i dostarczenie', 'Result and delivery', 'Schemat rozdzielonych stanów opisanego asystenta.', 'Schematic of the assistant’s separate states.', [
-        step('task', 'Wykonanie', 'Execution', 'Zadanie ma własny stan wykonania.', 'The job has its own execution state.'),
-        step('database', 'Zapis wyniku', 'Stored result', 'Wynik pozostaje zapisany lokalnie.', 'The result remains stored locally.'),
-        step('mail', 'Dostarczenie', 'Delivery', 'Wysłanie odpowiedzi ma osobny stan.', 'Sending the response has a separate state.'),
-    ], step('branch', 'Błąd wysyłki', 'Delivery failure', 'Nie oznacza potrzeby ponowienia wykonanej pracy.', 'It does not mean completed work must be repeated.'))],
-    '/portfolio/3d-house-planning/': [diagram('exploration', 'hub', 'Sprawdzanie koncepcji', 'Examining a concept', 'Schemat dostępnych sposobów oglądania modelu domu.', 'Schematic of available ways to inspect the house model.', [
-        step('house', 'Model na terenie', 'Model on site', 'Dom można oglądać z różnych stron.', 'The house can be viewed from different angles.'),
-        step('layers', 'Przekrój', 'Section', 'Przekrój lub ukrycie kondygnacji odsłania wnętrze.', 'A section or hidden floor reveals the interior.'),
-        step('search', 'Pomiary', 'Measurements', 'Narzędzie pozwala mierzyć odległości.', 'The tool measures distances.'),
-        step('clock', 'Światło', 'Light', 'Data i godzina zmieniają warunki oświetlenia.', 'Date and time change the lighting conditions.'),
-    ])],
 };
 
 export const overviewExplanationPlans = {

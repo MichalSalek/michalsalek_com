@@ -27,5 +27,19 @@ export const legacyContactTopics = {
     "strony internetowe dla firm": "website",
     "automatyzacja procesów w firmie": "automation",
     "raporty i panele dla firmy": "reporting",
-    "rozwój full-stack": "fullstack"
+    "rozwój full-stack": "fullstack",
+    "a saas platform for b2b customers": "saas",
+    "virtual shoe try-on for shopify": "ecommerce",
+    "a website for a virtual try-on product": "product-website",
+    "an application for tracking article search visibility": "reporting",
+    "portfolio and client management for nail stylists": "saas",
+    "a remote ai assistant for project work": "ai-assistant",
+    "a 3d house design studio on real terrain": "3d",
+    "platforma saas dla klientów b2b": "saas",
+    "wirtualna przymierzalnia obuwia dla shopify": "ecommerce",
+    "strona produktu do wirtualnego przymierzania": "product-website",
+    "aplikacja do monitorowania widoczności artykułów": "reporting",
+    "portfolio i obsługa klientek dla stylistek paznokci": "saas",
+    "zdalny asystent ai do pracy nad projektami": "ai-assistant",
+    "pracownia 3d do projektowania domu na rzeczywistym terenie": "3d"
 };

@@ -1,97 +1,35 @@
 {
-  "intro": [
-    "Platforma łączy publiczne portfolio stylistek paznokci z wiadomościami, inspiracjami i historią wizyt, dzięki którym stylistki i klientki mogą wrócić do wcześniejszych ustaleń."
-  ],
-  "audience": "Stylistki paznokci prezentujące swoje prace oraz klientki przygotowujące się do wizyt.",
-  "role": "Michał Sałek odpowiada za koncepcję techniczną, architekturę i rozwój produktu, w tym wspólne kontrakty aplikacji i API, wdrożenia oraz diagnostykę. Korzysta z agentów kodujących i nadzoruje przegląd oraz sprawdzanie zmian.",
-  "sections": [
+  "responsibility": "Projektowanie funkcji, architektura, frontend w React i Next.js, osobne API, PostgreSQL, subskrypcje Stripe, wdrożenia i utrzymanie.",
+  "problem": "Nailfolio pomaga stylistkom utrzymać kontakt z klientkami między wizytami. Stylistka publikuje zdjęcia prac i udostępnia w salonie kod QR do swojego profilu. Klientka wysyła stylistce prośbę o połączenie kont i od razu może do niej napisać. Gdy stylistka przyjmie prośbę, klientka ogląda pełną galerię i zapisuje z niej wzory. Stylistka ma w karcie klientki historię wizyt, zdjęcia efektów i notatki.",
+  "decisions": [
     {
-      "id": "context",
-      "title": "Portfolio i współpraca po pierwszym kontakcie",
-      "paragraphs": [
-        "Zdjęcia stylizacji pomagają klientce wybrać stylistkę. Przed wizytą przydają się inspiracje i rozmowa, a przy kolejnych spotkaniach także dostęp do wcześniejszych ustaleń.",
-        "Platforma łączy te potrzeby z narzędziami do prowadzenia usługi. Klient i usługodawca mogą połączyć swoje konta kodem QR, a następnie pracować w kontekście wspólnej relacji."
-      ],
-      "items": [
-        {
-          "title": "Prezentacja prac",
-          "description": "Portfolio ze zdjęciami pozwala pokazać styl i dotychczasowe realizacje."
-        },
-        {
-          "title": "Kontekst wizyty",
-          "description": "Wiadomości, wybrane inspiracje oraz historia wizyt pomagają wrócić do potrzeb i ustaleń klienta."
-        },
-        {
-          "title": "Prowadzenie produktu",
-          "description": "Konta, uprawnienia i subskrypcje tworzą podstawę korzystania z funkcji przez różne osoby."
-        }
+      "title": "Limit klientek przy równoczesnym przyjmowaniu próśb",
+      "text": "Prośba o połączenie kont nie zajmuje miejsca w limicie, dopóki stylistka jej nie przyjmie. Wtedy aplikacja sprawdza limity obu kont i zapisuje zmianę stanu w jednej transakcji PostgreSQL z poziomem izolacji Serializable. Transakcję przerwaną przez konflikt ponawia (najwyżej trzy próby), a warunek przy zapisie nie pozwala przyjąć tej samej prośby dwa razy.",
+      "code": [
+        "web-1/src/domain/pairing/operations/pair-request.respond.ts",
+        "web-1/src/domain/pairing/operations/pair-request.operations.respond.test.ts",
+        "web-1/src/domain/pairing/operations/pair-request.respond-retry.test.ts"
       ]
     },
     {
-      "id": "delivery",
-      "title": "Od galerii do codziennej obsługi",
-      "paragraphs": [
-        "Publiczne portfolio i część dla zalogowanych użytkowników działają w jednym systemie. Stylistki zarządzają materiałami i notatkami o klientkach, a klientki mogą łączyć konta, wymieniać wiadomości i przesyłać inspiracje. System obejmuje także panel administracyjny.",
-        "Część CRM przechowuje informacje związane z wizytami, aby kolejne spotkanie miało czytelny kontekst. Subskrypcje są powiązane z obsługą płatności Stripe, a produkt rozwijany jest jako aplikacja internetowa z osobnym API.",
-        "Kolejne funkcje są dopracowywane iteracyjnie, od reguł domenowych i kontraktów danych po interfejs. Testy, środowisko stagingowe i sprawdzanie wydania poprzedzają udostępnienie zmian produkcyjnych. Utrzymanie obejmuje diagnozę zdarzeń i możliwość wycofania wydania."
-      ],
-      "items": [
-        {
-          "title": "Połączenie kont",
-          "description": "Kod QR pomaga powiązać klienta z usługodawcą w ramach istniejących kont."
-        },
-        {
-          "title": "Historia współpracy",
-          "description": "Dane wizyt i komunikacja porządkują informacje potrzebne podczas kolejnej obsługi."
-        },
-        {
-          "title": "Subskrypcje",
-          "description": "Obsługa planów i płatności wspiera dostęp do funkcji oferowanych w produkcie."
-        }
+      "title": "Przepustowość sprawdzona pod obciążeniem",
+      "text": "Opisane tu testy k6 uruchamiam w osobnym środowisku CI, z takim opóźnieniem bazy, jakie zmierzono na produkcji. Gdy 300 symulowanych użytkowników otwierało aplikację w ciągu dwóch sekund, 24% wysyłanych wiadomości kończyło się konfliktem zapisu. Zastosowałem blokady wierszy przy wysyłce, ograniczyłem liczbę zapytań i powiększyłem pulę połączeń. Ten sam test przeszedł wtedy bez konfliktów. W osobnym teście z rosnącym ruchem aplikacja przekraczała limit czasu odpowiedzi (1 s dla 95% żądań) dopiero przy 74 żądaniach na sekundę, a przed zmianami już przy 35.",
+      "code": [
+        "web-1/src/domain/messaging/operations/messaging-write.operations.ts",
+        "web-1/src/application/db/database-pool.config.ts",
+        "tests/load/README.md"
       ]
     },
     {
-      "id": "engineering",
-      "title": "Decyzje techniczne",
-      "paragraphs": [
-        "Architektura łączy rozwój funkcji z kontrolą tego, co dzieje się podczas ich wykonania. Typowanie wspiera zgodność kodu, a spójność zapisów i diagnostyka są rozwiązywane w odpowiednich warstwach."
-      ],
-      "items": [
-        {
-          "title": "Wspólne kontrakty",
-          "description": "Typy, walidatory i definicje API są utrzymywane we wspólnym kernelu. Sprawdzane kopie trafiają do aplikacji i API, dzięki czemu łatwiej wykryć rozbieżności."
-        },
-        {
-          "title": "Podział według domeny (DDD)",
-          "description": "Kod interfejsu i operacje serwera są grupowane według funkcji produktu, co ułatwia prześledzenie drogi od ekranu do danych."
-        },
-        {
-          "title": "Jawne wyniki i spójność danych",
-          "description": "Oczekiwane błędy mają typowane warianty. Transakcje i blokady są stosowane tam, gdzie równoczesne operacje wymagają ochrony zapisu."
-        },
-        {
-          "title": "Diagnostyka operacyjna",
-          "description": "Własny EventLog zapisuje poziom istotności, kontekst operacji i identyfikatory powiązanych zdarzeń. Dane wrażliwe są filtrowane, a zapisy buforowane. Alerty anomalii trafiają pocztą, z osobną ścieżką zgłaszania awarii podstawowego rejestru."
-        }
+      "title": "Płatności i e-maile odporne na awarie",
+      "text": "To samo zdarzenie ze Stripe, dostarczone dwa razy, zmienia subskrypcję tylko raz. Tam, gdzie e-maile idą przez kolejkę, zlecenie wysyłki zapisuje się w tej samej transakcji co zmiana danych, a e-mail wychodzi dopiero po jej zatwierdzeniu. Jeśli proces padnie przed wysyłką, zleceniem zajmie się zadanie cykliczne.",
+      "code": [
+        "web-1/src/application/stripe/webhooks/stripe-webhook-claim.ts",
+        "web-1/src/application/email-handler/outbox/email-outbox.writes.ts",
+        "web-1/src/application/email-handler/outbox/email-outbox.job.ts",
+        "web-1/tests/postgres/email-outbox.crash.test.ts"
       ]
     }
   ],
-  "stack": [
-    {
-      "term": "Aplikacja",
-      "detail": "React, TypeScript i Next.js."
-    },
-    {
-      "term": "API i dane",
-      "detail": "Osobne API HTTP, PostgreSQL i Prisma."
-    },
-    {
-      "term": "Płatności",
-      "detail": "Stripe do obsługi subskrypcji i zdarzeń płatniczych."
-    },
-    {
-      "term": "Kontrakty i utrzymanie",
-      "detail": "Wspólny kernel z kontrolowanymi kopiami oraz własny EventLog i alerty."
-    }
-  ]
+  "status": "Aplikacja działa pod adresem nailfolio.app i jest rozwijana po godzinach od 2022 roku. Publiczne repozytorium zawiera wybrane fragmenty kodu, a nie cały produkt. Część kodu piszą agenci AI, a ja ustalam zakres i kryteria odbioru oraz sprawdzam każdą zmianę."
 }

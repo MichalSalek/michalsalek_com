@@ -1,7 +1,6 @@
 import {expect, test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {editorialPaths, editorialPlans} from '../../src/content/editorial.mjs';
-import {portfolioMessages, portfolioProjects, portfolioPath} from '../../src/content/portfolio.mjs';
 import {localePath, site, type Locale, type PagePath} from '../../src/content/site.mjs';
 
 // Keep browser tests isolated from the real contact service and analytics.
@@ -15,22 +14,15 @@ test.beforeEach(async ({page}) => {
 });
 
 const representatives: PagePath[] = [
-    '/software/ai-automation/', '/portfolio/b2b-service-platform/',
-    '/portfolio/shopify-product-experience/', '/portfolio/3d-house-planning/',
-    '/sound/studio/', '/software/fullstack/',
+    '/software/ai-automation/', '/software/backend/', '/software/websites/', '/sound/studio/', '/software/fullstack/',
 ];
 
 type Source = {
     intro?: string[];
-    audience?: string;
-    role?: string;
-    stack?: {term: string; detail: string}[];
     sections: {paragraphs: string[]; items?: {title: string; description: string}[]; facts?: {term: string; detail: string}[]}[];
 };
 
 function sourceFor(locale: Locale, path: PagePath): Source {
-    const project = portfolioProjects.find(candidate => portfolioPath(candidate) === path);
-    if (project) return JSON.parse(readFileSync(`src/content/portfolio/${locale}/${project.id}.json`, 'utf8')) as Source;
     const articles = JSON.parse(readFileSync(`src/content/${locale}-articles.json`, 'utf8')) as Record<string, Source>;
     const pages = (JSON.parse(readFileSync(`src/content/${locale}.json`, 'utf8')) as {pages: Record<string, {intro?: string[]}>}).pages;
     return {...articles[path.slice(1, -1)], intro: pages[path].intro};
@@ -45,7 +37,6 @@ for (const locale of site.locales) {
     for (const path of representatives) {
         test(`${locale} ${path}: editorial structure, keyboard navigation and narrow viewport`, async ({page}) => {
             const plan = editorialPlans[path];
-            const source = sourceFor(locale, path);
             if (test.info().project.name === 'mobile') await page.setViewportSize({width: 320, height: 844});
             await page.goto(localePath(locale, path));
             await page.evaluate(() => document.fonts.ready);
@@ -73,13 +64,6 @@ for (const locale of site.locales) {
                     await expect(exhibit.locator('dd').filter({hasText: item.detail[locale]})).toBeVisible();
                 }
                 await expect(exhibit.locator('a, button, input, select, textarea, [role="button"], [tabindex]:not([tabindex="-1"])')).toHaveCount(0);
-            }
-            if (source.role) {
-                await expect(article.getByRole('heading', {name: portfolioMessages[locale].role, exact: true})).toBeVisible();
-                await expect(article.getByText(source.role, {exact: true})).toBeVisible();
-            }
-            if (path.startsWith('/portfolio/')) {
-                await expect(article.locator('header')).toContainText('Michał Sałek');
             }
             await expect(main.locator('a a, a button, button a, a [role="button"], button button')).toHaveCount(0);
             expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -111,13 +95,12 @@ for (const locale of site.locales) {
                 await expect(article).toHaveCount(1);
                 const text = (await article.innerText()).replace(/\s+/g, ' ');
                 const sourceTexts = [
-                    ...(source.intro ?? []), ...(source.audience ? [source.audience] : []), ...(source.role ? [source.role] : []),
+                    ...(source.intro ?? []),
                     ...source.sections.flatMap(section => [
                         ...section.paragraphs,
                         ...(section.items ?? []).flatMap(item => [item.title, item.description]),
                         ...(section.facts ?? []).flatMap(fact => [fact.term, fact.detail]),
                     ]),
-                    ...(source.stack ?? []).flatMap(entry => [entry.term, entry.detail]),
                 ];
                 for (const value of sourceTexts) expect(text, `${locale} ${path}: ${value}`).toContain(visibleText(value));
             }

@@ -36,15 +36,14 @@ These are drafting guidelines; no public posts or private messages are sent.
 - A clear reply-within-one-day commitment and an invitation to discuss the idea,
   initial feasibility and next steps, repeated in acceptance feedback.
 - Service-specific 1200 x 630 share images and localized metadata in static HTML.
-- Service pages link to relevant anonymous case studies using the portfolio's
-  existing service associations. Those case studies lead to contextual enquiries.
+- Service pages link to relevant projects using the portfolio's existing service
+  associations. Those project pages lead to contextual enquiries.
 - Introductory CTAs scroll to a shared contact section on the current page.
   Compact forms follow every offer and portfolio page; the contact page keeps
   its full form. Automatic subjects follow the service and language, while
   manual subjects and tab-scoped drafts survive navigation.
 - The expanded footer groups services, featured work, technology and audio.
-- Real application-component demonstrations show a business team account and
-  product preparation, with neutral branding and visibly disclosed example data.
+- Project cards and pages open with real application views that use sample data.
 - The existing GA4 integration measures contact intent, first manual editing,
   accepted enquiries, errors and email-client openings without field contents.
   [The contact contract](../CONTACT.md) defines event meanings and limitations.
@@ -56,10 +55,8 @@ need verification after publication; local availability is not that evidence.
 
 ## Next priorities
 
-1. **Evidence within the published portfolio.** Maintain the seven anonymous
-   case studies and add approved interface examples or demonstrations where
-   useful. Keep hypothetical demonstrations identified as examples; generated
-   illustrations are not customer screenshots or measured results.
+1. **Evidence within the published portfolio.** Maintain the eight projects.
+   Illustrations are not customer screenshots or measured results.
 2. **A useful first response.** Keep a brief enquiry record: requested task,
    current tools, desired result, timeframe, budget if known and next agreed step.
    Prepare an estimate around a bounded scope and acceptance criteria. Do not
@@ -72,5 +69,6 @@ need verification after publication; local availability is not that evidence.
    projects are a good fit. Then add a specific use-case page backed by evidence.
    Avoid many near-identical industry pages or a blog written only for keywords.
 
-Keep the current plain company voice. Do not add founder biographies, GitHub
-profiles, invented testimonials, customer counts, savings or delivery guarantees.
+Keep the current plain company voice on the offer pages. The portfolio speaks in
+the first person for Michał Sałek and links to his GitHub and LinkedIn profiles.
+Do not add invented testimonials, customer counts, savings or delivery guarantees.

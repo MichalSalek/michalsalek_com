@@ -24,7 +24,9 @@ async function derivative(id,variant,caption,locale){
  if(variant==='share'){
   let pipeline;
   if(caption){
-   const art=await sharp(source).resize({width:560,height:490,fit:'contain',background:'#fff'}).png().toBuffer();
+   // The phone crop fills the preview better than the wide screenshot.
+   const phone=entry.mobileSources?.[caption.locale];
+   const art=await sharp(phone?await readFile(new URL(phone,library)):source).resize({width:560,height:490,fit:'contain',background:'#fff'}).png().toBuffer();
    const lines=titleLines(caption.title);
    const text=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="white"/><text x="625" y="125" font-family="Arial,sans-serif" font-size="22" fill="#a13d25">Atomic Concept</text>${lines.map((line,index)=>`<text x="625" y="${215+index*50}" font-family="Arial,sans-serif" font-size="38" fill="#202522">${escapeXml(line)}</text>`).join('')}<text x="625" y="555" font-family="Arial,sans-serif" font-size="22" fill="#59645d">Portfolio</text></svg>`);
    pipeline=sharp(text).composite([{input:art,left:32,top:70}]);
@@ -47,7 +49,7 @@ async function derivative(id,variant,caption,locale){
   const src=await save(`${id}-${variant}-${w}`,data);variants.push({src,width:w});
  }
  const fallback=variants.find(v=>v.width>= (variant==='card'?750:1200))??variants.at(-1);
- const result={id,kind:entry.kind,src:fallback.src,srcSet:variants.map(v=>`${v.src} ${v.width}w`).join(', '),width:variant==='card'?375:width,height:variant==='card'?250:height,credit:entry.credit,...(entry.kind==='screenshot'?{fullSrc:variants.at(-1).src}:{})};
+ const result={id,kind:entry.kind,src:fallback.src,srcSet:variants.map(v=>`${v.src} ${v.width}w`).join(', '),width:variant==='card'?375:width,height:variant==='card'?250:height,credit:entry.credit};
  if(entry.mobileSources?.[locale]&&variant!=='mobile'){
   const mobile=await derivative(id,'mobile',undefined,locale);result.mobile={src:mobile.src,width:mobile.width,height:mobile.height};
  }
@@ -58,8 +60,8 @@ if(new Set(Object.values(heroMedia)).size!==Object.keys(heroMedia).length)throw 
 for(const page of routes.filter(path=>path.startsWith('/software/')))if(!heroMedia[page])throw Error(`Missing opening scene: ${page}`);
 for(const locale of site.locales){manifest[locale]={};const pages=new Set([...Object.keys(cardMedia),...Object.keys(heroMedia),...Object.keys(articleMedia)]);
  const articles=JSON.parse(await readFile(new URL(`../src/content/${locale}-articles.json`,import.meta.url),'utf8'));
- for(const page of pages){const localize=asset=>{const entry=catalog.find(e=>e.id===asset.id);return {...asset,alt:entry.alt[locale],...(entry.caption?.[locale]?{caption:entry.caption[locale]}:{})};};const project=findPortfolioProject(page);const card=cardMedia[page]?localize(await derivative(cardMedia[page],'card',undefined,locale)):null;const hero=heroMedia[page]?localize(await derivative(heroMedia[page],'wide',undefined,locale)):null;const share=heroMedia[page]?localize(await derivative(heroMedia[page],'share',project?{locale,title:project[locale].title}:undefined,locale)):null;const article=[];
-  const sections=project?JSON.parse(await readFile(new URL(`../src/content/portfolio/${locale}/${project.id}.json`,import.meta.url),'utf8')).sections:articles[page.slice(1,-1)]?.sections;
+ for(const page of pages){const localize=asset=>{const entry=catalog.find(e=>e.id===asset.id);return {...asset,alt:entry.alt[locale]};};const project=findPortfolioProject(page);const card=cardMedia[page]?localize(await derivative(cardMedia[page],'card',undefined,locale)):null;const hero=heroMedia[page]?localize(await derivative(heroMedia[page],'wide',undefined,locale)):null;const share=heroMedia[page]?localize(await derivative(heroMedia[page],'share',project?{locale,title:project[locale].title}:undefined,locale)):null;const article=[];
+  const sections=articles[page.slice(1,-1)]?.sections;
   const seen=new Set(heroMedia[page]?[heroMedia[page]]:[]);
   for(const placement of articleMedia[page]??[]){
    if(seen.has(placement.asset))throw Error(`Repeated article image: ${page} ${placement.asset}`);seen.add(placement.asset);

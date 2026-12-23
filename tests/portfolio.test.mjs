@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { portfolioProjects, portfolioIndex, portfolioPath, portfolioRoutes, findPortfolioProject, getPageMetadata, projectsForService } from '../src/content/portfolio.mjs';
+import sharp from 'sharp';
+import { owner, availability } from '../src/content/owner.mjs';
+import { portfolioProjects, openSourceProjects, portfolioMessages, sourceLink, portfolioIndex, portfolioPath, portfolioRoutes, findPortfolioProject, getPageMetadata, projectsForService } from '../src/content/portfolio.mjs';
+import { keepShortWords } from '../src/content/typography.mjs';
 import { routes, site, standardRoutes } from '../src/content/site.mjs';
 
 const nonempty = (value, label) => assert.equal(typeof value === 'string' && value.trim().length > 0, true, label);
@@ -37,11 +40,11 @@ test('portfolio catalogue has unique identities, localized summaries and registe
         assert(validDate(project.updatedAt), `${project.id}: updated date`);
         assert(project.updatedAt >= project.publishedAt, `${project.id}: update precedes publication`);
         assert(project.services.length > 0);
-        assert(project.technologies.length > 0 && project.technologies.length <= 6, `${project.id}: technology badges`);
+        assert(project.technologies.length > 0 && project.technologies.length <= 9, `${project.id}: short technology list`);
         assert.equal(new Set(project.technologies).size, project.technologies.length, `${project.id}: duplicate technology`);
         project.technologies.forEach(value => nonempty(value, `${project.id}: technology`));
         for (const service of project.services) assert(standardRoutes.includes(service), `${project.id}: ${service}`);
-        for (const locale of site.locales) for (const field of ['title', 'category', 'summary', 'description']) {
+        for (const locale of site.locales) for (const field of ['title', 'short', 'product', 'scope', 'description']) {
             nonempty(project[locale][field], `${project.id} ${locale} ${field}`);
         }
     }
@@ -66,8 +69,55 @@ test('metadata resolver covers portfolio and regular pages and rejects unknown i
     assert.throws(() => getPageMetadata('de', '/portfolio/', {}), /Unknown locale/);
 });
 
-test('all case studies have meaningful content and corresponding locale structure', async () => {
-    const sectionIds = ['context', 'delivery', 'engineering'];
+test('project kind decides confidentiality and public links', () => {
+    for (const project of portfolioProjects) {
+        assert(['own', 'client'].includes(project.kind), `${project.id}: kind`);
+        // DECISION: NDA belongs to client work; a client project never links to its product or code.
+        if (project.kind === 'client') assert.deepEqual(project.links, [], `${project.id}: client links`);
+        assert.equal(Boolean(project.repository), project.links.some(link => link.kind === 'code'), `${project.id}: code link and pinned repository`);
+        for (const link of project.links) {
+            assert(['app', 'demo', 'code'].includes(link.kind), `${project.id}: ${link.kind}`);
+            assert.equal(new URL(link.href).protocol, 'https:');
+        }
+    }
+    for (const locale of site.locales) {
+        assert.match(portfolioMessages[locale].kinds.client, /NDA/);
+        assert.doesNotMatch(portfolioMessages[locale].kinds.own, /NDA/);
+    }
+    for (const project of openSourceProjects) assert(project.href.startsWith(`${owner.links.github}/`), project.name);
+});
+
+test('three or four featured projects lead the catalogue', () => {
+    const featured = portfolioProjects.filter(project => project.featured);
+    assert(featured.length === 3 || featured.length === 4);
+    assert.deepEqual(portfolioProjects.slice(0, featured.length), featured);
+});
+
+test('featured projects show screenshots, each with a phone version in the reserved proportions', async () => {
+    const catalog = JSON.parse(await readFile('assets/library/catalog.json', 'utf8'));
+    for (const project of portfolioProjects) {
+        const cover = catalog.find(asset => asset.id === project.cover);
+        assert(cover, `${project.id}: cover`);
+        if (project.featured) assert.equal(cover.kind, 'screenshot', `${project.id}: screenshot`);
+        if (cover.kind !== 'screenshot') continue;
+        for (const locale of site.locales) for (const [file, ratio] of [[cover.localizedSources?.[locale] ?? cover.source, 16 / 10], [cover.mobileSources[locale], 4 / 3]]) {
+            const {width, height} = await sharp(`assets/library/${file}`).metadata();
+            assert(Math.abs(width / height - ratio) < 0.01, `${file}: the page reserves ${ratio.toFixed(2)}, the file has ${(width / height).toFixed(2)}`);
+        }
+    }
+});
+
+test('owner profile keeps equal facts in both languages and one availability switch', () => {
+    assert.deepEqual(Object.keys(owner.pl), Object.keys(owner.en));
+    for (const locale of site.locales) for (const [field, value] of Object.entries(owner[locale])) nonempty(value, `${locale} ${field}`);
+    if (availability) for (const locale of site.locales) nonempty(availability[locale], `${locale} availability`);
+    for (const locale of site.locales) {
+        assert.match(owner[locale].experience, /^8 /);
+        for (const technology of owner.stack) assert(owner[locale].homepage.includes(technology), `${locale} homepage: ${technology}`);
+    }
+});
+
+test('all project pages have complete content and corresponding locale structure', async () => {
     const expectedFiles = portfolioProjects.map(project => `${project.id}.json`).sort();
     for (const locale of site.locales) {
         const files = (await readdir(`src/content/portfolio/${locale}`)).filter(name => name.endsWith('.json')).sort();
@@ -78,29 +128,28 @@ test('all case studies have meaningful content and corresponding locale structur
         for (const locale of site.locales) {
             const data = JSON.parse(await readFile(`src/content/portfolio/${locale}/${project.id}.json`, 'utf8'));
             const label = `${project.id} ${locale}`;
-            nonempty(data.audience, `${label} audience`);
-            nonempty(data.role, `${label} role`);
-            assert(Array.isArray(data.intro) && data.intro.length > 0, `${label} intro`);
-            data.intro.forEach(text => nonempty(text, `${label} intro paragraph`));
-            assert(Array.isArray(data.sections), `${label} sections`);
-            assert.deepEqual(data.sections.map(section => section.id), sectionIds, label);
-            for (const section of data.sections) {
-                nonempty(section.title, `${label} ${section.id} title`);
-                assert(Array.isArray(section.paragraphs) && section.paragraphs.length > 0, `${label} ${section.id} paragraphs`);
-                section.paragraphs.forEach(text => nonempty(text, `${label} ${section.id} paragraph`));
-                assert(Array.isArray(section.items), `${label} ${section.id} items`);
-                for (const item of section.items) {
-                    nonempty(item.title, `${label} ${section.id} item title`);
-                    nonempty(item.description, `${label} ${section.id} item description`);
+            assert.deepEqual(Object.keys(data), ['responsibility', 'problem', 'decisions', 'status'], label);
+            for (const field of ['responsibility', 'problem', 'status']) nonempty(data[field], `${label} ${field}`);
+            assert(data.decisions.length >= 2 && data.decisions.length <= 3, `${label}: two or three decisions`);
+            for (const decision of data.decisions) {
+                nonempty(decision.title, `${label} decision title`);
+                nonempty(decision.text, `${label} decision text`);
+                for (const file of decision.code ?? []) {
+                    assert(project.repository, `${label}: code without a public repository`);
+                    assert(sourceLink(project, file).href.startsWith(`${project.repository.url}/blob/${project.repository.commit}/`), `${label}: ${file}`);
                 }
             }
-            assert(Array.isArray(data.stack) && data.stack.length > 0, `${label} stack`);
-            for (const item of data.stack) {
-                nonempty(item.term, `${label} stack term`);
-                nonempty(item.detail, `${label} stack detail`);
-            }
-            structures.push({intro: data.intro.length, sections: data.sections.map(section => ({id: section.id, paragraphs: section.paragraphs.length, items: section.items.length})), stack: data.stack.length});
+            structures.push(data.decisions.map(decision => decision.code ?? []));
         }
         assert.deepEqual(structures[0], structures[1], `${project.id}: locale structure differs`);
+        if (project.repository) {
+            assert.match(project.repository.commit, /^[0-9a-f]{40}$/);
+            assert(structures[0].some(files => files.length > 0), `${project.id}: decisions point to code`);
+        }
     }
+});
+
+test('Polish one-letter words stay with the next word', () => {
+    assert.equal(keepShortWords('pl', 'Praca w domu i w biurze (z psem)'), 'Praca w\u00a0domu i\u00a0w\u00a0biurze (z\u00a0psem)');
+    assert.equal(keepShortWords('en', 'I work in a studio'), 'I work in a studio');
 });

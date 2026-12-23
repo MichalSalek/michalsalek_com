@@ -1,0 +1,33 @@
+{
+  "responsibility": "Agent AI wywołujący funkcje sklepu, wyszukiwanie, koszyk, testy i wdrożenie. Wygląd sklepu oparłem na publicznym repozytorium dilums/kimi-k3-ecommerce-storefront, z którego pochodzi też część zdjęć.",
+  "problem": "Model językowy dobrze rozumie prośbę klienta, ale potrafi zmyślić cenę albo produkt. W tym sklepie model tylko wybiera funkcję sklepu, podaje jej argumenty i pisze odpowiedź. Produkty, ceny, sumy i zmiany w koszyku pochodzą z kodu aplikacji.",
+  "decisions": [
+    {
+      "title": "Ceny wstawia i liczy aplikacja",
+      "text": "Zanim funkcja się uruchomi, aplikacja sprawdza schematem Zod argumenty podane przez model. W odpowiedzi model wpisuje znaczniki, a aplikacja wstawia w ich miejsce ceny, sumy i różnice wyliczone z katalogu. Podstawowe testy agenta używają przygotowanych odpowiedzi modelu, więc nie wymagają płatnych wywołań.",
+      "code": [
+        "src/application/chat/native-tools.ts",
+        "src/application/chat/presentation-validation.ts",
+        "tests/agent-dry.test.ts"
+      ]
+    },
+    {
+      "title": "Ponowienie wiadomości nie dodaje produktu drugi raz",
+      "text": "O tym, czy wiadomość jest poleceniem dodania do koszyka, decydują stałe reguły w kodzie, a nie model. Każde dodanie produktu zlecone w rozmowie ma identyfikator zapisywany razem z koszykiem. Ponowienie tej samej wiadomości po błędzie albo odświeżenie strony nie dodaje więc produktu drugi raz.",
+      "code": [
+        "src/application/chat/cart-authorization.ts",
+        "src/domain/cart/cart.ts",
+        "tests/cart.test.ts"
+      ]
+    },
+    {
+      "title": "Najpierw twarde filtry, potem podobieństwo",
+      "text": "Prośba „coś do porannej kawy, do 40 euro” zawiera opis potrzeby i konkretny warunek. Aplikacja zamienia podane warunki, takie jak cena, kategoria i dostępność, na filtr zapytania. LanceDB układa według podobieństwa wektorów tylko produkty, które go spełniają. Zbyt słabe dopasowania są odrzucane.",
+      "code": [
+        "src/infrastructure/catalog/lance-product-repository.ts",
+        "tests/catalog.test.ts"
+      ]
+    }
+  ],
+  "status": "To publiczne demo z 86 przykładowymi produktami, bez płatności i realizacji zamówień. Z asystentem można rozmawiać po polsku i angielsku, a interfejs sklepu jest po angielsku. Gdy skończy się limit u dostawcy modelu, asystent podaje, po jakim czasie można spróbować ponownie."
+}

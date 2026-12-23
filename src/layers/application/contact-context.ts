@@ -1,6 +1,6 @@
 import {localePath, routes, site, type Locale, type PagePath} from '../../content/site.mjs';
 import {legacyContactTopics} from '../../content/contact-legacy-topics.mjs';
-import {portfolioPath, portfolioProjects} from '../../content/portfolio.mjs';
+import {findPortfolioProject, portfolioPath, portfolioProjects} from '../../content/portfolio.mjs';
 
 export const CONTACT_ANCHOR = 'project-contact';
 export const contactTopics = {
@@ -31,16 +31,13 @@ const serviceTopics: Record<string, ContactTopic> = {
     'custom-software': 'application', reporting: 'reporting', fullstack: 'fullstack', architecture: 'architecture',
     backend: 'backend', frontend: 'frontend', studio: 'studio', soundtracks: 'music',
 };
-const projectTopics: Record<string, ContactTopic> = {
-    'b2b-service-platform': 'saas', 'shopify-product-experience': 'ecommerce', 'technology-product-website': 'product-website',
-    'editorial-search-analytics': 'reporting', 'service-business-platform': 'saas', 'remote-ai-assistant': 'ai-assistant', '3d-house-planning': '3d',
-};
 export function isContactTopic(value: unknown): value is ContactTopic {
     return typeof value === 'string' && Object.hasOwn(contactTopics, value);
 }
 export function topicForPage(path: PagePath): ContactTopic {
     const parts = path.split('/').filter(Boolean);
-    if (parts[0] === 'portfolio' && parts[1]) return isContactTopic(projectTopics[parts[1]]) ? projectTopics[parts[1]] : 'software';
+    const project = findPortfolioProject(path);
+    if (project) return isContactTopic(project.contactTopic) ? project.contactTopic : 'software';
     if (parts[1]) return isContactTopic(serviceTopics[parts[1]]) ? serviceTopics[parts[1]] : 'general';
     return parts[0] === 'sound' ? 'sound' : path === '/' || path === '/portfolio/' ? 'software' : 'general';
 }

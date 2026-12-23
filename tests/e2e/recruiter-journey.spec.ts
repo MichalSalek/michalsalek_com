@@ -1,5 +1,6 @@
 import {expect, test} from '@playwright/test';
-import {portfolioMessages, portfolioPath, portfolioProjects} from '../../src/content/portfolio.mjs';
+import {availability, owner} from '../../src/content/owner.mjs';
+import {portfolioMessages} from '../../src/content/portfolio.mjs';
 import {localePath, servicesAnchor, site} from '../../src/content/site.mjs';
 import {contactTopics} from '../../src/layers/application/contact-context';
 
@@ -13,14 +14,42 @@ test.beforeEach(async ({page}) => {
 });
 
 for (const locale of site.locales) {
-    test(`${locale}: a recruiter can identify the developer and assess each case`, async ({page}) => {
+    const labels = portfolioMessages[locale];
+
+    test(`${locale}: the first phone screen answers who, what, when and how to reach`, async ({page}) => {
+        await page.setViewportSize({width: 390, height: 664});
+        await page.goto(localePath(locale, '/portfolio/'));
+        await page.evaluate(() => document.fonts.ready);
+        const introduction = page.locator('.owner-introduction');
+        const facts = [
+            introduction.getByRole('heading', {level: 1, name: owner.name}), introduction.getByText(owner[locale].role, {exact: true}),
+            introduction.getByText(owner.stack.join(', '), {exact: true}), introduction.getByText(owner[locale].experience),
+            introduction.getByRole('link', {name: labels.recruitment, exact: true}),
+            introduction.getByRole('link', {name: 'GitHub', exact: true}), introduction.getByRole('link', {name: 'LinkedIn', exact: true}),
+            ...(availability ? [introduction.getByText(availability[locale])] : []),
+        ];
+        for (const fact of facts) await expect(fact).toBeInViewport({ratio: 1});
+        await expect(introduction.getByRole('link', {name: 'GitHub', exact: true})).toHaveAttribute('href', owner.links.github);
+        await expect(introduction.getByRole('link', {name: 'LinkedIn', exact: true})).toHaveAttribute('href', owner.links.linkedin);
+        // Business visitors keep a way back to the company offer.
+        await expect(introduction.getByRole('link', {name: labels.services.link, exact: true})).toHaveAttribute('href', `${localePath(locale, '/')}#${servicesAnchor}`);
+        await introduction.getByRole('link', {name: labels.recruitment, exact: true}).click();
+        await expect(page.locator('[name="subject"]')).toHaveValue(contactTopics.recruitment[locale]);
+        await expect(page).toHaveURL(url => url.pathname === localePath(locale, '/contact/') && url.searchParams.get('from') === localePath(locale, '/portfolio/'));
+        await expect(page.locator('.contact-invitation')).toContainText(locale === 'pl' ? 'rekrutacji' : 'hiring');
+    });
+
+    test(`${locale}: the homepage stays a company page and names the developer behind it`, async ({page}) => {
         await page.goto(localePath(locale, '/'));
         const home = page.locator('main');
-        await expect(home).toContainText('Michał Sałek');
-        await expect(home).toContainText('2019');
-        await expect(home.locator('.home-intro')).toContainText('Node.js');
-        const skills = home.locator('.owner-profile').getByRole('link', {name: locale === 'pl' ? 'Technologie' : 'Tech stack', exact: true});
-        await expect(skills).toHaveAttribute('href', localePath(locale, '/software/fullstack/'));
+        const profile = home.locator('.owner-profile');
+        await expect(profile).toContainText(owner.name);
+        await expect(profile).toContainText(owner[locale].role);
+        await expect(profile).toContainText(owner[locale].experience);
+        await expect(profile.getByRole('link', {name: 'GitHub', exact: true})).toHaveAttribute('href', owner.links.github);
+        await expect(profile.getByRole('link', {name: labels.recruiters, exact: true})).toHaveAttribute('href', new RegExp(`^${localePath(locale, '/contact/')}\\?topic=recruitment`));
+        // DECISION: Availability for employment is stated in the portfolio only.
+        if (availability) await expect(home).not.toContainText(availability[locale]);
         const contact = home.locator('.home-intro').getByRole('link', {name: locale === 'pl' ? 'Porozmawiajmy o współpracy' : 'Discuss working together'});
         await expect(contact).toHaveAttribute('href', '#project-contact');
         await home.locator(`.home-intro a[href="#${servicesAnchor}"]`).click();
@@ -28,31 +57,5 @@ for (const locale of site.locales) {
         await page.goto(localePath(locale, '/software/fullstack/'));
         await page.locator(`.breadcrumbs a[href="${localePath(locale, '/')}#${servicesAnchor}"]`).click();
         await expect(page.locator(`#${servicesAnchor}`)).toBeInViewport();
-
-        await page.goto(localePath(locale, '/portfolio/'));
-        await expect(page.locator('main header')).toContainText('Michał Sałek');
-        await page.locator('main header a[href*="topic=recruitment"]').click();
-        await expect(page.locator('[name="subject"]')).toHaveValue(contactTopics.recruitment[locale]);
-        await expect(page).toHaveURL(url => url.pathname === localePath(locale, '/contact/') && url.searchParams.get('from') === localePath(locale, '/portfolio/'));
-        for (const project of portfolioProjects) {
-            await page.goto(localePath(locale, portfolioPath(project)));
-            const article = page.locator('main article[data-editorial-kind="project"]');
-            const opening = article.locator('header');
-            await expect(opening).toContainText('Michał Sałek');
-            await expect(opening.getByRole('heading', {name: portfolioMessages[locale].role, exact: true})).toBeVisible();
-            await expect(opening.getByRole('list', {name: portfolioMessages[locale].technologies}).locator('li')).toHaveText(project.technologies);
-            await expect(opening.getByText('NDA', {exact: true})).toBeVisible();
-
-            if (['b2b-service-platform', 'shopify-product-experience'].includes(project.id)) {
-                const demoLink = opening.locator('a[href="#editorial-demos-title"]');
-                await expect(demoLink).toBeVisible();
-                await demoLink.click();
-                await expect(page).toHaveURL(/#editorial-demos-title$/);
-                await expect(article.locator('#editorial-demos-title')).toBeInViewport();
-                await expect(article.locator('[data-application-demo="true"]')).toHaveCount(1);
-            }
-        }
-        await page.goto(localePath(locale, '/contact/'));
-        await expect(page.locator('.contact-invitation')).toContainText(locale === 'pl' ? 'rekrutacji' : 'hiring');
     });
 }

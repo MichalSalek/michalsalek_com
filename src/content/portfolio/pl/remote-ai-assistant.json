@@ -1,97 +1,19 @@
 {
-  "intro": [
-    "Zadanie wysłane przez czat lub e-mail trafia na komputer operatora. Asystent korzysta z modeli lokalnych lub zewnętrznych i zapisuje przebieg pracy oraz wynik, do których można wrócić."
-  ],
-  "audience": "Właściciel prowadzący projekty i zlecający pracę na własnym stanowisku także zdalnie.",
-  "role": "Michał Sałek zaprojektował, zbudował i utrzymuje platformę. Oddzielił wykonanie zadania i zapis jego wyniku od wysłania odpowiedzi, żeby nie powtarzać ukończonej pracy w razie problemu z dostarczeniem.",
-  "sections": [
+  "responsibility": "Cały projekt, czyli architektura, usługi w Pythonie, panel z czatem, adaptery modeli i utrzymanie.",
+  "problem": "Agent pracuje nad zadaniem długo, a w tym czasie może zawieść poczta, program albo sam komputer. Po przerwie trzeba wiedzieć, co już zrobiono, i nie wykonywać tego drugi raz.",
+  "decisions": [
     {
-      "id": "context",
-      "title": "Zadanie wysłane z dala od stanowiska",
-      "paragraphs": [
-        "Czat w przeglądarce i wątki e-mail są wygodnymi sposobami rozpoczęcia pracy, ale sama wiadomość nie powinna być jedynym śladem zlecenia. Potrzebne są trwały zapis zadania, stan wykonania i informacja o dostarczeniu odpowiedzi.",
-        "System przyjmuje instrukcje w ramach uprawnień operatora i kieruje je do odpowiedniego wykonawcy. W zależności od zadania może on pracować w repozytorium, uruchamiać odpowiednie kontrole i przedstawić wynik. Wydanie zmian odbywa się tylko w dozwolonym zakresie."
-      ],
-      "items": [
-        {
-          "title": "Dwa kanały kontaktu",
-          "description": "Rozmowa w przeglądarce oraz korespondencja e-mail prowadzą do tego samego procesu obsługi zadań."
-        },
-        {
-          "title": "Dostęp do historii",
-          "description": "Zapis rozmów, zleceń i prób pomaga sprawdzić, co zostało przyjęte i na jakim etapie znajduje się praca."
-        },
-        {
-          "title": "Świadome przekazanie wyniku",
-          "description": "Wynik pracy i jego dostarczenie są osobnymi etapami, co ma znaczenie przy problemach z pocztą."
-        }
-      ]
+      "title": "Wykonanie i wysyłka to dwa osobne stany",
+      "text": "Zlecenie, jego konfiguracja i potwierdzenie przyjęcia są zapisywane w SQLite w jednej transakcji. Stan wykonania jest oddzielony od stanu wysyłki, więc po błędzie poczty system ponawia tylko wysłanie e-maila, a nie pracę agenta. Gdy nie wiadomo, czy serwer przyjął wiadomość, system wysyła ją ponownie z tym samym Message-ID."
     },
     {
-      "id": "delivery",
-      "title": "Od wiadomości do pracy nad projektem",
-      "paragraphs": [
-        "Platforma działa jako zestaw nadzorowanych procesów na Windows i WSL. Osobne procesy obsługują pocztę, HTTP, wykonanie i czat, a zadania oraz ich stan są przechowywane lokalnie.",
-        "Profile i adaptery kierują pracę do lokalnych modeli GPU lub płatnych dostawców. Operator może dobrać sposób wykonania do zadania, a odpowiedź otrzymać w kanale związanym z rozmową."
-      ],
-      "items": [
-        {
-          "title": "Przyjęcie zlecenia",
-          "description": "Wiadomość prowadzi do zapisu zadania, które może być wykonane także po zakończeniu sesji w przeglądarce."
-        },
-        {
-          "title": "Praca w repozytorium",
-          "description": "Wykonawca realizuje uprawnione działania i kontrole; rezultat może obejmować zmiany lub raport."
-        },
-        {
-          "title": "Obsługa przerwy",
-          "description": "Stan procesu i zadania pomaga ustalić, jak wznowić pracę po zatrzymaniu, bez automatycznego powielania działań."
-        }
-      ]
+      "title": "Wznawianie bez drugiej kopii zadania",
+      "text": "Po przerwie system porównuje z zapisanymi wartościami numer procesu, czas jego startu i identyfikator uruchomienia komputera. Dopóki nie potwierdzi, że poprzedni proces się skończył, nie uruchamia zadania ponownie."
     },
     {
-      "id": "engineering",
-      "title": "Decyzje techniczne",
-      "paragraphs": [
-        "Najważniejsza jest możliwość odtworzenia przebiegu zadania i odróżnienia pracy wykonanej od wiadomości, która dopiero czeka na dostarczenie.",
-        "Zdalny dostęp do panelu wymaga autoryzowanego urządzenia, a poczta przyjmuje zadania od dozwolonych nadawców. Można też wymagać weryfikacji podpisu DKIM; dostęp do wrażliwych ustawień chroni osobne potwierdzenie."
-      ],
-      "items": [
-        {
-          "title": "Trwały zapis",
-          "description": "SQLite w trybie WAL przechowuje rozmowy, zadania i stany. Transakcyjne przyjęcie oraz kolejka wysyłek wiążą zmianę stanu z dalszą obsługą."
-        },
-        {
-          "title": "Oddzielne stany",
-          "description": "Wykonanie i dostarczenie mają osobne statusy, dlatego błąd e-maila nie oznacza potrzeby ponownego wykonania pracy."
-        },
-        {
-          "title": "Nadzór i odzyskiwanie",
-          "description": "Tożsamość procesów oraz zapisany stan wspierają odzyskiwanie po przerwaniu, bez ślepego powtarzania rozpoczętych operacji."
-        },
-        {
-          "title": "Wymienni wykonawcy",
-          "description": "Adaptery i profile pozwalają kierować zadania do Ollama, llama.cpp lub płatnych dostawców, zależnie od dostępnego środowiska i potrzeb."
-        }
-      ]
+      "title": "Zlecenia tylko od znanego nadawcy",
+      "text": "Zlecenia wysłane e-mailem są przyjmowane tylko od dozwolonych nadawców i można wymagać podpisu DKIM. Zdalny dostęp do panelu wymaga autoryzowanego urządzenia. Agent może zadać pytanie w wątku zlecenia i poczekać na odpowiedź."
     }
   ],
-  "stack": [
-    {
-      "term": "Usługi",
-      "detail": "Python i FastAPI, z osobnymi nadzorowanymi procesami."
-    },
-    {
-      "term": "Dane",
-      "detail": "SQLite w trybie WAL, trwałe zadania i kolejka wysyłek."
-    },
-    {
-      "term": "Kanały",
-      "detail": "Czat przeglądarkowy oraz poczta IMAP i SMTP."
-    },
-    {
-      "term": "Modele",
-      "detail": "Lokalne Ollama i llama.cpp oraz płatni dostawcy wybierani przez profile i adaptery."
-    }
-  ]
+  "status": "To narzędzie na własny użytek, które działa na moim komputerze i które nadal rozwijam. Kod jest prywatny. Zrzut ekranu pokazuje przykładowe zlecenie, w którym agent pyta o decyzję przed zmianą w bazie."
 }

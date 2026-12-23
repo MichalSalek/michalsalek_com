@@ -9,11 +9,6 @@ import {contactHref, contactTopics, topicForPage} from '@/src/layers/application
 import styles from './footer.module.css';
 
 const technologySlugs = ['fullstack', 'architecture', 'backend', 'frontend'];
-const projectLabels: Record<string, {en: string; pl: string}> = {
-    'b2b-service-platform': {en: 'B2B SaaS platform', pl: 'Platforma B2B SaaS'},
-    'shopify-product-experience': {en: 'E-commerce application', pl: 'Aplikacja e-commerce'},
-    'remote-ai-assistant': {en: 'AI assistant', pl: 'Asystent AI'},
-};
 
 export const FooterPartial = () => {
     const {messages, locale, path: currentPath} = useLocale();
@@ -22,7 +17,7 @@ export const FooterPartial = () => {
     const sound = standardRoutes.filter(path => path.startsWith('/sound/'));
     const groups = [
         {title: messages.footerServices, links: primaryServices.map(path => ({path, label: contactTopics[topicForPage(path)][locale]}))},
-        {title: messages.footerProjects, links: [{path: '/portfolio/', label: portfolioMessages[locale].all}, ...portfolioProjects.filter(project => project.featured).map(project => ({path: portfolioPath(project), label: projectLabels[project.id]?.[locale] ?? project[locale].title}))]},
+        {title: messages.footerProjects, links: [{path: '/portfolio/', label: portfolioMessages[locale].all}, ...portfolioProjects.filter(project => project.featured).map(project => ({path: portfolioPath(project), label: project[locale].short}))]},
         {title: messages.footerTechnology, links: technology.map(path => ({path, label: label(path)}))},
         {title: messages.footerSound, links: sound.map(path => ({path, label: path === '/sound/' ? messages.sound : label(path)}))},
     ];

@@ -1,7 +1,7 @@
 # Enquiries and navigation
 
-The site shares one contact form across both locales. Each of the 22 offer and
-portfolio pages has one compact section before the global footer. `/contact/`
+The site shares one contact form across both locales. Each offer and
+portfolio page has one compact section before the global footer. `/contact/`
 uses the full presentation; sitemap and error pages use contact links. The footer
 has no form. `ContactSection` owns the invitation and anchor; `ContactFormOrganism`
 owns fields, validation and feedback. Compact fields are ordered email, subject,
@@ -71,7 +71,7 @@ explicit light hover/focus styles on indigo.
 
 Static HTML retains the fields and real navigation links. Markdown mirrors and
 `llms-full.txt` exclude the form internals, feedback and repeated invitation,
-retaining article content, demonstration captions and one contact line per page.
+retaining article content, screenshot descriptions and one contact line per page.
 The export audit checks the full route set for form counts, footer groups, source
 images, metadata and discovery parity. Browser tests intercept delivery and
 analytics; capture inventories compare expected and captured route/locale views.

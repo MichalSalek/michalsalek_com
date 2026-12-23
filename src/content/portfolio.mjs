@@ -1,142 +1,218 @@
-// Public, anonymous project summaries. Full case studies are loaded only at build time.
+// Public project catalogue. The order drives the list, neighbours and structured data.
+// kind: 'client' projects stay anonymous (NDA); 'own' projects may link to code and a live application.
+// cover: an asset from the library, ideally a real screenshot with sample data. `short` names the project in navigation.
+// repository.commit pins links to source files, so a later refactor cannot break them.
 export const portfolioProjects = [
     {
-        id: 'b2b-service-platform', slug: 'b2b-service-platform', cover: 'portfolio-b2b', featured: true,
-        publishedAt: '2026-11-06', updatedAt: '2026-11-17',
-        services: ['/software/custom-software/', '/software/integrations/', '/software/fullstack/'],
-        technologies: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Stripe'],
-        pl: {
-            title: 'Platforma SaaS dla klientów B2B', category: 'Aplikacja SaaS',
-            summary: 'Panel dla firm korzystających z technologii wirtualnej przymierzalni. Łączy dostęp do usługi, subskrypcje, limity i rozliczenia.',
-            description: 'Realizacja platformy SaaS B2B: konta i uprawnienia, subskrypcje Stripe, integracje, procesy asynchroniczne oraz diagnostyka i utrzymanie aplikacji.',
-        },
-        en: {
-            title: 'A SaaS platform for B2B customers', category: 'SaaS application',
-            summary: 'A portal for businesses using virtual try-on technology, bringing service access, subscriptions, usage limits and billing together.',
-            description: 'A B2B SaaS case study covering accounts and permissions, Stripe subscriptions, integrations, asynchronous workflows, diagnostics and application maintenance.',
-        },
-    },
-    {
-        id: 'shopify-product-experience', slug: 'shopify-product-experience', cover: 'portfolio-commerce', featured: true,
-        publishedAt: '2026-11-06', updatedAt: '2026-11-17',
-        services: ['/software/integrations/', '/software/custom-software/'],
-        technologies: ['Shopify', 'React', 'TypeScript', 'GraphQL', 'PostgreSQL'],
-        pl: {
-            title: 'Wirtualna przymierzalnia obuwia dla Shopify', category: 'E-commerce',
-            summary: 'Aplikacja łączy przygotowanie katalogu przez sprzedawcę z przymierzaniem obuwia na stronie produktu i zakupem w sklepie.',
-            description: 'Aplikacja Shopify z panelem sprzedawcy, przygotowaniem produktów w tle, interaktywną prezentacją, integracją z koszykiem oraz kontrolą planów i limitów.',
-        },
-        en: {
-            title: 'Virtual shoe try-on for Shopify', category: 'E-commerce',
-            summary: 'An app connecting merchant catalog preparation with virtual shoe try-on on the product page and checkout in the store.',
-            description: 'A Shopify application with merchant administration, background product preparation, interactive presentation, cart integration and subscription capacity controls.',
-        },
-    },
-    {
-        id: 'technology-product-website', slug: 'technology-product-website', cover: 'portfolio-website', featured: false,
-        publishedAt: '2026-11-06', updatedAt: '2026-11-17',
-        services: ['/software/websites/', '/software/integrations/'],
-        technologies: ['Next.js', 'React', 'TypeScript', 'Cloudflare'],
-        pl: {
-            title: 'Strona produktu do wirtualnego przymierzania', category: 'Serwis produktowy',
-            summary: 'Serwis przedstawia zastosowania technologii 3D i AR w e-commerce, prezentuje ofertę oraz prowadzi do kontaktu.',
-            description: 'Projekt i rozwój strony produktowej w Next.js: responsywny interfejs, materiały wideo, oferta, formularze, integracje, wydajność i techniczne SEO.',
-        },
-        en: {
-            title: 'A website for a virtual try-on product', category: 'Product website',
-            summary: 'A website explaining applications of 3D and AR technology in e-commerce, presenting the offer and connecting visitors with the team.',
-            description: 'Design and development of a Next.js product website with responsive layouts, video, an offer, contact integrations, performance work and technical SEO.',
-        },
-    },
-    {
-        id: 'editorial-search-analytics', slug: 'editorial-search-analytics', cover: 'portfolio-editorial', featured: false,
-        publishedAt: '2026-11-06', updatedAt: '2026-11-17',
-        services: ['/software/reporting/', '/software/custom-software/'],
-        technologies: ['React', 'TypeScript'],
-        pl: {
-            title: 'Aplikacja do monitorowania widoczności artykułów', category: 'Narzędzie redakcyjne',
-            summary: 'Historia pozycji artykułów w wynikach wyszukiwania. Redaktorzy śledzą swoje publikacje, porównują zmiany dla różnych języków i urządzeń oraz sprawdzają, które treści wymagają uwagi.',
-            description: 'Rozwój frontendu narzędzia SEO dla redakcji: migracja do TypeScript, moduły, kontrakty API i historia wyników według języka i urządzenia.',
-        },
-        en: {
-            title: 'An application for tracking article search visibility', category: 'Editorial tool',
-            summary: 'A history of article positions in search results. Editors follow their own publications, compare language and device contexts and identify content that needs attention.',
-            description: 'Frontend development for an editorial SEO tool: a TypeScript migration, modular code, agreed API contracts and search ranking history by language and device.',
-        },
-    },
-    {
-        id: 'service-business-platform', slug: 'service-business-platform', cover: 'portfolio-services', featured: false,
-        publishedAt: '2026-11-06', updatedAt: '2026-11-17',
+        id: 'service-business-platform', slug: 'service-business-platform', kind: 'own', featured: true, contactTopic: 'saas',
+        cover: 'demo-nailfolio', publishedAt: '2026-11-06', updatedAt: '2026-12-23',
         services: ['/software/custom-software/', '/software/fullstack/'],
-        technologies: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Stripe'],
+        technologies: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'Prisma', 'Stripe', 'Playwright', 'k6'],
+        links: [{kind: 'app', href: 'https://nailfolio.app/'}, {kind: 'code', href: 'https://github.com/MichalSalek/SaaS-FRAMEWORK-public'}],
+        repository: {url: 'https://github.com/MichalSalek/SaaS-FRAMEWORK-public', commit: '220129c9449bc27802cf7ca3cf3f179d44413755'},
         pl: {
-            title: 'Portfolio i obsługa klientek dla stylistek paznokci', category: 'Produkt SaaS',
-            summary: 'Portfolio, inspiracje, wiadomości i historia wizyt pomagają stylistkom pokazywać prace oraz utrzymywać kontakt z klientkami.',
-            description: 'Platforma SaaS dla usługodawców: portfolio, relacje z klientami, wiadomości, historia wizyt i subskrypcje, ze wspólnymi kontraktami API i własną diagnostyką.',
+            short: 'Nailfolio',
+            title: 'Nailfolio, aplikacja dla stylistek paznokci',
+            product: 'Stylistka paznokci prowadzi galerię swoich prac, a klientki wybierają w niej wzory na kolejną wizytę i piszą do stylistki w aplikacji.',
+            scope: 'Cały produkt, czyli architektura, frontend, osobne API, baza danych, płatności i wdrożenia.',
+            description: 'Nailfolio: galeria, wiadomości i karty klientek dla stylistek paznokci. Architektura, API, limity sprawdzane w transakcjach, testy obciążeniowe i wybrany kod.',
         },
         en: {
-            title: 'Portfolio and client management for nail stylists', category: 'SaaS product',
-            summary: 'Portfolios, inspiration, messages and appointment history help nail stylists share their work and stay connected with clients.',
-            description: 'A SaaS platform for service professionals with portfolios, client relationships, messaging, visit history and subscriptions, shared API contracts and custom diagnostics.',
+            short: 'Nailfolio',
+            title: 'Nailfolio, an app for nail artists',
+            product: 'Nail artists keep a gallery of their work. Clients pick designs from it for their next appointment and message the artist in the app.',
+            scope: 'The whole product: architecture, frontend, a separate API, database, payments and releases.',
+            description: 'Nailfolio: gallery, messaging and client records for nail artists. Architecture, API, account limits, load tests and selected public code.',
         },
     },
     {
-        id: 'remote-ai-assistant', slug: 'remote-ai-assistant', cover: 'portfolio-assistant', featured: true,
-        publishedAt: '2026-11-06', updatedAt: '2026-11-17',
+        id: 'b2b-service-platform', slug: 'b2b-service-platform', kind: 'client', featured: true, contactTopic: 'saas',
+        cover: 'demo-business-account', publishedAt: '2026-11-06', updatedAt: '2026-12-23',
+        services: ['/software/custom-software/', '/software/integrations/', '/software/fullstack/'],
+        technologies: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'Prisma', 'Stripe'],
+        links: [],
+        pl: {
+            short: 'Panel SaaS B2B',
+            title: 'Panel SaaS B2B z kluczami API i rozliczeniami',
+            product: 'Sklepy korzystające z wirtualnej przymierzalni 3D i AR zarządzają w panelu zespołem, kluczami API i subskrypcją, a także sprawdzają limity i faktury.',
+            scope: 'Architektura, frontend, API, baza danych i rozliczenia w Stripe, a także wdrożenia i utrzymanie.',
+            description: 'Panel SaaS B2B: konta firmowe, klucze API, zliczanie użycia odporne na ponowione żądania i subskrypcje Stripe. Mój zakres i decyzje techniczne.',
+        },
+        en: {
+            short: 'B2B SaaS dashboard',
+            title: 'B2B SaaS dashboard with API keys and billing',
+            product: 'A dashboard where online stores using a 3D and AR try-on service manage their team, API keys and subscription, check usage limits and access invoices.',
+            scope: 'Architecture, frontend, API, database and Stripe billing, plus releases and maintenance.',
+            description: 'A B2B SaaS dashboard: company accounts, API keys, retry-safe usage metering and Stripe subscriptions. My role and technical decisions.',
+        },
+    },
+    {
+        id: 'shopify-product-experience', slug: 'shopify-product-experience', kind: 'client', featured: true, contactTopic: 'ecommerce',
+        cover: 'demo-product-catalog', publishedAt: '2026-11-06', updatedAt: '2026-12-23',
+        services: ['/software/integrations/', '/software/custom-software/'],
+        technologies: ['TypeScript', 'React', 'Node.js', 'Express', 'Shopify GraphQL', 'Liquid', 'PostgreSQL', 'Prisma'],
+        links: [],
+        pl: {
+            short: 'Przymierzalnia Shopify',
+            title: 'Wirtualna przymierzalnia butów dla Shopify',
+            product: 'Sprzedawca przygotowuje w panelu buty do wirtualnego przymierzania, a kupujący przymierza je na stronie produktu i dodaje do koszyka.',
+            scope: 'Architektura, panel sprzedawcy, serwer, rozszerzenie motywu sklepu, wdrożenia i utrzymanie.',
+            description: 'Aplikacja Shopify: panel sprzedawcy, przygotowanie produktów w tle, limity planu przy równoczesnych zgłoszeniach i połączenie z koszykiem.',
+        },
+        en: {
+            short: 'Shopify try-on app',
+            title: 'Virtual shoe try-on for Shopify',
+            product: 'Merchants prepare shoes for virtual try-on in a dashboard. Shoppers try them on from the product page and add them to the cart.',
+            scope: 'Architecture, merchant dashboard, server, theme extension, releases and maintenance.',
+            description: 'A Shopify app: merchant dashboard, product preparation in background jobs, plan limits under concurrent requests and cart integration.',
+        },
+    },
+    {
+        id: 'ai-shopping-assistant', slug: 'ai-shopping-assistant', kind: 'own', featured: true, contactTopic: 'ai-assistant',
+        cover: 'demo-shop-assistant', publishedAt: '2026-12-23', updatedAt: '2026-12-23',
+        services: ['/software/ai-automation/', '/software/fullstack/'],
+        technologies: ['TypeScript', 'Next.js', 'React', 'Vercel AI SDK', 'LanceDB', 'Zod', 'Docker', 'Playwright'],
+        links: [{kind: 'demo', href: 'https://ecommerce-agent.michalsalek.com/chat'}, {kind: 'code', href: 'https://github.com/MichalSalek/ecommerce-agent-ai'}],
+        repository: {url: 'https://github.com/MichalSalek/ecommerce-agent-ai', commit: '1a07b51af827c3f643f296209356388589b3ae67'},
+        pl: {
+            short: 'Sklep z asystentem AI',
+            title: 'Sklep z asystentem zakupowym AI',
+            product: 'Klient pisze po polsku lub angielsku, czego szuka. Asystent znajduje i porównuje produkty z katalogu, a wybrany dodaje do koszyka.',
+            scope: 'Agent AI wywołujący funkcje sklepu, wyszukiwanie wektorowe, koszyk, testy i wdrożenie.',
+            description: 'Sklep demonstracyjny z asystentem AI: argumenty modelu sprawdzane w kodzie, ceny liczone przez aplikację, wyszukiwanie w LanceDB. Demo i publiczny kod.',
+        },
+        en: {
+            short: 'Store with an AI assistant',
+            title: 'Store with an AI shopping assistant',
+            product: 'Shoppers say what they need in Polish or English. The assistant finds and compares products from the catalogue and adds the chosen one to the cart.',
+            scope: 'Vector search, the cart, tests, deployment and the AI agent that calls store functions.',
+            description: 'A demo store with an AI assistant: model arguments validated in code, prices calculated by the application, LanceDB search. Live demo and public code.',
+        },
+    },
+    {
+        id: 'editorial-search-analytics', slug: 'editorial-search-analytics', kind: 'client', featured: false, contactTopic: 'reporting',
+        cover: 'portfolio-editorial', publishedAt: '2026-11-06', updatedAt: '2026-12-23',
+        services: ['/software/reporting/', '/software/custom-software/'],
+        technologies: ['React', 'TypeScript', 'REST API'],
+        links: [],
+        pl: {
+            short: 'Narzędzie SEO',
+            title: 'Narzędzie SEO dla redakcji',
+            product: 'Redaktorzy śledzą pozycje swoich artykułów w Google, osobno dla każdego języka i urządzenia.',
+            scope: 'Przejęcie niedokończonego frontendu i migracja z JavaScriptu do TypeScriptu w trybie ścisłym.',
+            description: 'Frontend narzędzia SEO dla redakcji: migracja do TypeScriptu, kontrakty API uzgodnione z zespołem Rails i historia pozycji według języka i urządzenia.',
+        },
+        en: {
+            short: 'SEO tool',
+            title: 'SEO tool for a newsroom',
+            product: 'Editors track how their articles rank in Google, separately for each language and device.',
+            scope: 'I took over an unfinished frontend and migrated it from JavaScript to TypeScript in strict mode.',
+            description: 'The frontend of a newsroom SEO tool: migration to TypeScript, API contracts agreed with a Rails team and ranking history by language and device.',
+        },
+    },
+    {
+        id: 'remote-ai-assistant', slug: 'remote-ai-assistant', kind: 'own', featured: false, contactTopic: 'ai-assistant',
+        cover: 'demo-project-assistant', publishedAt: '2026-11-06', updatedAt: '2026-12-23',
         services: ['/software/ai-automation/', '/software/automation/'],
-        technologies: ['Python', 'FastAPI', 'SQLite', 'Ollama'],
+        technologies: ['Python', 'FastAPI', 'SQLite', 'Ollama', 'llama.cpp', 'SMTP'],
+        links: [],
         pl: {
-            title: 'Zdalny asystent AI do pracy nad projektami', category: 'Wewnętrzny projekt AI',
-            summary: 'Zadania wysłane przez czat lub e-mail trafiają do asystenta na komputerze operatora. Asystent może pracować w repozytoriach i zachowuje historię wykonania.',
-            description: 'Zdalna platforma asystenta AI z czatem i e-mailem, modelami lokalnymi i zewnętrznymi, trwałą kolejką zadań, adapterami wykonawców oraz obsługą przerw.',
+            short: 'Asystent programisty',
+            title: 'Asystent AI do zadań programistycznych',
+            product: 'Zlecam zadanie e-mailem lub na czacie, agent AI wykonuje je na moim komputerze, a wynik wraca w tej samej rozmowie.',
+            scope: 'Cały projekt, czyli usługi w Pythonie, panel z czatem, trwała kolejka zleceń i wznawianie po przerwie.',
+            description: 'Asystent AI sterowany e-mailem i czatem: zlecenia zapisywane w SQLite, osobny stan wysyłki, wznawianie po awarii i dostęp dla znanych nadawców.',
         },
         en: {
-            title: 'A remote AI assistant for project work', category: 'Internal AI project',
-            summary: 'Tasks sent by chat or email reach an assistant on the operator’s workstation. It can work in repositories and keeps an execution history.',
-            description: 'A remote AI assistant platform combining chat, email, local and external models, durable jobs, executor adapters, execution history and interruption handling.',
+            short: 'Coding assistant',
+            title: 'AI assistant for coding tasks',
+            product: 'I send a task by email or chat, an AI agent carries it out on my computer, and the result comes back in the same conversation.',
+            scope: 'The whole project: Python services, a web panel with chat, a durable task queue and recovery after interruptions.',
+            description: 'An AI assistant driven by email and chat: durable tasks in SQLite, separate delivery state, crash recovery and access for known senders only.',
         },
     },
     {
-        id: '3d-house-planning', slug: '3d-house-planning', cover: 'portfolio-house', featured: false,
-        publishedAt: '2026-11-06', updatedAt: '2026-11-17',
+        id: '3d-house-planning', slug: '3d-house-planning', kind: 'own', featured: false, contactTopic: '3d',
+        cover: 'demo-house-studio', publishedAt: '2026-11-06', updatedAt: '2026-12-23',
         services: ['/software/custom-software/', '/software/ai-automation/'],
-        technologies: ['TypeScript', 'Three.js', 'WebAssembly', 'Manifold'],
+        technologies: ['TypeScript', 'Three.js', 'WebAssembly', 'Manifold', 'Zod', 'Vite'],
+        links: [],
         pl: {
-            title: 'Pracownia 3D do projektowania domu na rzeczywistym terenie', category: 'Wewnętrzny projekt 3D',
-            summary: 'Dom oglądany w kontekście działki, ukształtowania terenu i światła. Rozwijana pracownia łączy przestrzenną koncepcję z wymiarami, wariantami i materiałem do dalszej pracy architekta.',
-            description: 'Pracownia koncepcji domu 3D na rzeczywistym terenie: geometria, pomiary, nasłonecznienie, warianty i eksport, z docelowym projektowaniem przez rozmowę.',
+            short: 'Pracownia 3D',
+            title: 'Pracownia 3D do projektowania domu',
+            product: 'Projekt domu można obejrzeć na modelu prawdziwego terenu, zmierzyć, przeciąć i sprawdzić, jak pada światło o wybranej godzinie.',
+            scope: 'Cały projekt, czyli generator geometrii, reguły budowlane, przeglądarka 3D i eksport.',
+            description: 'Pracownia 3D w TypeScripcie: dom jako plik danych, bryły i przekroje w WebAssembly, reguły budowlane, światło, warianty i eksport.',
         },
         en: {
-            title: 'A 3D house design studio on real terrain', category: 'Internal 3D project',
-            summary: 'A home explored in the context of its plot, terrain and daylight. The evolving studio connects a spatial concept with dimensions, alternatives and material for an architect to develop further.',
-            description: 'A 3D house concept studio on real terrain with geometry, measurements, sunlight studies, variants and exports, working towards conversational design.',
+            short: '3D studio',
+            title: '3D studio for designing a house',
+            product: 'See a house on a model of real terrain, measure it, cut through it and check how the light falls at a chosen time of day.',
+            scope: 'The whole project: geometry generator, building rules, 3D viewer and export.',
+            description: 'A 3D studio in TypeScript: a house as a data file, solids and sections in WebAssembly, building rules, daylight, design options and export.',
+        },
+    },
+    {
+        id: 'technology-product-website', slug: 'technology-product-website', kind: 'client', featured: false, contactTopic: 'product-website',
+        cover: 'portfolio-website', publishedAt: '2026-11-06', updatedAt: '2026-12-23',
+        services: ['/software/websites/', '/software/integrations/'],
+        technologies: ['TypeScript', 'React', 'Next.js', 'MUI', 'Cloudflare Pages', 'Turnstile'],
+        links: [],
+        pl: {
+            short: 'Strona przymierzalni',
+            title: 'Strona produktu: przymierzalnia 3D i AR',
+            product: 'Serwis pokazuje markom i sprzedawcom, do czego służy przymierzalnia i ile kosztuje. Są tu też materiały o produkcie i formularz kontaktowy.',
+            scope: 'Struktura, responsywny interfejs, formularze, techniczne SEO i publikacja.',
+            description: 'Strona produktu w Next.js: statyczne podstrony na Cloudflare Pages, treść poza komponentami, techniczne SEO i formularze chronione przed botami.',
+        },
+        en: {
+            short: 'Try-on product website',
+            title: 'Product website for 3D and AR try-on',
+            product: 'The site shows brands and retailers how virtual try-on is used and what it costs. It also has resources and a contact form.',
+            scope: 'Structure, responsive interface, forms, technical SEO and publishing.',
+            description: 'A product website in Next.js: static pages on Cloudflare Pages, content kept outside components, technical SEO and forms protected from bots.',
         },
     },
 ];
 
+export const openSourceProjects = [
+    {
+        name: 'llm-models-chain', href: 'https://github.com/MichalSalek/llm-models-chain',
+        pl: 'Biblioteka TypeScript, która po awarii dostawcy modelu językowego przekazuje zapytanie następnemu z listy. Może też zatrzymać się po wydaniu ustalonej kwoty w dolarach.',
+        en: 'A TypeScript library that passes a request to the next language model provider when one fails. It can also stop sending requests once spending reaches a set amount in US dollars.',
+    },
+    {
+        name: 'prisma-dto-gen', href: 'https://github.com/MichalSalek/prisma-dto-gen',
+        pl: 'Generator typów TypeScript ze schematu Prisma. W CI wykrywa, że typy przestały zgadzać się ze schematem.',
+        en: 'Generates TypeScript types from a Prisma schema. In CI it catches types that no longer match the schema.',
+    },
+];
+
 export const portfolioIndex = {
-    pl: {title: 'Portfolio projektów', description: 'Portfolio Michała Sałka, programisty full-stack prowadzącego Atomic Concept: aplikacje SaaS, e-commerce, AI i 3D. Zakres pracy i decyzje techniczne.'},
-    en: {title: 'Project portfolio', description: 'The portfolio of Michał Sałek, full-stack developer and lead of Atomic Concept: SaaS, e-commerce, AI and 3D. Explore responsibilities and engineering decisions.'},
+    pl: {title: 'Portfolio: Michał Sałek, Senior Full-Stack Developer', description: 'Senior Full-Stack Developer z 8-letnim doświadczeniem. TypeScript, Node.js, React, Next.js, PostgreSQL. Opisy projektów, a przy części z nich kod i demo.'},
+    en: {title: 'Michał Sałek, Senior Full-Stack Developer: Portfolio', description: 'Senior Full-Stack Developer with 8 years of experience. TypeScript, Node.js, React, Next.js, PostgreSQL. Project descriptions, some with code and a live demo.'},
 };
 
 export const portfolioMessages = {
     pl: {
-        title: 'Portfolio', introduction: 'Opisy projektów pokazują, co robi każde rozwiązanie i za którą część odpowiadał Michał Sałek.',
-        confidentiality: 'Nazwy klientów i produktów pozostają poufne. Karty wskazują projekty wewnętrzne.',
-        confidential: 'NDA', technologies: 'Technologie', read: 'Zobacz projekt', all: 'Wszystkie projekty', selected: 'Wybrane realizacje',
-        selectedIntro: 'W opisach znajdziesz wkład Michała, użyte technologie i decyzje związane z działaniem aplikacji.',
-        audience: 'Dla kogo', role: 'Zakres odpowiedzialności', navigation: 'W opisie projektu', stack: 'Technologie i zastosowanie',
-        stackScope: 'Obszar', stackTools: 'Zastosowanie', previous: 'Poprzedni projekt', next: 'Następny projekt',
-        contact: 'Porozmawiajmy o podobnym projekcie', related: 'Usługi związane z tym projektem',
+        title: 'Portfolio', featured: 'Wybrane projekty', more: 'Pozostałe projekty', openSource: 'Open source',
+        kinds: {client: 'Projekt dla klienta, NDA', own: 'Projekt własny'},
+        links: {app: 'Otwórz aplikację', demo: 'Otwórz demo', code: 'Zobacz kod', details: 'Opis projektu'},
+        availability: 'Dostępność', scope: 'Mój zakres', technologies: 'Technologie', recruitment: 'Kontakt w sprawie rekrutacji', recruiters: 'Kontakt dla rekruterów', services: {question: 'Potrzebujesz aplikacji dla firmy?', link: 'Zobacz usługi Atomic Concept'},
+        problem: 'Jaki problem rozwiązuje', decisions: 'Decyzje techniczne', status: 'Stan projektu', sources: 'Pliki w repozytorium',
+        next: 'Następny projekt', all: 'Wszystkie projekty', selected: 'Wybrane realizacje',
+        selectedIntro: 'Trzy aplikacje, które zbudowałem i wdrożyłem. W każdym opisie podaję zakres swojej pracy i najtrudniejsze decyzje techniczne.',
+        related: 'Usługi związane z projektem',
     },
     en: {
-        title: 'Portfolio', introduction: 'The case studies show what each solution does and which parts Michał Sałek was responsible for.',
-        confidentiality: 'Client and product names remain confidential. Cards identify internal projects.',
-        confidential: 'NDA', technologies: 'Technologies', read: 'Explore the project', all: 'All projects', selected: 'Selected work',
-        selectedIntro: 'Each case explains Michał’s contribution, the technologies used and decisions that shaped how the application works.',
-        audience: 'Who it serves', role: 'Scope of responsibility', navigation: 'In this case study', stack: 'Technologies and their use',
-        stackScope: 'Area', stackTools: 'Use', previous: 'Previous project', next: 'Next project',
-        contact: 'Discuss a similar project', related: 'Services relevant to this project',
+        title: 'Portfolio', featured: 'Selected projects', more: 'Other projects', openSource: 'Open source',
+        kinds: {client: 'Client project under NDA', own: 'Personal project'},
+        links: {app: 'Open the app', demo: 'Open the demo', code: 'View the code', details: 'Project details'},
+        availability: 'Availability', scope: 'My role', technologies: 'Technologies', recruitment: 'Contact me about a role', recruiters: 'For recruiters', services: {question: 'Need software built for your business?', link: 'See Atomic Concept services'},
+        problem: 'The problem it solves', decisions: 'Technical decisions', status: 'Project status', sources: 'Files in the repository',
+        next: 'Next project', all: 'All projects', selected: 'Selected projects',
+        selectedIntro: 'Three applications I built and shipped. Each description covers my role and the hardest technical decisions.',
+        related: 'Services related to this project',
     },
 };
 
@@ -147,8 +223,12 @@ export function projectsForService(locale, path) {
         .sort((first, second) => Number(second.services[0] === path) - Number(first.services[0] === path))
         .slice(0, 2).map(project => ({path: portfolioPath(project), title: project[locale].title}));
 }
+/** A link to one source file at the pinned commit. A README keeps its folder, because the name alone says nothing. */
+export function sourceLink(project, path) {
+    if (!project.repository) throw new Error(`Missing public repository: ${project.id}`);
+    return {label: path.split('/').slice(path.endsWith('README.md') ? -2 : -1).join('/'), href: `${project.repository.url}/blob/${project.repository.commit}/${path}`};
+}
 export const portfolioRoutes = ['/portfolio/', ...portfolioProjects.map(portfolioPath)];
-
 export function getPageMetadata(locale, path, pages) {
     if (!['pl', 'en'].includes(locale)) throw new Error(`Unknown locale: ${locale}`);
     const value = path === '/portfolio/' ? portfolioIndex[locale] : findPortfolioProject(path)?.[locale] ?? pages[path];

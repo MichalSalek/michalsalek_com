@@ -10,33 +10,18 @@
 .openingCopy, .chapters, .prose, .chapterContent, .chapter { min-width: 0; }
 .openingCopy { max-width: 850px; }
 .intro { font-size: clamp(1.05rem, 1.35vw, 1.2rem); }
-.meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-bottom: var(--space-3); color: var(--site-muted); font-size: .875rem; }
-.audience { margin: var(--space-2) 0 var(--space-3); }
-.audience dt, .role h2, .role h3 { color: var(--site-ink); font-size: 1rem; font-weight: 600; }
-.audience dd { margin: 0; }
-.role { margin-top: var(--space-3); max-width: 700px; }
-.role h2 { margin-bottom: var(--space-1); }
 .openingNarrative > :global(.action-link) { margin-top: var(--space-1); }
-.demoLink { display: block; width: fit-content; min-height: 44px; padding: 10px 0; text-underline-offset: 3px; }
 .artwork { position: relative; width: 100%; min-width: 0; align-self: center; margin: var(--space-3) 0; background: var(--site-surface); }
 .artwork picture, .artwork img { display: block; width: 100%; }
 .artwork img { height: auto; max-height: 560px; object-fit: contain; }
-.artwork.photo img { max-height: 560px; object-fit: cover; }
+.artwork.photo img { max-height: 400px; object-fit: cover; }
 .artwork figcaption { position: absolute; top: 5px; right: 5px; font-size: 6px; color: var(--site-muted); }
 .artwork.photo figcaption { color: var(--site-surface); }
-.artwork.applicationDemo { grid-column: 1 / -1; }
-.artwork.applicationDemo img { max-height: none; object-fit: contain; }
-.artwork.applicationDemo figcaption { position: static; margin-top: var(--space-2); font-size: 1rem; line-height: 1.6; color: var(--site-muted); }
-.enlarge { display: inline-flex; align-items: center; min-height: 44px; color: var(--site-ink); text-underline-offset: 3px; }
 .inlineArtwork { max-width: 200px; margin: var(--space-3) auto; }
 .opening > .artwork { margin: 0; }
 .opening_essay .openingCopy { max-width: 100%; }
 .opening_essay .openingNarrative { max-width: 740px; }
 .opening_essay > .artwork { max-width: 960px; }
-@media (min-width: 900px) {
-  .article[data-editorial-kind='project'] .opening_essay .openingCopy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); }
-  .article[data-editorial-kind='project'] .opening_essay h1 { font-size: clamp(2.4rem, 4vw, 3.5rem); }
-}
 .opening_split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-5); }
 .opening_panorama .openingCopy { max-width: 760px; }
 .opening_panorama > .artwork img { width: 100%; max-height: 460px; }
@@ -94,9 +79,6 @@
 .reference_notes > div { display: grid; grid-template-columns: minmax(100px, .35fr) minmax(0, 1fr); gap: var(--space-2); }
 .reference_inline { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
 .reference_inline > div { flex: 1 1 200px; }
-.referenceTable { width: 100%; border-collapse: collapse; margin: var(--space-4) 0; }
-.referenceTable th, .referenceTable td { padding: var(--space-2); border: 1px solid var(--site-border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-.referenceTable th { width: 30%; color: var(--site-ink); }
 .exhibit { min-width: 0; margin: var(--space-4) 0; color: var(--site-text); }
 .exhibit figcaption { max-width: 700px; margin-bottom: var(--space-3); }
 .exhibit figcaption p { margin: 0; }
@@ -107,7 +89,6 @@
 .exhibitGlyph { display: block; width: 104px; height: 92px; }
 .exhibitItems dt { color: var(--site-ink); font-weight: 600; }
 .exhibitItems dd { margin: 0; }
-.exhibitArt { display: block; width: 100%; height: 120px; margin-bottom: var(--space-3); fill: none; stroke: var(--site-ink); stroke-width: 2; }
 .exhibit_review .exhibitItems { grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--space-3); }
 .exhibit_review .exhibitItems > div { min-width: 0; }
 .exhibit_records .exhibitItems { gap: 0; background: var(--site-surface); }
@@ -127,9 +108,7 @@
 .exhibit_layers .exhibitItems > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 var(--space-2); padding: var(--space-2) 0; }
 .exhibit_layers .exhibitDrawing { grid-row: span 2; margin: 0; min-height: 80px; }
 .exhibit_layers .exhibitGlyph { width: 80px; height: 72px; }
-.exhibit_history .exhibitItems, .exhibit_terrain .exhibitItems, .exhibit_score .exhibitItems { grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: var(--space-3); }
-.exhibit_delivery .exhibitItems { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-.exhibit_delivery .exhibitItems > div { min-width: 0; }
+.exhibit_history .exhibitItems, .exhibit_score .exhibitItems { grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: var(--space-3); }
 .exhibit_mix .exhibitItems { gap: 0; }
 .exhibit_mix .exhibitItems > div { display: grid; grid-template-columns: 88px minmax(0, .45fr) minmax(0, 1fr); gap: var(--space-2); padding: var(--space-2) 0; align-items: center; }
 .exhibit_mix .exhibitDrawing { min-height: 80px; margin: 0; }
@@ -140,21 +119,10 @@
 .artwork.illustration { max-width: 480px; justify-self: start; }
 .artwork.illustration img { max-height: 300px; }
 .inlineArtwork.illustration { max-width: 160px; }
-.artwork.photo:not(.applicationDemo) img { max-height: 400px; }
-.demos { max-width: 960px; margin-top: var(--space-6); }
-.stack { margin-top: var(--space-6); }
 .footer { margin-top: calc(var(--space-6) + var(--space-5)); }
 .footer > :global(.related-services) { margin-bottom: var(--space-6); }
-.footer > :global(.contact-cta) { margin-top: var(--space-6); }
 .projectExamples { margin-bottom: var(--space-6); }
 .projectExamples ul { display: grid; gap: var(--space-2); list-style: none; padding: 0; }
-.related { margin: var(--space-5) 0; }
-.related ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); list-style: none; }
-.related a, .allLink { display: inline-flex; align-items: center; min-height: 44px; }
-.neighbors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); padding: var(--space-3); background: var(--site-tint); }
-.neighbors a { display: inline-grid; gap: var(--space-1); min-height: 44px; }
-.neighbors span { color: var(--site-muted); font-size: .875rem; }
-.allLink { margin-top: var(--space-2); }
 @media (max-width: 899px) {
   .opening_split, .opening_compact { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .opening_feature .openingCopy { display: block; }
@@ -167,17 +135,12 @@
 }
 @media (max-width: 599px) {
   .opening { margin-top: var(--space-2); margin-bottom: var(--space-5); }
-  .neighbors { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
   .chapter { margin-top: var(--space-5); }
   .chapterContent.hasRail, .layout_split .chapterItems, .layout_decisions .chapterItems, .reference_glossary { grid-template-columns: minmax(0, 1fr); }
   .layout_ledger .chapterItems > div, .reference_notes > div, .exhibit_records .exhibitItems > div, .exhibit_lineage .exhibitItems > div, .exhibit_mix .exhibitItems > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
-  .exhibit_permissions .exhibitItems, .exhibit_delivery .exhibitItems, .exhibit_publication .exhibitItems { grid-template-columns: minmax(0, 1fr); }
+  .exhibit_permissions .exhibitItems, .exhibit_publication .exhibitItems { grid-template-columns: minmax(0, 1fr); }
   .exhibit_publication .exhibitItems > div:first-child { grid-row: auto; }
   .exhibit_records .exhibitItems > div, .exhibit_lineage .exhibitItems > div, .exhibit_mix .exhibitItems > div { grid-template-columns: 72px minmax(0, 1fr); gap: 0 var(--space-2); }
   .exhibit_records .exhibitDrawing, .exhibit_lineage .exhibitDrawing, .exhibit_mix .exhibitDrawing { grid-row: span 2; }
   .exhibit_records dt, .exhibit_lineage dt, .exhibit_mix dt { align-self: end; }
-  .referenceTable, .referenceTable tbody, .referenceTable tr, .referenceTable th, .referenceTable td { display: block; width: 100%; }
-  .referenceTable tr { margin-bottom: var(--space-2); border: 1px solid var(--site-border); }
-  .referenceTable th, .referenceTable td { border: 0; }
-  .referenceTable td { padding-top: 0; }
 }

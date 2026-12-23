@@ -1,97 +1,35 @@
 {
-  "intro": [
-    "The platform combines public photo portfolios with messaging, inspiration and appointment history, so nail stylists and clients can revisit what they agreed for previous visits."
-  ],
-  "audience": "Nail stylists presenting their work and clients preparing for appointments.",
-  "role": "Michał Sałek is responsible for the technical concept, architecture and product development, including shared contracts between the app and API, releases and diagnostics. He uses coding agents and oversees review and verification of their changes.",
-  "sections": [
+  "responsibility": "Feature design, architecture, the React and Next.js frontend, a separate API, PostgreSQL, Stripe subscriptions, releases and maintenance.",
+  "problem": "Nailfolio helps nail artists stay in touch with clients between appointments. Artists publish photos of their work and display a QR code in the salon that links to their profile. Clients ask to connect and can message right away. Once accepted, they can browse the full gallery and save designs from it. Artists keep each client’s visit history, photos of finished nails and notes in one place.",
+  "decisions": [
     {
-      "id": "context",
-      "title": "A portfolio and the relationship that follows",
-      "paragraphs": [
-        "Photos of nail designs help a client choose a stylist. Inspiration and conversation are useful before an appointment, while previous details provide context for future visits.",
-        "The platform brings these needs together with tools for running the service. A client and professional can connect their accounts with a QR code and then work within the context of that relationship."
-      ],
-      "items": [
-        {
-          "title": "Presenting work",
-          "description": "A photo portfolio lets professionals show their style and previous work."
-        },
-        {
-          "title": "Appointment context",
-          "description": "Messages, selected inspiration and visit history help both sides return to client needs and previous discussions."
-        },
-        {
-          "title": "Running the product",
-          "description": "Accounts, permissions and subscriptions provide the foundation for people to use its features."
-        }
+      "title": "Account limits under concurrent requests",
+      "text": "A connection request does not count towards either account’s limit on connections until the artist accepts it. The application then checks both accounts’ limits and saves the status change in a single PostgreSQL transaction at the Serializable isolation level. It retries a transaction aborted by a conflict, up to three attempts in total, and a condition on the update stops the same request from being accepted twice.",
+      "code": [
+        "web-1/src/domain/pairing/operations/pair-request.respond.ts",
+        "web-1/src/domain/pairing/operations/pair-request.operations.respond.test.ts",
+        "web-1/src/domain/pairing/operations/pair-request.respond-retry.test.ts"
       ]
     },
     {
-      "id": "delivery",
-      "title": "From gallery to client service",
-      "paragraphs": [
-        "The platform brings public portfolios and a signed-in application into one system. Stylists manage their content and client notes, while clients can connect accounts, exchange messages and share inspiration. The system also includes an administration panel.",
-        "CRM features retain visit information so a future appointment has useful context. Subscriptions are connected to Stripe payments, and the product is developed as a web application with a separate API.",
-        "Features evolve iteratively, from domain rules and data contracts to the interface. Tests, a staging environment and release verification precede production changes. Maintenance includes event diagnosis and the ability to roll a release back."
-      ],
-      "items": [
-        {
-          "title": "Connecting accounts",
-          "description": "A QR code helps link a client with a professional through their existing accounts."
-        },
-        {
-          "title": "Relationship history",
-          "description": "Visit records and communication organize information that can be useful at a later appointment."
-        },
-        {
-          "title": "Subscriptions",
-          "description": "Plans and payment handling support access to the features offered by the product."
-        }
+      "title": "Throughput measured under load",
+      "text": "The k6 tests described here run in a separate CI environment, with database latency set to match the figure measured in production. When 300 simulated users opened the app within two seconds, 24% of attempts to send a message failed with a write conflict. I switched sending to row locks, cut the number of queries and enlarged the connection pool. The same test then ran without conflicts. In a separate test with rising traffic, the app stayed within the response time limit (1 second for 95% of requests) until traffic reached 74 requests per second, up from 35 before the changes.",
+      "code": [
+        "web-1/src/domain/messaging/operations/messaging-write.operations.ts",
+        "web-1/src/application/db/database-pool.config.ts",
+        "tests/load/README.md"
       ]
     },
     {
-      "id": "engineering",
-      "title": "Engineering decisions",
-      "paragraphs": [
-        "The architecture connects feature development with ways to understand what happens during execution. Types support code consistency, while data integrity and operational diagnostics are handled in the layers responsible for them."
-      ],
-      "items": [
-        {
-          "title": "Shared contracts",
-          "description": "Types, validators and API definitions live in a shared kernel. Checked copies are used by the application and API, making discrepancies easier to detect."
-        },
-        {
-          "title": "Domain-oriented organization (DDD)",
-          "description": "Interface code and server operations are organized around product capabilities, making the path from screen to data easier to follow."
-        },
-        {
-          "title": "Explicit outcomes and consistent data",
-          "description": "Expected failures have typed variants. Transactions and locks are used where simultaneous operations need protection."
-        },
-        {
-          "title": "Operational diagnostics",
-          "description": "A custom EventLog records severity, operation context and identifiers connecting related events. Sensitive data is filtered and writes are buffered. Anomaly alerts arrive by email, with a separate reporting path for failures of the primary log store."
-        }
+      "title": "Payments and emails that survive failures",
+      "text": "A Stripe event delivered twice changes the subscription only once. Where an email goes through the queue, the request to send it is saved in the same transaction as the data change, and the email goes out only after the commit. If the process dies before sending, a scheduled job picks the request up.",
+      "code": [
+        "web-1/src/application/stripe/webhooks/stripe-webhook-claim.ts",
+        "web-1/src/application/email-handler/outbox/email-outbox.writes.ts",
+        "web-1/src/application/email-handler/outbox/email-outbox.job.ts",
+        "web-1/tests/postgres/email-outbox.crash.test.ts"
       ]
     }
   ],
-  "stack": [
-    {
-      "term": "Application",
-      "detail": "React, TypeScript and Next.js."
-    },
-    {
-      "term": "API and data",
-      "detail": "A separate HTTP API, PostgreSQL and Prisma."
-    },
-    {
-      "term": "Payments",
-      "detail": "Stripe for subscriptions and payment events."
-    },
-    {
-      "term": "Contracts and operations",
-      "detail": "A shared kernel with checked copies, plus a custom EventLog and alerts."
-    }
-  ]
+  "status": "The app is live at nailfolio.app. I have been building it outside working hours since 2022. The public repository contains selected code, not the whole product. AI coding agents write part of the code. I set the scope and acceptance criteria and review every change."
 }

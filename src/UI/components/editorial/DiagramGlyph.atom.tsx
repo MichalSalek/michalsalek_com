@@ -27,8 +27,6 @@ export function DiagramGlyph({name, className}: {name: DiagramIcon; className?: 
         {name === 'speaker' && <><path d="M41 18H87V89H41Z" fill="var(--site-surface)"/><circle cx="64" cy="38" r="8"/><circle cx="64" cy="66" r="15" fill="var(--site-tint)"/><circle cx="64" cy="66" r="5"/><path d="M29 36C19 49 19 64 29 76M99 36C109 49 109 64 99 76" opacity=".5"/></>}
         {name === 'wave' && <><path d="M17 52H111" opacity=".3"/><path d="M20 44V60M31 33V71M42 19V85M53 38V66M64 26V78M75 14V90M86 33V71M97 24V80M108 44V60" strokeWidth="5"/></>}
         {name === 'music' && <><path d="M46 73V28L93 17V62M46 40L93 29" strokeWidth="3"/><ellipse cx="34" cy="76" rx="12" ry="8" fill="var(--site-tint)"/><ellipse cx="81" cy="65" rx="12" ry="8" fill="var(--site-tint)"/><path d="M17 18H34M17 27H29M99 83H113" opacity=".4"/></>}
-        {name === 'house' && <><path d="M14 91L114 72M28 67V40L63 18L98 40V77L63 90Z" fill="var(--site-surface)"/><path d="M28 40L63 61L98 40M63 61V90M43 74V58L54 64V81M76 61L88 54V65L76 72Z" fill="var(--site-tint)"/><path d="M14 77L28 75M102 61L114 59" opacity=".5"/></>}
-        {name === 'layers' && <><path d="M18 37L64 14L110 37L64 60Z" fill="var(--site-surface)"/><path d="M18 53L64 76L110 53M18 69L64 92L110 69"/><path d="M64 30L79 37L64 44L49 37Z" fill="var(--site-tint)"/></>}
         {name === 'key' && <><circle cx="43" cy="42" r="22" fill="var(--site-surface)"/><circle cx="43" cy="42" r="7"/><path d="M60 58L94 90L106 78L99 71L92 78L83 69L90 62L77 49L68 57" fill="var(--site-tint)"/></>}
         {name === 'branch' && <><path d="M64 12V35M64 35L31 58V77M64 35L97 58V77"/><path d="M64 21L78 35L64 49L50 35Z" fill="var(--site-surface)"/><path d="M20 77H42V92H20ZM86 77H108V92H86Z" fill="var(--site-tint)"/></>}
     </svg>;

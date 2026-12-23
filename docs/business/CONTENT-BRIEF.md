@@ -10,11 +10,12 @@ agreed maintenance. Use company voice for the offer. A concise, factual referenc
 to founder Michał Sałek, his role and professional experience helps recruiters
 connect the work to the person. Contact also welcomes recruitment enquiries. Do
 not invent staff size, clients, certifications or delivery guarantees to create
-a corporate appearance. Do not publish a private CV or source-code profiles.
+a corporate appearance. Do not publish a private CV.
 
-The portfolio names Michał Sałek and describes his verified project responsibility
-in both languages. Keep client and product identities anonymous and distinguish
-his own contribution from work by other teams.
+The portfolio is Michał Sałek's professional profile in the first person, with
+links to his GitHub, LinkedIn, running applications and public code. Client and
+product names stay out of it; own projects are named when they are public.
+Distinguish his contribution from work by other teams.
 
 ## Voice and evidence
 

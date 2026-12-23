@@ -7,15 +7,17 @@ import type { SitePageProps } from '@/src/content/load-page';
 import { RichTextAtom } from './RichText.atom';
 import {ContactSection} from './ContactSection.organism';
 import {PortfolioIndexPage, PortfolioShowcase} from './portfolio/Portfolio.organism';
+import {ProjectPage} from './portfolio/ProjectPage.organism';
 import {EditorialArticle} from './editorial/EditorialArticle.organism';
 import {overviewExplanationPlans} from '@/src/content/explanation-plans.mjs';
 import {ContextDiagram} from './editorial/ContextDiagram.molecule';
 import {sitemapGroups} from '@/src/content/site.mjs';
 import {useLocale} from '@/src/i18n/context';
 
-export default function SitePage({path, title, cards, artwork, sections, messages, navigation, intro, portfolioCards, editorial}: SitePageProps) {
+export default function SitePage({path, title, cards, artwork, sections, messages, navigation, intro, portfolioCards, project, editorial}: SitePageProps) {
     const {locale} = useLocale();
     if (editorial) return <EditorialArticle document={editorial} title={title} artwork={artwork}/>;
+    if (project) return <ProjectPage project={project} title={title}/>;
     if (path === '/portfolio/') return <PortfolioIndexPage cards={portfolioCards}/>;
     if (path === '/' || path === '/sound/') return <>
         <RootCardOrganism version={path === '/' ? 'software' : 'sound'} cards={cards} intro={intro} afterIntro={path === '/' ? <PortfolioShowcase cards={portfolioCards}/> : undefined}/>

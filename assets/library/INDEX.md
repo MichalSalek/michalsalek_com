@@ -33,15 +33,19 @@ Generated from catalog.json and src/content/media-plan.mjs with npm run assets:c
 | [legacy-molecules](photos/legacy-molecules.jpg) | 3840 x 2160 | Reserve | Photo by Ashraful Islam on Unsplash |
 | [legacy-geometry](photos/legacy-geometry.jpg) | 3024 x 4032 | Reserve | stock |
 | [sound-wave](illustrations/sound-wave.svg) | 1200 x 800 | Reserve | vector |
-| [portfolio-b2b](portfolio/ac-b2b.svg) | 960 x 540 | Card: /portfolio/b2b-service-platform/<br>Opening image: /portfolio/b2b-service-platform/ | vector |
-| [portfolio-commerce](portfolio/ac-commerce.svg) | 960 x 540 | Card: /portfolio/shopify-product-experience/<br>Opening image: /portfolio/shopify-product-experience/ | vector |
-| [portfolio-website](portfolio/ac-website.svg) | 960 x 540 | Card: /portfolio/technology-product-website/<br>Opening image: /portfolio/technology-product-website/ | vector |
-| [portfolio-editorial](portfolio/ac-editorial.svg) | 960 x 540 | Card: /portfolio/editorial-search-analytics/<br>Opening image: /portfolio/editorial-search-analytics/ | vector |
-| [portfolio-services](portfolio/ac-services.svg) | 960 x 540 | Card: /portfolio/service-business-platform/<br>Opening image: /portfolio/service-business-platform/ | vector |
-| [portfolio-assistant](portfolio/ac-assistant.svg) | 960 x 540 | Card: /portfolio/remote-ai-assistant/<br>Opening image: /portfolio/remote-ai-assistant/ | vector |
-| [portfolio-house](portfolio/ac-house.svg) | 960 x 540 | Card: /portfolio/3d-house-planning/<br>Opening image: /portfolio/3d-house-planning/ | vector |
-| [demo-business-account](demos/b2b-account-en-desktop.png) | 1616 x 1118 | Article: /portfolio/b2b-service-platform/ (section 1) | application-demo |
-| [demo-product-catalog](demos/commerce-catalog-en-desktop.png) | 1960 x 1144 | Article: /portfolio/shopify-product-experience/ (section 1) | application-demo |
+| [portfolio-b2b](portfolio/ac-b2b.svg) | 960 x 540 | Reserve | vector |
+| [portfolio-commerce](portfolio/ac-commerce.svg) | 960 x 540 | Reserve | vector |
+| [portfolio-website](portfolio/ac-website.svg) | 960 x 540 | Opening image: /portfolio/technology-product-website/ | vector |
+| [portfolio-editorial](portfolio/ac-editorial.svg) | 960 x 540 | Opening image: /portfolio/editorial-search-analytics/ | vector |
+| [portfolio-services](portfolio/ac-services.svg) | 960 x 540 | Reserve | vector |
+| [portfolio-assistant](portfolio/ac-assistant.svg) | 960 x 540 | Reserve | vector |
+| [portfolio-house](portfolio/ac-house.svg) | 960 x 540 | Reserve | vector |
+| [demo-nailfolio](demos/nailfolio-en-desktop.jpg) | 1584 x 990 | Opening image: /portfolio/service-business-platform/ | application-demo |
+| [demo-business-account](demos/b2b-account-en-desktop.png) | 1600 x 1000 | Opening image: /portfolio/b2b-service-platform/ | application-demo |
+| [demo-product-catalog](demos/commerce-catalog-en-desktop.png) | 1600 x 1000 | Opening image: /portfolio/shopify-product-experience/ | application-demo |
+| [demo-shop-assistant](demos/shop-assistant-en-desktop.png) | 1600 x 1000 | Opening image: /portfolio/ai-shopping-assistant/ | application-demo |
+| [demo-project-assistant](demos/project-assistant-desktop.png) | 1600 x 1000 | Opening image: /portfolio/remote-ai-assistant/ | application-demo |
+| [demo-house-studio](demos/house-studio-desktop.png) | 1600 x 1000 | Opening image: /portfolio/3d-house-planning/ | application-demo |
 | [request-automation-flow](illustrations/request-automation-flow.png) | 1536 x 1024 | Reserve | generated |
 | [ac-ai](illustrations/ac-ai.svg) | 960 x 540 | Card: /software/ai-automation/<br>Opening image: /software/ai-automation/ | vector |
 | [ac-automation](illustrations/ac-automation.svg) | 960 x 540 | Card: /software/automation/<br>Opening image: /software/automation/ | vector |

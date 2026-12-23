@@ -1,84 +1,19 @@
 {
-  "intro": [
-    "Panel służy firmom korzystającym z wirtualnej przymierzalni 3D i AR. Klienci zarządzają dostępem i kluczami API, sprawdzają limity oraz obsługują subskrypcje."
-  ],
-  "audience": "Firmy korzystające z technologii wirtualnej przymierzalni oraz osoby obsługujące i administrujące usługą.",
-  "role": "Michał Sałek odpowiadał za zaprojektowanie i wdrożenie panelu oraz API, w tym reguł dostępu do zasobów konta firmowego i rozliczeń w Stripe. Jego zakres obejmował również analizę potrzeb i utrzymanie aplikacji.",
-  "sections": [
+  "responsibility": "Architektura, frontend, API, baza danych, rozliczenia w Stripe, wdrożenia i utrzymanie.",
+  "problem": "Sklep chce mieć w jednym miejscu plan, limity, klucze API i faktury, a te dane powstają w różnych częściach systemu i w Stripe. Z jednego konta korzysta kilka osób, więc aplikacja musi rozróżniać, kto się loguje i do której firmy należą zasoby.",
+  "decisions": [
     {
-      "id": "context",
-      "title": "Jedno miejsce do obsługi usługi",
-      "paragraphs": [
-        "Klient biznesowy potrzebuje dostępu do technologii oraz informacji o aktywnym planie, limitach przymiarek, kluczach API i dokumentach rozliczeniowych. Dane te powstają w różnych częściach systemu i usługach zewnętrznych.",
-        "Istotne było odróżnienie osoby logującej się od konta, do którego należą zasoby. Dzięki temu kilka osób może pracować w kontekście tego samego konta firmowego, ale każda chroniona operacja wymaga sprawdzenia dostępu do danego zasobu."
-      ],
-      "items": [
-        {
-          "title": "Dostęp do konta",
-          "description": "Logowanie bez hasła przez link wysyłany na adres e-mail upraszcza rozpoczęcie pracy i powrót do panelu."
-        },
-        {
-          "title": "Klucze i wykorzystanie",
-          "description": "Klient zarządza kluczami API oraz sprawdza zużycie usługi i limity związane z planem."
-        },
-        {
-          "title": "Rozliczenia",
-          "description": "Integracja ze Stripe obsługuje subskrypcje, przejście do portalu klienta i dostęp do faktur."
-        },
-        {
-          "title": "Administracja",
-          "description": "Osoby obsługujące usługę mają narzędzia do sprawdzania kont, wykorzystania i ustawień planu."
-        }
-      ]
+      "title": "Zasoby należą do firmy, nie do osoby",
+      "text": "Klucze API, limity i faktury są przypisane do konta firmowego. Użytkownicy logują się bez hasła, przez link wysłany na ich adres e-mail. Każda chroniona operacja sprawdza, czy użytkownik ma dostęp do zasobu danej firmy. Uwierzytelnianie, walidację i format błędów obsługuje jedna wspólna warstwa, więc kolejne endpointy korzystają z tych samych reguł."
     },
     {
-      "id": "delivery",
-      "title": "Od wymagań do codziennej obsługi",
-      "paragraphs": [
-        "Prace rozpoczęły się od ustalenia, kto wykonuje poszczególne czynności, do kogo należą dane i jakie stany rozliczeń wpływają na dostęp. Na tej podstawie powstały widoki, kontrakty API i integracje potrzebne klientom oraz administratorom.",
-        "Funkcje były rozwijane etapami. Poza pracą w panelu aplikacja obsługuje operacje na zasobach wykonywane asynchronicznie, których wynik nie musi być dostępny w czasie pojedynczego żądania. Środowisko podglądowe z oddzielną bazą pozwala sprawdzać zmiany przed publikacją produkcyjną."
-      ],
-      "items": []
+      "title": "Ponowione żądanie nie zużywa limitu drugi raz",
+      "text": "Integracja sklepu może po błędzie sieci wysłać to samo żądanie ponownie. System rozpoznaje powtórzenie i nie odlicza go od limitu planu po raz drugi."
     },
     {
-      "id": "engineering",
-      "title": "Decyzje techniczne",
-      "paragraphs": [
-        "Wspólna obsługa żądań API zbiera uwierzytelnianie, walidację i odpowiedzi błędów w jednym miejscu. Ułatwia to stosowanie tych samych zasad w różnych operacjach i sprawdzanie, czy użytkownik ma dostęp do zasobu należącego do konta.",
-        "Zdarzenia audytowe i incydenty serwerowe mają osobne przeznaczenie. Pierwsze pomagają prześledzić wybrane działania, drugie są zapisywane w bazie na potrzeby diagnozy. Raportowanie diagnostyczne po odpowiedzi oraz ograniczanie częstotliwości e-maili operacyjnych pomagają przekazywać informacje o problemach bez mnożenia powiadomień."
-      ],
-      "items": [
-        {
-          "title": "Dane i własność",
-          "description": "PostgreSQL i Prisma przechowują dane kont, zasobów oraz wykorzystania, a zasady aplikacji określają, kto może nimi zarządzać."
-        },
-        {
-          "title": "Płatności",
-          "description": "Stripe odpowiada za przepływy subskrypcji i portal rozliczeniowy, a aplikacja uwzględnia stan planu w dostępie do usługi."
-        },
-        {
-          "title": "Zadania w tle",
-          "description": "Operacje na zasobach są rozdzielone od krótkich żądań użytkownika, co pozwala obsługiwać pracę wymagającą więcej czasu."
-        },
-        {
-          "title": "Diagnostyka",
-          "description": "Oddzielenie audytu od incydentów pomaga wybrać informacje odpowiednie do wyjaśnienia działania lub błędu."
-        }
-      ]
+      "title": "Logi wskazują endpoint, środowisko i wersję",
+      "text": "Logi i alerty podają endpoint, środowisko i wersję aplikacji, więc wiadomo, od czego zacząć diagnozę. Dziennik wybranych działań użytkowników jest oddzielony od błędów serwera, a liczba powtarzających się alertów wysyłanych e-mailem jest ograniczona. Środowisko podglądowe z osobną bazą pozwalało sprawdzić zmiany przed publikacją."
     }
   ],
-  "stack": [
-    {
-      "term": "Next.js, React i TypeScript",
-      "detail": "Panel i logika aplikacji."
-    },
-    {
-      "term": "PostgreSQL i Prisma",
-      "detail": "Dane kont i operacji."
-    },
-    {
-      "term": "Stripe",
-      "detail": "Subskrypcje, portal klienta i faktury."
-    }
-  ]
+  "status": "Panel został wdrożony na produkcję. Nazwa klienta i kod są poufne. Zrzut ekranu pokazuje widok zespołu z przykładowymi danymi: trzy osoby korzystają z jednego planu firmy."
 }

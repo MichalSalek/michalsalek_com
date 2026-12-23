@@ -1,84 +1,19 @@
 {
-  "intro": [
-    "The site presents virtual try-on for shoes and accessories. Visitors can explore use cases and the offer, then send an enquiry or arrange a meeting."
-  ],
-  "audience": "E-commerce brands and merchants interested in virtual try-on and ways to integrate it.",
-  "role": "Michał Sałek was responsible for the site structure, responsive interface and form integrations. He worked from discovery through publication on Cloudflare Pages and site maintenance.",
-  "sections": [
+  "responsibility": "Site structure, responsive interface, forms, technical SEO, publishing and maintenance.",
+  "problem": "The site presents virtual try-on through images and video, and large files slow down loading. New pages in the same layout also had to be easy to add.",
+  "decisions": [
     {
-      "id": "context",
-      "title": "Explaining a complex product through its uses",
-      "paragraphs": [
-        "Brands and merchants can explore virtual try-on for shoes and accessories, review the offer and resources, or contact the company. The navigation connects these topics across related pages.",
-        "The work involved bringing text, images and video together in a readable layout for phones and larger screens. The offer, resources and contact forms each have a place in the navigation, so visitors can move from learning about the product to getting in touch."
-      ],
-      "items": [
-        {
-          "title": "Presentation",
-          "description": "Pages use text, images and video to explain virtual try-on and applications of 3D and AR technology."
-        },
-        {
-          "title": "Offer and resources",
-          "description": "Pricing information and resources help visitors explore the available options."
-        },
-        {
-          "title": "Contact and meetings",
-          "description": "Forms direct enquiries to the company, and a separate path lets visitors begin scheduling a meeting."
-        },
-        {
-          "title": "Further publishing",
-          "description": "Content configuration and shared components support new pages with a consistent layout."
-        }
-      ]
+      "title": "Prebuilt files instead of an application server",
+      "text": "Next.js builds static pages and Cloudflare Pages serves them. Pages are not rendered on each visit, so there is no application server to maintain."
     },
     {
-      "id": "delivery",
-      "title": "From content structure to publication",
-      "paragraphs": [
-        "The work began by identifying the information visitors need at different stages of learning about the product. Page layouts, interface elements and contact integrations followed. Pages were developed in stages using shared presentation rules.",
-        "The publishing process includes preview and staging environments and a separate production release. This provides a place to check changes before they reach visitors. Maintenance also includes updating materials, checking links and keeping forms working."
-      ],
-      "items": []
+      "title": "Content kept apart from components",
+      "text": "Page copy and configuration live outside the React and MUI components. This makes it easier to add pages in an existing layout."
     },
     {
-      "id": "engineering",
-      "title": "Technical decisions",
-      "paragraphs": [
-        "The site uses Next.js static export and is hosted on Cloudflare Pages. Generated pages can be delivered without running a dedicated application server for each visitor.",
-        "Page content is separated from React and MUI components. This allows shared layouts to serve different sets of information. Forms use contact integrations and Cloudflare Turnstile protection."
-      ],
-      "items": [
-        {
-          "title": "Media performance",
-          "description": "Image and video loading takes their position on the page into account to avoid unnecessarily delaying the initial view."
-        },
-        {
-          "title": "Search visibility",
-          "description": "Metadata, canonical URLs, a sitemap and structured data help search engines interpret published pages."
-        },
-        {
-          "title": "Change review",
-          "description": "Preview and staging provide a place to check content and interface behavior before a separate production release."
-        },
-        {
-          "title": "Responsive interface",
-          "description": "Shared components and layout rules adapt pages to different screen widths."
-        }
-      ]
+      "title": "Checks before publishing",
+      "text": "Changes can be checked in preview and staging environments before they go to production. Cloudflare Turnstile protects the forms from bots."
     }
   ],
-  "stack": [
-    {
-      "term": "Next.js, React and TypeScript",
-      "detail": "Static pages and website components."
-    },
-    {
-      "term": "MUI",
-      "detail": "Shared interface elements and layouts."
-    },
-    {
-      "term": "Cloudflare Pages and Turnstile",
-      "detail": "Page hosting and form protection."
-    }
-  ]
+  "status": "The site was published. The client and product names are confidential, so an illustration stands in for a screenshot."
 }

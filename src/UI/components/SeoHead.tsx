@@ -4,6 +4,7 @@ import { getBreadcrumbs } from '@/src/content/breadcrumbs';
 import { useLocale } from '@/src/i18n/context';
 import type { VisualAsset } from '@/src/content/visuals.mjs';
 import {portfolioProjects, portfolioPath, findPortfolioProject} from '@/src/content/portfolio.mjs';
+import {owner} from '@/src/content/owner.mjs';
 
 export function SeoHead({title, description, shareImage}: {title?: string; description?: string; shareImage?: VisualAsset | null}) {
     const {locale, path, messages} = useLocale();
@@ -16,13 +17,16 @@ export function SeoHead({title, description, shareImage}: {title?: string; descr
         {'@type': 'WebSite', '@id': `${site.origin}/#website`, name: site.name, url: site.origin, inLanguage: site.locales, publisher: {'@id': `${site.origin}/#organization`}},
         {'@type': path === '/contact/' ? 'ContactPage' : path === '/portfolio/' ? 'CollectionPage' : 'WebPage', '@id': `${canonical}#page`, url: canonical, name: title, description, inLanguage: locale, isPartOf: {'@id': `${site.origin}/#website`}},
     ];
+    const author = {'@id': `${site.origin}/#michal-salek`};
+    if (path === '/portfolio/' || project) graph.push({'@type': 'Person', ...author, name: owner.name, jobTitle: owner[locale].role, url: pageUrl(locale, '/portfolio/'), sameAs: Object.values(owner.links), knowsAbout: owner.stack, worksFor: {'@id': `${site.origin}/#organization`}});
     if (path === '/portfolio/') {
+        graph[2].about = author;
         graph[2].mainEntity = {'@id': `${canonical}#projects`};
         graph.push({'@type': 'ItemList', '@id': `${canonical}#projects`, numberOfItems: portfolioProjects.length, itemListElement: portfolioProjects.map((item, index) => ({'@type': 'ListItem', position: index + 1, name: item[locale].title, url: pageUrl(locale, portfolioPath(item))}))});
     }
     if (project) {
         graph[2].mainEntity = {'@id': `${canonical}#article`};
-        graph.push({'@type': 'Article', '@id': `${canonical}#article`, mainEntityOfPage: {'@id': `${canonical}#page`}, headline: title, description, inLanguage: locale, articleSection: 'Portfolio', image, author: {'@id': `${site.origin}/#organization`}, publisher: {'@id': `${site.origin}/#organization`}, datePublished: project.publishedAt, dateModified: project.updatedAt});
+        graph.push({'@type': 'Article', '@id': `${canonical}#article`, mainEntityOfPage: {'@id': `${canonical}#page`}, headline: title, description, inLanguage: locale, articleSection: 'Portfolio', image, author, publisher: {'@id': `${site.origin}/#organization`}, datePublished: project.publishedAt, dateModified: project.updatedAt});
     }
     if (path.includes('/software/') || path === '/sound/' || path.includes('/sound/')) {
         graph.push({'@type': 'Service', '@id': `${canonical}#service`, name: title, description, url: canonical, provider: {'@id': `${site.origin}/#organization`}});

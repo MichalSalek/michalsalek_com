@@ -1,10 +1,11 @@
 import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { load } from 'cheerio';
+import { JSDOM } from 'jsdom';
 import sharp from 'sharp';
 import { site, routes, localePath, pageUrl } from '../src/content/site.mjs';
 
+const text = element => element.textContent.replace(/\s+/g, ' ').trim();
 const xml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const sitemap = [];
 const full = [];
@@ -21,59 +22,48 @@ for (const locale of site.locales) {
         const relative = localePath(locale, path);
         const file = `out${relative}index.html`;
         const html = await readFile(file, 'utf8');
-        const $ = load(html);
-        const shareImage = $('meta[property="og:image"]').attr('content');
+        const {document} = new JSDOM(html).window;
+        const shareImage = document.querySelector('meta[property="og:image"]')?.content;
         if (shareImage?.startsWith(site.origin + '/')) assetPaths.add(new URL(shareImage).pathname);
-        $('img, picture source').each((_, element) => {
-            const src = $(element).attr('src');
-            if (src?.startsWith('/')) assetPaths.add(src);
-            for (const candidate of ($(element).attr('srcset') ?? '').split(',')) {
-                const url = candidate.trim().split(/\s+/)[0];
-                if (url.startsWith('/')) assetPaths.add(url);
-            }
-        });
-        $('script, style, noscript, [data-text-export="exclude"], .contact-invitation p').remove();
-        const title = $('h1').first().text().trim();
+        for (const element of document.querySelectorAll('img, picture source')) {
+            const candidates = [element.getAttribute('src') ?? '', ...(element.getAttribute('srcset') ?? '').split(',').map(candidate => candidate.trim().split(/\s+/)[0])];
+            for (const url of candidates) if (url.startsWith('/')) assetPaths.add(url);
+        }
+        for (const element of document.querySelectorAll('script, style, noscript, [data-text-export="exclude"], .contact-invitation p')) element.remove();
+        const title = text(document.querySelector('h1'));
         const lines = [`# ${title}`, '', `HTML: ${pageUrl(locale, path)}`, `Language: ${locale}`, ''];
-        $('main h2, main h3, main p, main li, main table, main dt, main dd, main figcaption, main [data-context-diagram]').each((_, element) => {
-            const diagram = $(element).closest('[data-context-diagram]');
-            if (diagram.length) {
-                if (!$(element).is('[data-context-diagram]')) return;
-                lines.push(`## ${diagram.find('figcaption h2, figcaption h3').text()}`, '', diagram.find('figcaption p').text(), '');
-                diagram.find('> ol > li, > ul > li').each((index, step) => {
-                    const prefix = diagram.find('> ol').length ? `${index + 1}.` : '-';
-                    lines.push(`${prefix} **${$(step).find('> strong').text()}**: ${$(step).find('> p').text()}`);
+        for (const element of document.querySelectorAll('main h2, main h3, main p, main li, main dt, main dd, main figcaption, main [data-context-diagram], main figure[data-asset-kind="screenshot"] img')) {
+            const diagram = element.closest('[data-context-diagram]');
+            if (diagram) {
+                if (diagram !== element) continue;
+                lines.push(`## ${text(diagram.querySelector('figcaption :is(h2, h3)'))}`, '', text(diagram.querySelector('figcaption p')), '');
+                const ordered = Boolean(diagram.querySelector(':scope > ol'));
+                diagram.querySelectorAll(':scope > :is(ol, ul) > li').forEach((step, index) => {
+                    lines.push(`${ordered ? `${index + 1}.` : '-'} **${text(step.querySelector(':scope > strong'))}**: ${text(step.querySelector(':scope > p'))}`);
                 });
-                const exception = diagram.find('[data-diagram-exception]');
-                if (exception.length) lines.push('', `**${exception.find('strong').text()}**: ${exception.find('p').text()}`);
+                const exception = diagram.querySelector('[data-diagram-exception]');
+                if (exception) lines.push('', `**${text(exception.querySelector('strong'))}**: ${text(exception.querySelector('p'))}`);
                 lines.push('');
-                return;
+                continue;
             }
-            if (element.tagName === 'figcaption' && $(element).find('h2, h3, p, li, dt, dd').length) return;
-            if (element.tagName === 'figcaption' && $(element).parent('[data-application-demo]').length) {
-                const description = $(element).parent().find('img').attr('alt');
-                if (description) lines.push(description, '');
+            const tag = element.localName;
+            if (tag === 'figcaption' && element.querySelector('h2, h3, p, li, dt, dd')) continue;
+            if (tag === 'img') {
+                lines.push(`![${element.alt}](<${new URL(element.getAttribute('src'), site.origin)}>)`, '');
+                continue;
             }
-            if (element.tagName === 'table') {
-                const rows = $(element).find('tr').toArray().map(row => $(row).find('th, td').toArray().map(cell => $(cell).text().replace(/\s+/g, ' ').trim().replaceAll('|', '\\|')));
-                rows.forEach((row, index) => {
-                    lines.push(`| ${row.join(' | ')} |`);
-                    if (index === 0) lines.push(`| ${row.map(() => '---').join(' | ')} |`);
-                });
-                lines.push('');
-                return;
-            }
-            const text = $(element).text().replace(/\s+/g, ' ').trim();
-            if (text) lines.push(`${element.tagName.startsWith('h') ? '## ' : element.tagName === 'dt' ? '### ' : ''}${text}`, '');
-        });
+            const content = text(element);
+            if (content) lines.push(`${tag.startsWith('h') ? '## ' : tag === 'dt' ? '### ' : ''}${content}`, '');
+        }
         const links = new Map();
-        $('main a[href]').each((_, element) => {
-            const href = $(element).attr('href');
-            if (!/^(\/|#|https?:|mailto:|tel:)/.test(href)) return;
-            const anchor = $(element).clone(); anchor.find('[aria-hidden="true"]').remove();
-            const label = anchor.text().replace(/\s+/g, ' ').trim();
+        for (const element of document.querySelectorAll('main a[href]')) {
+            const href = element.getAttribute('href');
+            if (!/^(\/|#|https?:|mailto:|tel:)/.test(href)) continue;
+            const anchor = element.cloneNode(true);
+            for (const hidden of anchor.querySelectorAll('[aria-hidden="true"]')) hidden.remove();
+            const label = text(anchor);
             if (label) links.set(new URL(href, pageUrl(locale, path)).href, label.replace(/[\[\]]/g, '\\$&'));
-        });
+        }
         if (links.size) lines.push(`## ${locale === 'pl' ? 'Odnośniki' : 'Links'}`, '', ...[...links].map(([href, label]) => `- [${label}](<${href}>)`), '');
         lines.push(`Contact: ${site.email}`, '');
         const markdown = lines.join('\n');

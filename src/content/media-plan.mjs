@@ -2,7 +2,6 @@ import {portfolioProjects, portfolioPath} from './portfolio.mjs';
 
 // Asset IDs are shared by cards, article placements and the library catalogue.
 export const cardMedia = {
-    ...Object.fromEntries(portfolioProjects.map(project => [portfolioPath(project), project.cover])),
     '/software/websites/': 'ac-websites',
     '/software/custom-software/': 'ac-custom',
     '/software/integrations/': 'ac-integrations',
@@ -13,7 +12,7 @@ export const cardMedia = {
     '/sound/': 'ac-sound',
 };
 
-// Each article has a distinct opening scene, shown only once on that page.
+// Each article has a distinct opening scene, shown only once on that page. Portfolio cards reuse the project opening.
 export const heroMedia = {
     '/sound/studio/': 'audio-studio',
     '/sound/soundtracks/': 'audio-soundtracks',
@@ -31,12 +30,6 @@ export const heroMedia = {
 };
 
 export const articleMedia = {
-    '/portfolio/b2b-service-platform/': [
-        {asset: 'demo-business-account', section: 0, after: 1, variant: 'wide'},
-    ],
-    '/portfolio/shopify-product-experience/': [
-        {asset: 'demo-product-catalog', section: 0, after: 0, variant: 'wide'},
-    ],
     '/software/custom-software/': [
         {asset: 'record-access', section: 1, after: 0, variant: 'inline'},
     ],

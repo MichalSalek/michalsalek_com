@@ -25,7 +25,8 @@ for (const locale of site.locales) for (const path of routes) {
         await page.evaluate(() => document.fonts.ready);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
         expect(await page.locator('a a, a button, button a, a [role="button"], a [tabindex="0"], p p').count()).toBe(0);
-        await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
+        // DECISION: Public code and the author's profiles belong to the portfolio and the homepage, never to service pages.
+        if (path !== '/' && !path.startsWith('/portfolio/')) await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
         if (path.startsWith('/software/') && path !== '/software/fullstack/') {
             await expect(page.locator('[data-editorial-chapter]')).toHaveCount(editorialPlans[path].chapters.length);
             await expect(page.locator('.related-services .link-button')).toHaveCount(2);
@@ -275,8 +276,21 @@ test('a real service CTA produces three visible pulses without moving or focusin
     await page.locator('main article header a[href="#project-contact"]').click();
     await expect(page).toHaveURL(/\/pl\/software\/ai-automation\/#project-contact$/);
     await expect(page.locator('[name="subject"]')).toHaveValue(contactTopics.ai.pl);
-    // Reveal the complete field; Chromium can treat a fractionally clipped border as already in view.
-    await page.locator('.subject-attention .MuiOutlinedInput-root').evaluate(element => element.scrollIntoView({block: 'center', behavior: 'instant'}));
+    // The link scrolls smoothly. Let it finish, then reveal the field only when it is not fully visible yet:
+    // a scroll made by the test after the pulse has started would look like a scroll made by the pulse.
+    await page.evaluate(() => new Promise<void>(resolve => {
+        let last = scrollY, still = 0;
+        const check = () => {
+            still = scrollY === last && last > 0 ? still + 1 : 0;
+            last = scrollY;
+            if (still < 15) { requestAnimationFrame(check); return; }
+            const field = document.querySelector('.subject-attention .MuiOutlinedInput-root')!;
+            const {top, bottom} = field.getBoundingClientRect();
+            if (top < document.querySelector('header')!.getBoundingClientRect().bottom || bottom > innerHeight) field.scrollIntoView({block: 'center', behavior: 'instant'});
+            resolve();
+        };
+        check();
+    }));
     await expect.poll(() => page.evaluate(() => window.__subjectCue.ended)).toBe(true);
     const cue = await page.evaluate(() => window.__subjectCue);
     expect(cue.visible).toBe(true);

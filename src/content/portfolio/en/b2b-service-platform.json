@@ -1,84 +1,19 @@
 {
-  "intro": [
-    "The dashboard gives companies using 3D and AR virtual try-on a place to manage access and API keys, check usage limits and handle subscriptions."
-  ],
-  "audience": "Businesses using virtual try-on technology and the people operating and administering the service.",
-  "role": "Michał Sałek designed and delivered the dashboard and API, including how users access business account resources and how Stripe billing works. His scope also covered discovery and application maintenance.",
-  "sections": [
+  "responsibility": "Architecture, frontend, API, database, Stripe billing, releases and maintenance.",
+  "problem": "A store wants its plan, limits, API keys and invoices in one place, but that data comes from different parts of the system and from Stripe. Several people share one account, so the application has to distinguish the person signing in from the company that owns the resources.",
+  "decisions": [
     {
-      "id": "context",
-      "title": "A single place to manage the service",
-      "paragraphs": [
-        "A business customer needs access to the technology as well as information on the active plan, try-on limits, API keys and billing documents. These details originate in different parts of the system and external services.",
-        "The design distinguishes the person signing in from the account that owns the resources. This lets multiple people work in the context of the same business account, but each protected operation must check access to the relevant resource."
-      ],
-      "items": [
-        {
-          "title": "Account access",
-          "description": "Passwordless sign-in through an emailed link makes it straightforward to start and return to the dashboard."
-        },
-        {
-          "title": "Keys and usage",
-          "description": "Customers manage API keys and check service usage and the limits associated with their plan."
-        },
-        {
-          "title": "Billing",
-          "description": "Stripe integration handles subscriptions, access to the customer portal and invoices."
-        },
-        {
-          "title": "Administration",
-          "description": "Service operators have tools to inspect accounts, usage and plan settings."
-        }
-      ]
+      "title": "Resources belong to the company, not the person",
+      "text": "API keys, limits and invoices are attached to the company account. People sign in without a password, using a link sent to their own email address. Every protected operation checks that the person is allowed to use that company’s resource. Authentication, validation and error formats live in one shared layer, so new endpoints follow the same rules."
     },
     {
-      "id": "delivery",
-      "title": "From requirements to daily operations",
-      "paragraphs": [
-        "The work began by identifying who performs each action, who owns the data and which billing states affect access. Those rules informed the screens, API contracts and integrations needed by customers and administrators.",
-        "Capabilities were delivered in stages. Alongside the dashboard, the application handles asynchronous asset operations whose result does not need to be available during a single request. A preview environment with a separate database supports checks before production publication."
-      ],
-      "items": []
+      "title": "A repeated request counts towards the limit only once",
+      "text": "After a network error, a store’s integration may send the same request again. The system recognises the repeat and does not count it against the plan limit a second time."
     },
     {
-      "id": "engineering",
-      "title": "Technical decisions",
-      "paragraphs": [
-        "A shared API request handler brings authentication, validation and error responses together. It makes it easier to apply consistent rules across operations and check whether a user can access an account-owned resource.",
-        "Audit events and server incidents serve different purposes. The former help trace selected actions; the latter are stored in the database for diagnosis. Diagnostic reporting after a response and rate-limited operational emails help communicate problems without multiplying notifications."
-      ],
-      "items": [
-        {
-          "title": "Data and ownership",
-          "description": "PostgreSQL and Prisma store account, resource and usage data, while application rules determine who may manage them."
-        },
-        {
-          "title": "Payments",
-          "description": "Stripe handles subscription flows and the billing portal, while the application takes plan status into account when granting service access."
-        },
-        {
-          "title": "Background work",
-          "description": "Asset operations are separated from short user requests so work that takes longer can be handled independently."
-        },
-        {
-          "title": "Diagnostics",
-          "description": "Keeping audit records separate from incidents helps select the right information when explaining an action or investigating an error."
-        }
-      ]
+      "title": "Logs show the endpoint, environment and version",
+      "text": "Logs and alerts name the endpoint, environment and application version, so it is clear where to start looking. The log of selected user actions is separate from server errors, and repeated alert emails are throttled. A preview environment with its own database made it possible to check changes before release."
     }
   ],
-  "stack": [
-    {
-      "term": "Next.js, React and TypeScript",
-      "detail": "Dashboard and application logic."
-    },
-    {
-      "term": "PostgreSQL and Prisma",
-      "detail": "Account and operation data."
-    },
-    {
-      "term": "Stripe",
-      "detail": "Subscriptions, customer portal and invoices."
-    }
-  ]
+  "status": "The dashboard was released to production. The client’s name and the code are confidential. The screenshot shows the team screen with sample data: three people sharing one company plan."
 }

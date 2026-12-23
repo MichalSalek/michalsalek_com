@@ -21,8 +21,9 @@ needing a technical specification. The offer includes process discovery, a scope
 implementation, deployment and an agreed handover or maintenance arrangement.
 The copy retains the owner's original ideas about analysis, maintainability and
 avoiding unnecessary complexity. Present complete company delivery and responsibility.
-The homepage and portfolio briefly identify Michał Sałek and his experience for
-recruiters; do not publish a private CV or source-code profiles. The approved copy
+The homepage names Michał Sałek as the developer behind the company. The portfolio
+is his profile for recruiters and tech leads: role, stack, availability, GitHub,
+LinkedIn and public code. Do not publish a private CV. The approved copy
 direction uses plain language, a clear service scope and responsibility for
 delivery, without superiority, slogans or metaphors.
 Service articles use individual editorial compositions and include practical workflows,
@@ -49,9 +50,9 @@ Framework updates and content work do not imply approval for a redesign.
 
 ## Next: proof, imagery and enquiries
 
-1. Maintain the published anonymous portfolio and add further supported project
-   studies. Add specific outcomes only when verified. See `PORTFOLIO.md` for the
-   shared publishing and evidence contract.
+1. Maintain the published portfolio: client work without names, own projects with
+   links to the application and code. Add specific outcomes only when verified. See
+   `PORTFOLIO.md` for the shared publishing and evidence contract.
 2. Review the implemented mix of contextual photographs and sparse indigo
    illustrations. The first six cards alternate media types; every software
    article has its own opening scene and relevant body illustrations. Sources and

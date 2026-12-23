@@ -1,86 +1,19 @@
 {
-  "intro": [
-    "Narzędzie pokazuje redaktorom, jak zmieniają się pozycje ich artykułów w wynikach Google. Historię można porównywać dla tego samego zapytania, języka i rodzaju urządzenia."
-  ],
-  "audience": "Redaktorzy i dział SEO pracujący nad widocznością publikacji.",
-  "role": "Michał Sałek przejął niedokończony frontend w React, przeniósł go z JavaScriptu do TypeScriptu w trybie ścisłym i przygotował do wdrożenia. Kontrakty API uzgadniał z zespołem odpowiedzialnym za osobny backend w Ruby on Rails.",
-  "sections": [
+  "responsibility": "Przejęcie niedokończonego frontendu, migracja do TypeScriptu, nowe widoki i przygotowanie do wdrożenia. Backend w Ruby on Rails prowadził osobny zespół.",
+  "problem": "Redakcja chciała zastąpić płatną usługę własnym narzędziem dopasowanym do pracy redaktorów. Pojedynczy odczyt pozycji niewiele mówi, więc potrzebna była historia przypisana do artykułu i konta redaktora.",
+  "decisions": [
     {
-      "id": "context",
-      "title": "Widoczność artykułów w codziennej pracy",
-      "paragraphs": [
-        "Przy większej liczbie publikacji pojedynczy wynik wyszukiwania pokazuje tylko chwilowy obraz. Redaktor potrzebuje wrócić do swoich tekstów, zobaczyć powiązane zapytania i ocenić, czy pozycje rosną, spadają czy pozostają podobne.",
-        "Celem było zastąpienie płatnej usługi narzędziem wewnętrznym, które odpowiada organizacji pracy redakcji. Aplikacja zbiera przede wszystkim okresowe pomiary pozycji w Google i przedstawia je w kontekście artykułu oraz konta redaktora.",
-        "W tym układzie ważne jest nie tylko odczytanie bieżącej pozycji, lecz także zachowanie porównywalnego kontekstu kolejnych odczytów. Oddzielenie wyników dla języka i urządzenia pozwala redakcji wracać do właściwego zestawu danych przy ocenie zmian w widoczności publikacji."
-      ],
-      "items": [
-        {
-          "title": "Kontekst publikacji",
-          "description": "Artykuły i zapytania są przypisane do kont, dzięki czemu redaktor może skupić się na własnych materiałach."
-        },
-        {
-          "title": "Porównywalna historia",
-          "description": "Podział na języki oraz urządzenia mobilne i stacjonarne pomaga porównywać wyniki w tym samym kontekście."
-        }
-      ]
+      "title": "Migracja przejętego kodu do TypeScriptu",
+      "text": "Niedokończony interfejs był napisany w JavaScripcie. Przeniosłem go do TypeScriptu w trybie ścisłym i podzieliłem na moduły według funkcji aplikacji. Typy ujawniały niezgodności z danymi już podczas pracy nad widokami."
     },
     {
-      "id": "delivery",
-      "title": "Przejęcie i rozwój aplikacji",
-      "paragraphs": [
-        "Prace rozpoczęły się od istniejącego, niedokończonego interfejsu React. Zakres obejmował uporządkowanie kodu, rozwój widoków potrzebnych redakcji i przygotowanie aplikacji do wdrożenia.",
-        "Dane dostarczał osobny backend Ruby on Rails. Formaty żądań i odpowiedzi uzgodniono z zespołem backendu, tak aby widoki artykułów, zapytań i historii korzystały ze spójnych kontraktów API.",
-        "Widoki powstały wokół artykułów oraz związanych z nimi zapytań. Rozwiązanie miało wspierać regularną pracę redakcyjną i ułatwiać wybór tematów do dalszej analizy."
-      ],
-      "items": [
-        {
-          "title": "Praca z artykułem",
-          "description": "Redaktor przechodzi od swojej listy publikacji do powiązanych zapytań i ich historii, zamiast szukać informacji w kilku miejscach."
-        },
-        {
-          "title": "Obserwowanie zmian",
-          "description": "Zestawienie kolejnych pomiarów ułatwia zauważenie trendu i wybranie treści wymagających uwagi."
-        }
-      ]
+      "title": "Kontrakty API uzgodnione z zespołem Rails",
+      "text": "Formaty żądań i odpowiedzi ustaliłem z autorami backendu. Każdy widok pobiera tylko potrzebne dane, a redaktor przechodzi między artykułem a historią pomiarów bez przeładowania strony."
     },
     {
-      "id": "engineering",
-      "title": "Decyzje techniczne",
-      "paragraphs": [
-        "Najważniejsze było rozwijanie przejętego interfejsu bez odrywania go od rzeczywistego sposobu pracy działu SEO. Uporządkowana struktura i jasno ustalone dane ułatwiły dalsze zmiany."
-      ],
-      "items": [
-        {
-          "title": "Ścisły TypeScript",
-          "description": "Migracja z JavaScript do ścisłego typowania pomogła ujawniać niezgodności podczas pracy nad widokami i danymi."
-        },
-        {
-          "title": "Podział na moduły",
-          "description": "Kod został uporządkowany wokół funkcji aplikacji, co ułatwiło odnajdywanie i rozwijanie poszczególnych części."
-        },
-        {
-          "title": "Uzgodnione kontrakty API",
-          "description": "Wspólne ustalenie DTO z autorami backendu pozwoliło dopasować interfejs do danych zwracanych przez Rails."
-        },
-        {
-          "title": "Aktualizacja widoków bez przeładowania",
-          "description": "Interfejs pobiera dane dla konkretnego widoku lub operacji przez endpointy o wąskim zakresie. Redaktor może przechodzić między artykułami i historią pomiarów bez pełnego odświeżania strony."
-        }
-      ]
+      "title": "Porównywanie wyników dla tego samego języka i urządzenia",
+      "text": "Pomiary są rozdzielone na języki oraz na telefon i komputer. Historia pokazuje więc zmianę pozycji, a nie różnicę między urządzeniami."
     }
   ],
-  "stack": [
-    {
-      "term": "Interfejs",
-      "detail": "React i TypeScript w trybie ścisłym."
-    },
-    {
-      "term": "Integracja",
-      "detail": "Uzgodnione API i DTO we współpracy z programistami Ruby on Rails."
-    },
-    {
-      "term": "Analiza",
-      "detail": "Historia pozycji artykułów i zapytań w podziale na języki i urządzenia."
-    }
-  ]
+  "status": "Narzędzie zastąpiło płatną usługę. Nazwa klienta i kod są poufne, dlatego zamiast zrzutu ekranu jest rysunek."
 }

@@ -1,11 +1,11 @@
-import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { portfolioProjects, portfolioMessages, portfolioPath } from '../../src/content/portfolio.mjs';
-import { localePath, site, type Locale } from '../../src/content/site.mjs';
-import {editorialPlans} from '../../src/content/editorial.mjs';
-import {contactTopics, topicForPage} from '../../src/layers/application/contact-context';
+import {expect, test} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+import {availability, owner} from '../../src/content/owner.mjs';
+import {openSourceProjects, portfolioMessages, portfolioPath, portfolioProjects, sourceLink} from '../../src/content/portfolio.mjs';
+import {localePath, site, type Locale} from '../../src/content/site.mjs';
+import {contactTopics} from '../../src/layers/application/contact-context';
 
-// Keep browser tests isolated from the real contact service and analytics.
+// Keep browser tests isolated from the real contact service, analytics and the linked products.
 test.beforeEach(async ({page}) => {
     await page.route('**/*', async route => {
         const request = route.request();
@@ -19,63 +19,79 @@ const switchLabel: Record<Locale, string> = {
     en: 'PL: Zmień język na polski',
     pl: 'EN: Switch language to English',
 };
+const contentOf = (locale: Locale, id: string) => JSON.parse(readFileSync(`src/content/portfolio/${locale}/${id}.json`, 'utf8')) as {responsibility: string; problem: string; decisions: {title: string; text: string; code?: string[]}[]; status: string};
 
 for (const locale of site.locales) {
     const other: Locale = locale === 'en' ? 'pl' : 'en';
-    test(`${locale}: portfolio listing, language, return and contact journeys`, async ({page}) => {
-        test.setTimeout(120_000);
+    const labels = portfolioMessages[locale];
+
+    test(`${locale}: list shows every project with its kind, technologies and links`, async ({page}) => {
         await page.goto(localePath(locale, '/portfolio/'));
-        await expect(page.getByRole('heading', {level: 1})).toHaveText('Portfolio');
-        await expect(page.getByText(portfolioMessages[locale].confidentiality, {exact: true})).toBeVisible();
         for (const project of portfolioProjects) {
-            const path = portfolioPath(project);
-            const row = page.locator('main article').filter({has: page.getByRole('heading', {name: project[locale].title, exact: true})});
-            const card = row.locator(`a[href="${localePath(locale, path)}"]`);
-            await expect(row).toHaveCount(1);
-            await expect(row.locator('a')).toHaveCount(1);
-            await expect(card).toHaveCount(1);
-            await expect(card.locator('a, button, [role="button"]')).toHaveCount(0);
-            const image = card.locator('img');
-            await image.scrollIntoViewIfNeeded();
-            await expect(image).toBeVisible();
-            await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0 && img.naturalHeight > 0)).toBe(true);
-            const dimensions = await image.boundingBox();
-            expect(dimensions && dimensions.width > 0 && dimensions.height > 0).toBe(true);
-            const heading = await card.getByRole('heading', {name: project[locale].title, exact: true}).boundingBox();
-            if (test.info().project.name === 'desktop') expect(dimensions!.x + dimensions!.width).toBeLessThanOrEqual(heading!.x);
-            else expect(dimensions!.y + dimensions!.height).toBeLessThanOrEqual(heading!.y);
-            await card.click();
-            await expect(page).toHaveURL(new RegExp(`${localePath(locale, path)}$`));
-            await expect(page.getByRole('heading', {level: 1})).toHaveText(project[locale].title);
-            for (const id of ['context', 'delivery', 'engineering']) {
-                await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
-            }
-            for (const chapter of editorialPlans[path].chapters) await expect(page.locator(`[data-editorial-chapter="${chapter.id}"]`)).toBeVisible();
-            await page.getByRole('link', {name: switchLabel[locale]}).click();
-            await expect(page).toHaveURL(new RegExp(`${localePath(other, path)}$`));
-            await expect(page.getByRole('heading', {level: 1})).toHaveText(project[other].title);
-            await page.getByRole('link', {name: switchLabel[other]}).click();
-            await expect(page.getByRole('heading', {level: 1})).toHaveText(project[locale].title);
-            await page.locator('main article header a[href="#project-contact"]').click();
-            await expect(page).toHaveURL(new RegExp(`${localePath(locale, path)}#project-contact$`));
-            await expect(page.locator('[name="subject"]')).toHaveValue(contactTopics[topicForPage(path)][locale]);
-            await page.goBack();
-            await page.locator('main article').getByRole('link', {name: portfolioMessages[locale].all, exact: true}).click();
-            await expect(page).toHaveURL(new RegExp(`${localePath(locale, '/portfolio/')}#${project.id}$`));
+            const entry = page.locator(`article[id="${project.id}"]`);
+            await expect(entry.getByRole('heading', {name: project[locale].title, exact: true})).toBeVisible();
+            await expect(entry.getByText(labels.kinds[project.kind], {exact: true})).toBeVisible();
+            await expect(entry).toContainText(project[locale].product);
+            for (const technology of project.technologies) await expect(entry.locator('[data-technologies]')).toContainText(technology);
+            await expect(entry.locator('figure')).toHaveCount(project.featured ? 1 : 0);
+            const expected = [localePath(locale, portfolioPath(project)), ...(project.featured ? project.links.map(link => link.href) : [])];
+            expect(await entry.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(expected);
+            if (project.kind === 'own') await expect(entry).not.toContainText('NDA');
+        }
+        for (const project of openSourceProjects) await expect(page.getByRole('link', {name: project.name, exact: true})).toHaveAttribute('href', project.href);
+    });
+
+    for (const project of portfolioProjects) test(`${locale} ${project.id}: opens from the list, switches language and leads to the next project`, async ({page}) => {
+        const path = portfolioPath(project);
+        const content = contentOf(locale, project.id);
+        await page.goto(localePath(locale, '/portfolio/'));
+        await page.locator(`article[id="${project.id}"] a[href="${localePath(locale, path)}"]`).click();
+        await expect(page).toHaveURL(new RegExp(`${localePath(locale, path)}$`));
+        await expect(page.getByRole('heading', {level: 1})).toHaveText(project[locale].title);
+
+        const article = page.locator('main article[data-project]');
+        await expect(article.getByText(labels.kinds[project.kind], {exact: true})).toBeVisible();
+        await expect(article.locator('header')).toContainText(content.responsibility);
+        for (const [id, name] of [['context', labels.problem], ['engineering', labels.decisions], ['delivery', labels.status]]) await expect(article.locator(`h2[id="${id}"]`)).toHaveText(name);
+        for (const link of project.links) await expect(article.getByRole('link', {name: new RegExp(`^${labels.links[link.kind]}`)})).toHaveAttribute('href', link.href);
+        const code = content.decisions.flatMap(decision => (decision.code ?? []).map(file => sourceLink(project, file)));
+        for (const file of code) await expect(article.getByRole('link', {name: file.label, exact: true})).toHaveAttribute('href', file.href);
+        if (project.kind === 'client') await expect(article.locator('a')).toHaveCount(0);
+
+        await page.getByRole('link', {name: switchLabel[locale]}).click();
+        await expect(page).toHaveURL(new RegExp(`${localePath(other, path)}$`));
+        await expect(page.getByRole('heading', {level: 1})).toHaveText(project[other].title);
+        await page.getByRole('link', {name: switchLabel[other]}).click();
+        await expect(page.getByRole('heading', {level: 1})).toHaveText(project[locale].title);
+
+        const next = portfolioProjects[(portfolioProjects.indexOf(project) + 1) % portfolioProjects.length];
+        await expect(page.getByRole('link', {name: labels.all, exact: true}).first()).toHaveAttribute('href', localePath(locale, '/portfolio/'));
+        await page.getByRole('navigation', {name: labels.title, exact: true}).getByRole('link', {name: next[locale].title, exact: true}).click();
+        await expect(page.getByRole('heading', {level: 1})).toHaveText(next[locale].title);
+    });
+
+    test(`${locale}: recruitment link opens the contact form with its topic`, async ({page}) => {
+        for (const path of ['/portfolio/', portfolioPath(portfolioProjects[0])]) {
+            await page.goto(localePath(locale, path));
+            await page.locator('main').getByRole('link', {name: labels.recruitment, exact: true}).click();
+            await expect(page).toHaveURL(url => url.pathname === localePath(locale, '/contact/') && url.searchParams.get('from') === localePath(locale, path));
+            await expect(page.locator('[name="subject"]')).toHaveValue(contactTopics.recruitment[locale]);
         }
     });
 
-    test(`${locale}: detail content remains available without JavaScript`, async ({browser, baseURL}) => {
-        test.setTimeout(60_000);
+    test(`${locale}: profile, screenshots and project text remain available without JavaScript`, async ({browser, baseURL}) => {
         const context = await browser.newContext({baseURL, javaScriptEnabled: false});
         try {
             const page = await context.newPage();
+            await page.goto(localePath(locale, '/portfolio/'));
+            await expect(page.getByRole('heading', {level: 1})).toHaveText(owner.name);
+            if (availability) await expect(page.locator('main')).toContainText(availability[locale]);
             for (const project of portfolioProjects) {
-                const content = JSON.parse(readFileSync(`src/content/portfolio/${locale}/${project.id}.json`, 'utf8'));
+                const content = contentOf(locale, project.id);
                 await page.goto(localePath(locale, portfolioPath(project)));
                 await expect(page.getByRole('heading', {level: 1})).toHaveText(project[locale].title);
-                await expect(page.locator('main')).toContainText(content.sections[2].paragraphs[0]);
-                await expect(page.locator('main')).toContainText(content.stack[0].term);
+                await expect(page.locator('main article figure img')).toBeVisible();
+                for (const text of [content.problem, content.status, ...content.decisions.map(decision => decision.text)]) await expect(page.locator('main')).toContainText(text);
                 await expect(page.getByRole('link', {name: switchLabel[locale]})).toHaveAttribute('href', localePath(other, portfolioPath(project)));
             }
         } finally {
@@ -89,33 +105,5 @@ for (const locale of site.locales) {
         const html = await response.text();
         expect(html).toContain(`href="${site.origin}/"`);
         expect(html).toContain(`href="${site.origin}/pl/"`);
-    });
-
-    test(`${locale}: navigation, titles and technology tables fit at 320px`, async ({page}) => {
-        test.setTimeout(60_000);
-        await page.setViewportSize({width: 320, height: 844});
-        for (const project of portfolioProjects) {
-            await page.goto(localePath(locale, portfolioPath(project)));
-            await page.evaluate(() => document.fonts.ready);
-            const nav = page.getByRole('navigation', {name: locale === 'pl' ? 'Nawigacja główna' : 'Main navigation'});
-            const links = nav.getByRole('link');
-            const rects = await links.evaluateAll(elements => elements.map(element => {
-                const rect = element.getBoundingClientRect();
-                return {left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom};
-            }));
-            expect(rects.length).toBeGreaterThan(1);
-            for (const rect of rects) expect(rect.left >= 0 && rect.right <= 320).toBe(true);
-            for (let i = 1; i < rects.length; i++) expect(rects[i - 1].right <= rects[i].left).toBe(true);
-            for (const selector of ['h1', '[data-editorial-opening]']) {
-                const element = page.locator(selector);
-                await expect(element).toBeVisible();
-                expect(await element.evaluate(node => {
-                    const rect = node.getBoundingClientRect();
-                    return rect.left >= 0 && rect.right <= window.innerWidth && node.scrollWidth <= node.clientWidth;
-                })).toBe(true);
-            }
-            for (const table of await page.locator('main table').all()) expect(await table.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
-            expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-        }
     });
 }

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {contactContext, contactTopics, knownSource, topicForPage, withContactSource} from '../src/layers/application/contact-context.ts';
+import {portfolioPath, portfolioProjects} from '../src/content/portfolio.mjs';
+import {contactContext, contactTopics, isContactTopic, knownSource, topicForPage, withContactSource} from '../src/layers/application/contact-context.ts';
 import {localePath, routes, site} from '../src/content/site.mjs';
 
 const expected = {
@@ -11,12 +12,20 @@ const expected = {
     '/portfolio/b2b-service-platform/': 'saas', '/portfolio/shopify-product-experience/': 'ecommerce',
     '/portfolio/technology-product-website/': 'product-website', '/portfolio/editorial-search-analytics/': 'reporting',
     '/portfolio/service-business-platform/': 'saas', '/portfolio/remote-ai-assistant/': 'ai-assistant', '/portfolio/3d-house-planning/': '3d',
+    '/portfolio/ai-shopping-assistant/': 'ai-assistant',
 };
 
 test('services and projects use stable topic IDs with localized subjects', () => {
     for (const [path, id] of Object.entries(expected)) {
         assert.equal(topicForPage(path), id, path);
         for (const locale of site.locales) assert.deepEqual(contactContext(locale, path), {topicId: id, autoSubject: contactTopics[id][locale], sourcePath: localePath(locale, path)});
+    }
+});
+
+test('every project names an existing contact topic', () => {
+    for (const project of portfolioProjects) {
+        assert(isContactTopic(project.contactTopic), `${project.id}: ${project.contactTopic}`);
+        assert.equal(topicForPage(portfolioPath(project)), project.contactTopic);
     }
 });
 
@@ -46,4 +55,12 @@ test('legacy query values matching object prototype keys remain plain subject te
         assert.equal(context.autoSubject, about);
         assert.equal(context.legacySubject, about);
     }
+});
+
+test('contact links published with earlier project titles keep their topic', () => {
+    for (const [locale, about, topicId] of [
+        ['pl', 'Platforma SaaS dla klientów B2B', 'saas'], ['en', 'A SaaS platform for B2B customers', 'saas'],
+        ['pl', 'Portfolio i obsługa klientek dla stylistek paznokci', 'saas'], ['en', 'Virtual shoe try-on for Shopify', 'ecommerce'],
+        ['pl', 'Zdalny asystent AI do pracy nad projektami', 'ai-assistant'], ['en', 'A 3D house design studio on real terrain', '3d'],
+    ]) assert.equal(contactContext(locale, '/contact/', {about}).autoSubject, contactTopics[topicId][locale], about);
 });

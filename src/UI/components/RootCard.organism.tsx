@@ -4,6 +4,7 @@ import styles from './deliverySteps.module.css';
 import DrumsImage from '@/assets/library/photos/audio-soundtracks.jpg';
 import { ClickableCardMolecule } from '@/src/UI/components/clickable-card/ClickableCard.molecule';
 import Typography from '@mui/material/Typography';
+import { keepShortWords } from '@/src/content/typography.mjs';
 import { RichTextAtom } from './RichText.atom';
 import { useLocale } from '@/src/i18n/context';
 import type { ServiceCard } from '@/src/content/load-page';
@@ -18,23 +19,21 @@ const images = {
 };
 
 export default function RootCardOrganism({version, cards, intro = [], afterIntro}: {intro?: string[]; version: 'software' | 'sound'; cards: ServiceCard[]; afterIntro?: ReactNode}) {
-    const {messages} = useLocale();
+    const {locale, messages} = useLocale();
     const software = version === 'software';
     const groups = software ? [cards.filter(card => !additionalServices.includes(card.path)), cards.filter(card => additionalServices.includes(card.path))] : [cards];
     return <div className="services-overview">
         {software ? <section className="home-intro" aria-labelledby="home-intro-title">
             <div className="home-intro-offer">
-                <Typography id="home-intro-title" variant="h1" component="h1">{messages.heroTitle}</Typography>
+                <Typography id="home-intro-title" variant="h1" component="h1">{keepShortWords(locale, messages.heroTitle)}</Typography>
                 {intro.map(text => <Typography variant="body1" component="p" sx={{mt: 0}} key={text}><RichTextAtom text={text}/></Typography>)}
-                <a href={`#${servicesAnchor}`}>{messages.heroServices}</a>
-            </div>
-            <div className="home-intro-copy">
-                <OwnerProfile/>
                 <div className="home-actions">
                     <AppLinkAtom href="/portfolio/" className="hero-portfolio-link">{messages.heroPortfolio}<span aria-hidden="true">→</span></AppLinkAtom>
                     <ContactIntentLink placement="home">{messages.talk}</ContactIntentLink>
                 </div>
+                <a href={`#${servicesAnchor}`}>{messages.heroServices}</a>
             </div>
+            <OwnerProfile/>
         </section> : <div className="sound-intro">
             <Typography variant="h1" component="h1">{messages.sound}</Typography>
             {intro.map(text => <p key={text}><RichTextAtom text={text}/></p>)}

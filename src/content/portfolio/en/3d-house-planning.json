@@ -1,97 +1,19 @@
 {
-  "intro": [
-    "This 3D studio helps prepare a house concept for a specific site before speaking with an architect. The working version can compare variants, take measurements, create sections and export the model."
-  ],
-  "audience": "A person preparing a concept for their own house and an architect who can develop it further.",
-  "role": "Michał Sałek is responsible for the concept, architecture and implementation. One set of dimensions feeds the Three.js model and calculations for each variant.",
-  "sections": [
+  "responsibility": "The whole project: concept, geometry generator, building rules, 3D viewer and export.",
+  "problem": "A paper floor plan does not show how a house will sit on sloping ground or where the light will come in. The tool helps compare options and prepare specific questions for an architect. It does not replace the architect’s design.",
+  "decisions": [
     {
-      "id": "context",
-      "title": "A concept in the context of its site",
-      "paragraphs": [
-        "A floor plan and room list may not be enough to assess the shape of a house on sloping ground or the available light. The 3D view and measurements help prepare concrete questions for an architect.",
-        "The studio combines a house model with real terrain data. Users can consider several alternatives and examine their basic properties rather than basing the discussion on a single visualization."
-      ],
-      "items": [
-        {
-          "title": "The house and its setting",
-          "description": "The house is presented in the context of actual terrain."
-        },
-        {
-          "title": "Comparing ideas",
-          "description": "Alternatives can be compared numerically and switched at the same camera position to make differences easier to see."
-        },
-        {
-          "title": "Material for discussion",
-          "description": "Measurements, room information and concept plans help prepare questions for further design work."
-        }
-      ]
+      "title": "One data file for the model and the calculations",
+      "text": "The whole house is described by a JSON file with its dimensions. Solids, floor plans and the report are all built from the same data, so the numbers match what you see. The same generator runs in the browser and on the command line."
     },
     {
-      "id": "delivery",
-      "title": "Exploring, checking and continuing development",
-      "paragraphs": [
-        "The current version supports orbiting and looking around the model, measuring distances, creating sections and hiding the roof or floors. Date and time controls and sunlight presets help users explore changes in light. An external agent can modify the model, and completed variants can be compared in the browser.",
-        "GLB model export and ZIP packages containing reports and plans are available. Planned work includes built-in conversation about the design supported by architectural knowledge, walking with collision handling, seasonal visualization, an architect share link and a friendlier export workflow."
-      ],
-      "items": [
-        {
-          "title": "Exploring space",
-          "description": "Measurements and sections reveal interiors and relationships between parts of the house."
-        },
-        {
-          "title": "Light and alternatives",
-          "description": "Changing the date and time and comparing variants support the evaluation of different ideas."
-        },
-        {
-          "title": "Sharing the concept",
-          "description": "Existing files and reports provide material for further discussion. A planned link and improved export workflow are intended to make collaboration with an architect easier."
-        }
-      ]
+      "title": "Solids you can cut through",
+      "text": "Walls, openings and sections are computed by the Manifold library compiled to WebAssembly. A section cuts the actual solid, so you can see slab thickness and how the stairs run."
     },
     {
-      "id": "engineering",
-      "title": "Engineering decisions",
-      "paragraphs": [
-        "A single source of dimensions feeds the model and calculations. This lets a variant be considered visually and through a comparison of its properties.",
-        "The planned assistant will retrieve architectural reference material through RAG to provide relevant context when proposing changes. An architect develops and verifies the concept and exported material within their own design process."
-      ],
-      "items": [
-        {
-          "title": "Data and geometry",
-          "description": "A metric JSON description of the house feeds the Three.js scene. Manifold CSG through WASM creates and transforms solids, including openings and sections."
-        },
-        {
-          "title": "Validation and quantities",
-          "description": "Data is checked before generation and used to produce calculations and reports for work on the concept."
-        },
-        {
-          "title": "Real terrain",
-          "description": "Terrain data places the model in the context of the site and supports consideration of how the house sits on the land."
-        },
-        {
-          "title": "Files for further work",
-          "description": "GLB carries the geometry, while ZIP packages collect reports and concept plans for a selected variant."
-        }
-      ]
+      "title": "Building rules checked together with the model",
+      "text": "Zod rejects invalid data before anything is generated. The building rules then check, among other things, distances to the plot boundary, building height and stair dimensions, and the results go into each option’s report."
     }
   ],
-  "stack": [
-    {
-      "term": "Model and view",
-      "detail": "TypeScript, a metric JSON model, Three.js and Manifold CSG running through WASM."
-    },
-    {
-      "term": "Analysis",
-      "detail": "Validation, quantity calculations, measurements, sections and variant comparisons."
-    },
-    {
-      "term": "Context",
-      "detail": "Real terrain data and date and time controls for sunlight."
-    },
-    {
-      "term": "Export",
-      "detail": "GLB model and ZIP packages with reports and concept plans."
-    }
-  ]
+  "status": "This is a tool for my own use, still in development. I change the house layout with an AI agent that edits the data file on my instructions. The code is private. The screenshot shows a sample house on made-up terrain."
 }

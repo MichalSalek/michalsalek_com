@@ -27,7 +27,7 @@ export function getBreadcrumbs(path: PagePath, messages: Messages, locale: 'pl' 
     if (path === '/portfolio/' || findPortfolioProject(path)) {
         items.push({path: '/portfolio/', label: portfolioMessages[locale].title});
         const project = findPortfolioProject(path);
-        if (project) items.push({path, label: project[locale].title});
+        if (project) items.push({path, label: project[locale].short});
         return items;
     }
     if (path.startsWith('/software/')) items.push({path: '/', label: messages.breadcrumbSoftware, fragment: servicesAnchor});

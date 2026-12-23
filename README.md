@@ -51,8 +51,9 @@ redirects permanently to `/` on production.
 - Routes, origin and locale URL helpers: `src/content/site.mjs`.
 - Page metadata, interface labels and service cards: `src/content/en.json` and `pl.json`.
 - Article text: `src/content/en-articles.json` and `pl-articles.json`.
-- Portfolio catalogue and case studies: `src/content/portfolio.mjs` and `src/content/portfolio/`.
-- Individual article compositions: `src/content/editorial-services.mjs` and `editorial-projects.mjs`, described in [EDITORIAL.md](docs/EDITORIAL.md).
+- Developer profile, public links and availability: `src/content/owner.mjs`.
+- Portfolio catalogue and project pages: `src/content/portfolio.mjs` and `src/content/portfolio/`, described in [PORTFOLIO.md](docs/PORTFOLIO.md).
+- Service article compositions: `src/content/editorial-services.mjs`, described in [EDITORIAL.md](docs/EDITORIAL.md).
 - Shared page rendering: `src/UI/components/SitePage.tsx`.
 - Visual constraints: [DESIGN.md](DESIGN.md).
 
@@ -75,11 +76,11 @@ to their available width. Supporting illustrations stay compact; the export audi
 checks that every explanation is present in both HTML and Markdown. See
 [the editorial guide](docs/EDITORIAL.md) for placement rules.
 
-The service grid ends with full-stack engineering and sound services. Selected
-project previews follow it and link to `/portfolio/` (`/pl/portfolio/` in Polish).
+Selected project previews precede the service grid and link to `/portfolio/`
+(`/pl/portfolio/` in Polish). The grid ends with full-stack engineering and sound services.
 See [the portfolio publishing guide](docs/PORTFOLIO.md) for the data contract,
-anonymization rules and adding further projects. The technical
-overview is at `/software/fullstack/`. Service and project articles have individual
+confidentiality rules and adding further projects. The technical
+overview is at `/software/fullstack/`. Service articles have individual
 outlines, contextual explainers and reference formats in both languages.
 
 Every language is rendered at build time, including its title, description,

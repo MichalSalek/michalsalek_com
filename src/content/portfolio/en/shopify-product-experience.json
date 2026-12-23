@@ -1,88 +1,19 @@
 {
-  "intro": [
-    "Merchants prepare shoes in a Shopify dashboard. Shoppers can open the virtual try-on on a product page and continue to the cart."
-  ],
-  "audience": "Shoe merchants running Shopify stores and customers trying products in those stores.",
-  "role": "Michał Sałek designed and developed the merchant dashboard, the store theme integration and the rules for reserving product slots. His role also covered discovery, deployment and maintenance.",
-  "sections": [
+  "responsibility": "Architecture, merchant dashboard, server, theme extension, cart integration, releases and maintenance.",
+  "problem": "Preparing a shoe for try-on takes so long that it has to run in the background, and it can fail. The merchant’s plan also caps the number of products. The merchant needs to see what is ready, what is waiting and what needs a decision.",
+  "decisions": [
     {
-      "id": "context",
-      "title": "From installation to the product page",
-      "paragraphs": [
-        "A merchant installs the app, selects products and starts preparation. They can select several items at once, check progress, retry unsuccessful tasks and choose which ready products appear in the store.",
-        "Shoppers launch the shoe try-on experience on a product page. They can scan a QR code displayed on a computer to continue on a phone and add the selected product to the store cart."
-      ],
-      "items": [
-        {
-          "title": "Store setup",
-          "description": "The dashboard guides the merchant through app settings and enabling the relevant elements in the Shopify theme."
-        },
-        {
-          "title": "Catalog work",
-          "description": "Statuses and bulk actions help merchants prepare products and identify items that are waiting or need attention."
-        },
-        {
-          "title": "Plans and capacity",
-          "description": "Merchants can see the product slots used in their plan. Products can wait for an available slot and start preparation when one becomes free."
-        },
-        {
-          "title": "Shopping",
-          "description": "The experience uses the context of the product page and connects with the store cart."
-        }
-      ]
+      "title": "Plan limits under concurrent requests",
+      "text": "Several shoes submitted for preparation at once could take more slots than the plan allows. A slot is therefore reserved in a PostgreSQL transaction with a lock for that store. Idempotency keys limit the effect of repeated requests."
     },
     {
-      "id": "delivery",
-      "title": "A workflow built around the merchant",
-      "paragraphs": [
-        "The first step was to define the product journey from catalog selection to availability for shoppers. The administration view distinguishes preparation progress, storefront visibility and Shopify publication, so merchants can see which action is still needed to make the experience available.",
-        "The work progressed in stages across installation, the dashboard, theme integration and retry handling. Status views and bulk action results help merchants identify what has started, what is waiting and what needs checking."
-      ],
-      "items": []
+      "title": "Retrying only failed jobs",
+      "text": "Only a job that ended in an error can be retried, to reduce the risk of the same work starting twice in parallel. When the plan limit is reached, a product waits, and its preparation starts once a slot becomes free."
     },
     {
-      "id": "engineering",
-      "title": "Technical decisions",
-      "paragraphs": [
-        "React Router and TypeScript support the dashboard application, while Shopify GraphQL API and App Bridge connect it to store administration. Polaris supports the interface, and Liquid theme extensions place the experience on product pages.",
-        "Product preparation runs beyond a single request. Capacity reservations and idempotency keys help enforce capacity and limit the effects of repeated submissions. Synchronization and retry mechanisms handle work that does not finish immediately. Concurrent submissions reserve capacity in a transaction guarded by a per-store lock. A retry claims only jobs that are still in a failed state, reducing the risk of starting the same work in parallel."
-      ],
-      "items": [
-        {
-          "title": "Module boundaries",
-          "description": "Product rules are separated from service adapters, and module boundary checks help preserve that separation as the application evolves."
-        },
-        {
-          "title": "Storefront communication",
-          "description": "postMessage carries the required context between the embedded view and the storefront and supports the cart flow."
-        },
-        {
-          "title": "Data and jobs",
-          "description": "PostgreSQL and Prisma store application data, preparation state and plan reservations."
-        },
-        {
-          "title": "Diagnosis",
-          "description": "Structured JSON logs and optional operational emails help investigate integration activity and errors."
-        }
-      ]
+      "title": "Separate states for preparation, visibility and publication",
+      "text": "Each of these states calls for a different action from the merchant, so the dashboard shows them separately. A Liquid theme extension embeds the try-on in the product page. The try-on passes data to the store page through postMessage so the product can be added to the cart. Scanning a QR code on the desktop screen lets the shopper try shoes on with a phone."
     }
   ],
-  "stack": [
-    {
-      "term": "React Router, React and TypeScript",
-      "detail": "Application and merchant dashboard."
-    },
-    {
-      "term": "Shopify GraphQL, App Bridge and Polaris",
-      "detail": "Store administration integration and dashboard interface."
-    },
-    {
-      "term": "Liquid",
-      "detail": "Theme extensions on store pages."
-    },
-    {
-      "term": "PostgreSQL and Prisma",
-      "detail": "Product, plan and processing data."
-    }
-  ]
+  "status": "The app was deployed. The client’s name and the code are confidential. The screenshot shows the merchant catalogue with three sample products at different stages of preparation."
 }

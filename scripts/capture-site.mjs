@@ -22,7 +22,7 @@ const captures = [], issues = [], states = [], files = [], bounds4k = [];
 const surfaces = [
     ['body', '[data-editorial-chapter], .home-intro, main .contact-form, .service-cards, main article, .sitemap-list'],
     ['examples', '[data-project-examples]'], ['related', '.related-services'],
-    ['contact', '.contact-cta:has(.contact-form-compact)'], ['project-ending', 'main article > footer'],
+    ['contact', '.contact-cta:has(.contact-form-compact)'], ['project-ending', 'main article[data-project] + footer'],
     ['footer', '.site-shell > footer'],
 ];
 
@@ -96,11 +96,11 @@ try {
             const url = localePath(locale, route);
             await checkedGoto(page, url);
             const prefix = `${locale}-${route.split('/').filter(Boolean).join('-') || 'home'}-${viewport}`;
-            const service = editorialPaths.includes(route) && !findPortfolioProject(route);
+            const service = editorialPaths.includes(route);
             const hasContact = route !== '/contact/' && route !== '/sitemap/';
             const expected = viewport === 'narrow'
                 ? ['navigation', 'footer', ...(hasContact ? ['contact'] : []), ...(route === '/contact/' ? ['full-form'] : [])]
-                : ['top', 'body', ...(service && projectsForService(locale, route).length ? ['examples'] : []), ...(service ? ['related'] : []), ...(hasContact ? ['contact'] : []), ...(route === '/contact/' ? ['full-form'] : []), ...(findPortfolioProject(route) ? ['project-ending'] : []), ...(editorialPaths.includes(route) ? ['chapters'] : []), ...(['/portfolio/b2b-service-platform/', '/portfolio/shopify-product-experience/'].includes(route) ? ['demo'] : []), 'footer'];
+                : ['top', 'body', ...(service && projectsForService(locale, route).length ? ['examples'] : []), ...(service ? ['related'] : []), ...(hasContact ? ['contact'] : []), ...(route === '/contact/' ? ['full-form'] : []), ...(findPortfolioProject(route) ? ['project-ending'] : []), ...(editorialPaths.includes(route) ? ['chapters'] : []), 'footer'];
             const actual = [], chapterTiles = [];
             if (viewport === 'narrow') {
                 for (const [name, selector] of [['navigation', '.site-shell > header'], ['footer', '.site-shell > footer'], ['contact', '.contact-cta:has(.contact-form-compact)'], ['full-form', '.contact-form-full']]) {
@@ -125,9 +125,6 @@ try {
                 const chapters = page.locator('[data-editorial-chapter]');
                 for (let index = 0; index < await chapters.count(); index++) chapterTiles.push(await tiles(page, chapters.nth(index), `${prefix}-chapter-${index + 1}`, size.height));
                 if (chapterTiles.length) actual.push('chapters');
-                const demos = page.locator('main article [data-application-demo]');
-                for (let index = 0; index < await demos.count(); index++) await complete(demos.nth(index), `${prefix}-demo-${index + 1}-complete.png`);
-                if (await demos.count()) actual.push('demo');
             }
             await checkOverflow(page, url, viewport);
             captures.push({url, locale, viewport, prefix, expected, actual, chapterTiles});

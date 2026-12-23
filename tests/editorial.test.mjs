@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {compileEditorial, compileWithPlan, compositionSignature, editorialPaths, editorialPlans} from '../src/content/editorial.mjs';
-import {portfolioPath, portfolioProjects} from '../src/content/portfolio.mjs';
 import {routes} from '../src/content/site.mjs';
 
 const json = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -11,25 +10,23 @@ const sort = values => values.map(value => JSON.stringify(value)).sort();
 
 async function sources(locale) {
     const articles = await json(`src/content/${locale}-articles.json`);
-    const services = Object.fromEntries(Object.entries(articles)
+    return Object.fromEntries(Object.entries(articles)
         .filter(([key]) => key.startsWith('software/') || key.startsWith('sound/'))
         .map(([key, article]) => [`/${key}/`, article]));
-    const projects = await Promise.all(portfolioProjects.map(async project => [portfolioPath(project), await json(`src/content/portfolio/${locale}/${project.id}.json`)]));
-    return {...services, ...Object.fromEntries(projects)};
 }
 
 function sourceStructure(sections) {
     return sections.map(section => ({paragraphs: section.paragraphs.length, items: (section.items ?? []).length, facts: (section.facts ?? []).length}));
 }
 
-test('editorial registry covers exactly the terminal service and project articles', async () => {
+test('editorial registry covers exactly the terminal service articles', async () => {
     const expected = Object.keys(await sources('en')).sort();
     assert(expected.length > 0);
     assert.deepEqual([...editorialPaths].sort(), expected);
     assert.equal(new Set(editorialPaths).size, expected.length);
     for (const path of editorialPaths) assert(routes.includes(path), path);
     assert.equal(compileEditorial({locale: 'en', path: '/', sections: []}), null);
-    assert.equal(compileEditorial({locale: 'en', path: '/portfolio/', sections: []}), null);
+    assert.equal(compileEditorial({locale: 'en', path: '/portfolio/b2b-service-platform/', sections: []}), null);
 });
 
 test('every localized plan preserves each source paragraph, item and fact exactly once', async () => {
@@ -39,7 +36,7 @@ test('every localized plan preserves each source paragraph, item and fact exactl
         assert.deepEqual(sourceStructure(all[0][path].sections), sourceStructure(all[1][path].sections), `${path} locale source structure`);
         for (const [index, locale] of locales.entries()) {
             const source = all[index][path];
-            const compiled = compileEditorial({locale, path, sections: source.sections, intro: source.intro ?? [], role: source.role ?? '', audience: source.audience ?? '', stack: source.stack ?? [], projectId: path.startsWith('/portfolio/') ? 'project' : ''});
+            const compiled = compileEditorial({locale, path, sections: source.sections, intro: source.intro ?? []});
             assert(compiled, `${locale} ${path}`);
             assert.equal(compiled.chapters.length, editorialPlans[path].chapters.length);
             const actual = {
@@ -54,8 +51,6 @@ test('every localized plan preserves each source paragraph, item and fact exactl
             };
             for (const key of Object.keys(expected)) assert.deepEqual(sort(actual[key]), sort(expected[key]), `${locale} ${path} ${key}`);
             assert.deepEqual(compiled.intro, source.intro ?? []);
-            assert.equal(compiled.role, source.role ?? '');
-            assert.deepEqual(compiled.stack, source.stack ?? []);
         }
     }
 });

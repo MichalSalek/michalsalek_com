@@ -6,7 +6,7 @@ import {topicForPage, contactTopics} from '../../src/layers/application/contact-
 import en from '../../src/content/en.json' with {type: 'json'};
 import pl from '../../src/content/pl.json' with {type: 'json'};
 
-const servicePaths = editorialPaths.filter(path => !path.startsWith('/portfolio/'));
+const servicePaths = editorialPaths;
 
 // Normalize real CSS paints through canvas, then compose both pixels through
 // every ancestor and group opacity. Batch the DOM read to cover all page text.
@@ -105,7 +105,6 @@ for (const locale of site.locales) {
             const project = examples[0];
             await section.locator(`a[href="${localePath(locale, project.path)}"]`).click();
             await expect(page.locator('h1')).toHaveText(project.title);
-            await page.locator('main article header a[href="#project-contact"]').click();
             await expect(page.locator('[name="subject"]')).toHaveValue(contactTopics[topicForPage(project.path)][locale]);
         }
     });
@@ -130,8 +129,11 @@ for (const locale of site.locales) {
             const actions = page.locator('a.action-link');
             for (let i = 0; i < await actions.count(); i++) {
                 const action = actions.nth(i);
-                await expect(action).toHaveAttribute('href', /^(\/(?!\/)|mailto:|#project-contact$)/);
-                await expect(action.locator('[data-link-arrow][aria-hidden="true"]')).toHaveCount(1);
+                // The arrow marks a step within this site; links to outside profiles stay without it.
+                const external = ((await action.getAttribute('href')) ?? '').startsWith('https://');
+                if (external) expect(path).toBe('/portfolio/');
+                else await expect(action).toHaveAttribute('href', /^(\/(?!\/)|mailto:|#project-contact$)/);
+                await expect(action.locator('[data-link-arrow][aria-hidden="true"]')).toHaveCount(external ? 0 : 1);
                 expect((await action.boundingBox())!.height, `${locale} ${path} action target height`).toBeGreaterThanOrEqual(44);
             }
             await checkContrast(page, textTargets, `${locale} ${path}`);
@@ -172,8 +174,9 @@ for (const locale of site.locales) {
         expect(await styles('section[aria-labelledby="portfolio-showcase-title"] > a.action-link')).toEqual(intro);
         await page.goto(localePath(locale, '/software/automation/'));
         expect(await styles('article > header a.action-link')).toEqual(intro);
-        await page.goto(localePath(locale, '/portfolio/b2b-service-platform/'));
-        expect(await styles('article > header a.action-link[href="#project-contact"]')).toEqual(intro);
+        await page.goto(localePath(locale, '/portfolio/'));
+        const recruitment = await styles('.owner-actions a.action-link-primary');
+        expect({...recruitment, border: intro.border}).toEqual(intro);
     });
 
     test(`${locale}: navigation fits at 4K and 320px`, async ({page}, testInfo) => {

@@ -1,16 +1,15 @@
 # Individual article compositions
 
-Terminal service and project pages use authored composition plans. The shared
+Service pages use authored composition plans. Project pages have one shared layout, described in [PORTFOLIO.md](PORTFOLIO.md). The shared
 renderer supplies typography, media, figures, references and navigation; the plan
 decides the opening relationship, chapter order, contextual exhibits and cover
 position for each topic. Home, index and contact pages retain their own views.
 
 ## Content and plans
 
-The existing locale files and portfolio JSON remain the source of the factual
-copy. `editorial-services.mjs` and `editorial-projects.mjs` contain presentation
-plans, localized chapter headings and short explanations for the figures. They
-do not contain copies of the original paragraphs.
+The locale files remain the source of the factual copy. `editorial-services.mjs`
+contains presentation plans, localized chapter headings and short explanations
+for the figures. It does not contain copies of the original paragraphs.
 
 Each chapter selects paragraphs, items or fact rows from the source sections.
 The compiler rejects missing, repeated and out-of-range selections. New material
@@ -29,14 +28,11 @@ title, caption, steps and optional exception. `ContextDiagram` draws sequences,
 parallel lanes, comparisons or a shared context with HTML labels and native SVG
 illustrations. Only genuine sequences use ordered lists and directional
 connectors. At narrow container widths they become vertical, without shrinking
-the text. The audio index includes a short comparison of its services. The
-homepage uses its delivery timeline, and the portfolio index uses the project
-summaries to introduce the work.
+the text. The audio index includes a short comparison of its services.
 
 Keep these explanations distinct from the existing exhibits: show the mechanism
 where the prose introduces it, rather than repeating a nearby diagram. Supporting
-cover illustrations stay compact. Large application captures are reserved for
-the actual application demonstrations. The export audit checks diagram placement,
+cover illustrations stay compact. The export audit checks diagram placement,
 both languages and complete descriptions in HTML and Markdown.
 
 Set `sequence: true` on an existing exhibit only when its entries are consecutive
@@ -55,9 +51,8 @@ position, navigation, chapter forms, figures and reference format. Existing page
 have distinct signatures; this is a mechanical check, followed by a visual review.
 Changing names alone does not create a new composition.
 
-Technical details stay later in the reading order. A glossary, compact notes,
-inline terms or a real comparison table may fit. A table is optional. The company
-voice and anonymous project identities apply equally to prose and figures.
+Technical details stay later in the reading order. A glossary, compact notes or
+inline terms may fit. The company voice applies equally to prose and figures.
 
 Primary page links use the shared `ActionLinkAtom`. Reused indigo information
 panels own their foreground; article heading styles must not override them.
