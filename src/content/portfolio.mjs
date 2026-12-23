@@ -178,18 +178,18 @@ export const portfolioProjects = [
 export const openSourceProjects = [
     {
         name: 'one-service-many-languages', href: 'https://github.com/MichalSalek/one-service-many-languages',
-        pl: 'Ta sama usługa magazynowa sklepu w TypeScripcie i w Go. Obie wersje przechodzą te same testy i mogą się zastępować w działającym systemie. W repozytorium są też pomiary wydajności.',
-        en: 'The same inventory service of an online shop in TypeScript and in Go. Both versions pass the same tests and can replace each other in a running system. The repository also has load measurements.',
+        pl: 'Ta sama usługa sklepu w TypeScripcie i w Go: wspólne testy i pomiary.',
+        en: 'The same shop service in TypeScript and in Go: shared tests and measurements.',
     },
     {
         name: 'llm-models-chain', href: 'https://github.com/MichalSalek/llm-models-chain',
-        pl: 'Biblioteka TypeScript, która po awarii dostawcy modelu językowego przekazuje zapytanie następnemu z listy. Może też zatrzymać się po wydaniu ustalonej kwoty w dolarach.',
-        en: 'A TypeScript library that passes a request to the next language model provider when one fails. It can also stop sending requests once spending reaches a set amount in US dollars.',
+        pl: 'Przełącza dostawcę modelu językowego po awarii i pilnuje limitu wydatków.',
+        en: 'Switches the language model provider after a failure and keeps to a budget.',
     },
     {
         name: 'prisma-dto-gen', href: 'https://github.com/MichalSalek/prisma-dto-gen',
-        pl: 'Generator typów TypeScript ze schematu Prisma. W CI wykrywa, że typy przestały zgadzać się ze schematem.',
-        en: 'Generates TypeScript types from a Prisma schema. In CI it catches types that no longer match the schema.',
+        pl: 'Typy TypeScript ze schematu Prisma.',
+        en: 'TypeScript types from a Prisma schema.',
     },
 ];
 
