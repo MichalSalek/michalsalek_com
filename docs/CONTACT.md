@@ -1,7 +1,7 @@
 # Enquiries and navigation
 
-The site shares one contact form across both locales. Each offer and
-portfolio page has one compact section before the global footer. `/contact/`
+The site shares one contact form across both locales. Each offer, portfolio
+and blog page has one compact section before the global footer. `/contact/`
 uses the full presentation; sitemap and error pages use contact links. The footer
 has no form. `ContactSection` owns the invitation and anchor; `ContactFormOrganism`
 owns fields, validation and feedback. Compact fields are ordered email, subject,

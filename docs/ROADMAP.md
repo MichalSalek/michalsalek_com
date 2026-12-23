@@ -90,7 +90,8 @@ LLM discovery files must continue to be generated from the same published text.
 Validate indexing in Search Console and Bing Webmaster Tools using the owner's
 accounts. Accessible pages and structured data make content understandable; they
 do not guarantee a search position, a citation, or inclusion in model training.
-The next growth lever is useful, specific public evidence of work.
+The [blog](BLOG.md) publishes that evidence: problems from his own projects with code and
+measurements. Choose further subjects from questions people ask in enquiries and searches.
 
 References:
 

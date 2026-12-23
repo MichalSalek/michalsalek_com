@@ -66,7 +66,8 @@ Components read these fields. They contain no conditions on a project ID.
 The list exports CollectionPage, ItemList and Person data. Project pages export
 WebPage and Article data with the person as author and the company as publisher.
 All pages have localized canonical, hreflang, breadcrumbs and share metadata.
-Sitemap, Markdown and LLM discovery files derive from the exported HTML.
+Sitemap, Markdown and LLM discovery files derive from the exported HTML. A project page lists
+the blog articles that name it in their `projects` field, see [BLOG.md](BLOG.md).
 
 Unit tests cover the record contract, confidentiality rules, screenshots and
 language parity. Browser tests cover the first phone screen, navigation, the

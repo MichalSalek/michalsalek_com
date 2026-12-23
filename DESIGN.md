@@ -125,7 +125,8 @@ and reliable contact handling. These changes must respect the original appearanc
 - Keep the existing system font fallback; do not load additional fonts.
 - Fit header controls and content at 320px without horizontal scrolling.
 - Preserve the software-first homepage and separate `/sound/` services.
-- The portfolio is linked from the header, footer and homepage. Preserve the
+- The header and footer link to the portfolio and the blog, the homepage to the
+  portfolio. On phones the blog link stays in the footer. Preserve the
   approved service grid and contact interactions. At mobile widths, the contact
   icon retains its accessible name while the text label is hidden to fit the header.
 - In-page anchors scroll smoothly. The HTML document declares

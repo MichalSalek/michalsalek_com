@@ -9,12 +9,12 @@
       "ai-shopping-assistant"
     ],
     "pl": {
-      "title": "Asystent AI w sklepie, który nie zmyśla cen",
-      "description": "Jak podzielić pracę między model językowy a kod sklepu, żeby ceny, sumy i koszyk zawsze pochodziły z katalogu. Przykład z działającego demo i publicznego kodu."
+      "title": "Jak pilnować, żeby asystent AI w sklepie nie zmyślał cen",
+      "description": "Jak podzielić pracę między model językowy a kod sklepu, żeby ceny i sumy wstawiał program, a nie model. Przykład z działającego demo i publicznego kodu."
     },
     "en": {
-      "title": "An AI shopping assistant that does not invent prices",
-      "description": "How to split the work between a language model and shop code so that prices and totals always come from the catalogue. Based on a live demo with public code."
+      "title": "How to keep an AI shopping assistant from inventing prices",
+      "description": "How to split the work between a language model and the shop’s own code so that a program fills in prices and totals. Based on a live demo with public code."
     }
   },
   {
@@ -45,12 +45,12 @@
       "service-business-platform"
     ],
     "pl": {
-      "title": "24% wiadomości z błędem: konflikty zapisu w PostgreSQL",
-      "description": "Skąd wzięły się konflikty na poziomie Serializable w teście z 300 osobami i co zmieniły blokady wierszy oraz większa pula połączeń z bazą."
+      "title": "24% wiadomości z błędem w teście: konflikty zapisu w PostgreSQL",
+      "description": "Skąd wzięły się konflikty na poziomie Serializable w teście z 300 symulowanymi osobami i co zmieniły blokady wierszy oraz większa pula połączeń z bazą."
     },
     "en": {
-      "title": "24% of messages failed: write conflicts in PostgreSQL",
-      "description": "Where conflicts at the Serializable level came from in a test with 300 people, and what row locks and a larger connection pool changed."
+      "title": "24% of messages failed in a load test: PostgreSQL conflicts",
+      "description": "Where conflicts at the Serializable level came from in a test with 300 simulated people, and what row locks and a larger connection pool changed."
     }
   },
   {
@@ -77,14 +77,16 @@
     "updatedAt": "2026-12-23",
     "cover": "demo-shop-assistant",
     "contactTopic": "ai",
-    "projects": [],
+    "projects": [
+      "ai-shopping-assistant"
+    ],
     "pl": {
       "title": "Co zrobić, gdy dostawca modelu AI przestaje odpowiadać",
-      "description": "Które błędy ponawiać, kiedy przejść do następnego dostawcy, jak liczyć budżet razem z nieudanymi próbami i co pokazać użytkownikowi."
+      "description": "Co powinien zobaczyć klient, kiedy wystarczy jeden dostawca, które błędy ponawiać i jak wliczać do budżetu nieudane próby."
     },
     "en": {
       "title": "What to do when an AI model provider stops answering",
-      "description": "Which errors to retry, when to move to the next provider, how to count the budget including failed attempts, and what to show the user."
+      "description": "What the customer should see, when one provider is enough, which errors to retry and how to include failed attempts in the budget."
     }
   }
 ]

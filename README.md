@@ -53,6 +53,7 @@ redirects permanently to `/` on production.
 - Article text: `src/content/en-articles.json` and `pl-articles.json`.
 - Developer profile, public links and availability: `src/content/owner.mjs`.
 - Portfolio catalogue and project pages: `src/content/portfolio.mjs` and `src/content/portfolio/`, described in [PORTFOLIO.md](docs/PORTFOLIO.md).
+- Blog articles: `src/content/blog/`, described in [BLOG.md](docs/BLOG.md).
 - Service article compositions: `src/content/editorial-services.mjs`, described in [EDITORIAL.md](docs/EDITORIAL.md).
 - Shared page rendering: `src/UI/components/SitePage.tsx`.
 - Visual constraints: [DESIGN.md](DESIGN.md).
@@ -91,8 +92,9 @@ The shared static 404 has bilingual recovery links. After the client router
 resolves an unknown URL, navigation and footer follow its language prefix.
 The bilingual static recovery remains available without JavaScript.
 
-The build generates `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` and
-Markdown mirrors from the actual HTML. The Markdown is supplementary; HTML is the
+The build generates `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, blog feeds and
+Markdown mirrors from the actual HTML. `robots.txt` closes contact addresses with parameters,
+because they are copies of one form. The Markdown is supplementary; HTML is the
 canonical source. Crawler access does not guarantee indexing or AI citations.
 Markdown mirrors also preserve published link destinations, including project,
 service and enquiry links.

@@ -26,7 +26,7 @@ for (const locale of site.locales) for (const path of routes) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
         expect(await page.locator('a a, a button, button a, a [role="button"], a [tabindex="0"], p p').count()).toBe(0);
         // DECISION: Public code and the author's profiles belong to the portfolio and the homepage, never to service pages.
-        if (path !== '/' && !path.startsWith('/portfolio/')) await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
+        if (path !== '/' && !/^\/(portfolio|blog)\//.test(path)) await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
         if (path.startsWith('/software/') && path !== '/software/fullstack/') {
             await expect(page.locator('[data-editorial-chapter]')).toHaveCount(editorialPlans[path].chapters.length);
             await expect(page.locator('.related-services .link-button')).toHaveCount(2);
