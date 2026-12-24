@@ -36,10 +36,11 @@ test('every locale covers the same pages and interface messages', async () => {
     }
 });
 
-test('search engines hear only about new pages and pages with a changed date', async () => {
-    const entry = (path, date) => `<url><loc>https://example.com${path}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
-    const before = entry('/') + entry('/a/', '2026-12-01') + entry('/b/', '2026-12-01') + entry('/gone/', '2026-12-01');
-    const after = entry('/') + entry('/a/', '2026-12-02') + entry('/b/', '2026-12-01') + entry('/new/', '2026-12-02') + entry('/plain/');
-    assert.deepEqual(changedPages(before, after), ['https://example.com/a/', 'https://example.com/new/', 'https://example.com/plain/']);
+test('search engines hear only about new pages and pages with another text', async () => {
+    const page = (path, text) => `# Title\n\nHTML: https://example.com${path}\n\n${text}`;
+    const before = {'a.md': page('/a/', 'one'), 'b.md': page('/b/', 'same'), 'gone.md': page('/gone/', 'x')};
+    assert.deepEqual(changedPages(before, {'a.md': page('/a/', 'two'), 'b.md': page('/b/', 'same'), 'new.md': page('/new/', 'x')}), ['https://example.com/a/', 'https://example.com/new/']);
+    assert.deepEqual(changedPages(before, before), []);
+    assert.throws(() => changedPages({}, {'c.md': 'no address'}), /No page address/);
     assert.equal(await readFile(`public/${indexNowKey}.txt`, 'utf8'), indexNowKey);
 });

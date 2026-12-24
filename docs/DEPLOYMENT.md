@@ -38,9 +38,9 @@ canonical URLs and an uncached release marker are checked. A cache must not hide
 an outdated release. A 502, 503 or 504 is retried twice with a warning in the log, because one
 gateway error is not evidence about the release; a repeated one stops it.
 
-After a verified release, `scripts/index-now.mjs` compares the previous sitemap with the new one and
-reports new pages and pages with a changed `lastmod` to IndexNow, which passes them to Bing and other
-search engines. A refusal only prints a warning. The key is public by design: the same value has to be
+Before publication `scripts/index-now.mjs` remembers the Markdown mirrors of the live pages. After a
+verified release it compares them with the new ones and reports new pages and pages with another text to
+IndexNow, which passes them to Bing and other search engines. A refusal only prints a warning. The key is public by design: the same value has to be
 in `public/<key>.txt`.
 
 Old releases are retained deliberately. Remove obsolete ones only after checking
