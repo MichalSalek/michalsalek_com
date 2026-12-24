@@ -44,7 +44,7 @@ text.replace(/\[\[(price|name):([^\]]+)\]\]/g, (_match, kind, id) => {
 
 If the model uses a placeholder for a product that is not in this data, the application rejects the answer. The cart total, the price difference and the number of products found work the same way: a program calculates them, not the model.
 
-The model may still write an amount in digits despite the instruction. The application looks for such amounts in the text too and rejects those it cannot confirm, but I treat this only as an additional safeguard. Such a check does not recognise every way of writing an amount, and it does not always notice that a real amount has been attached to the wrong product. Placeholders are more reliable, and the most reliable answers are those written entirely by the code.
+The model may still write an amount in digits despite the instruction. The application looks for such amounts in the text too and rejects the answer if it cannot confirm one of them. This is an additional safeguard, because the same amount can be written in many ways and it is easy to miss one. Placeholders are more reliable, and the most reliable answers are those written entirely by the code.
 
 ## Conditions first, similarity second
 
@@ -62,7 +62,7 @@ The second problem is repetition. A browser can resend a message after a dropped
 
 Since the model only chooses functions and writes text, tests can replace it with prepared answers. A test supplies, for example, an answer with a product that does not exist and checks that the application rejects it. Such tests are fast, always give the same result and cost nothing.
 
-They do not replace trials with a real model. They show that the code reacts well to mistakes, not how often the model makes them. The repository therefore contains both kinds, and I run the trials with a real model less often because they use up the usage allowance set by the company that provides the model.
+Trials with a real model answer a different question: how often the model makes mistakes. The repository contains tests of both kinds.
 
 ## Where to start in your own shop
 

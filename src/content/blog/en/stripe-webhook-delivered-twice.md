@@ -56,7 +56,7 @@ In the second case you have to choose which is worse: no message or two identica
 
 ## Testing with a real database and a killed process
 
-A mock database is not enough to test this code. [The test](https://github.com/MichalSalek/SaaS-FRAMEWORK-public/blob/220129c9449bc27802cf7ca3cf3f179d44413755/web-1/tests/postgres/email-outbox.crash.test.ts) connects to a real PostgreSQL, starts a separate process and kills it with SIGKILL right after the write. The next sending round has to find the unsent row and send the message exactly once. A second test kills the process after the provider has accepted the message, which recreates the hardest case, and checks that no second message was created. In both tests a stand-in that recognises the key plays the mail provider.
+A mock database is not enough to test this code. [The test](https://github.com/MichalSalek/SaaS-FRAMEWORK-public/blob/220129c9449bc27802cf7ca3cf3f179d44413755/web-1/tests/postgres/email-outbox.crash.test.ts) connects to a real PostgreSQL, starts a separate process and kills it with SIGKILL right after the write. The next sending round has to find the unsent row and send the message exactly once. A second test kills the process after a test mail provider has accepted the message. This recreates the hardest case and checks that no second message was created.
 
 ## What to check in your own application
 

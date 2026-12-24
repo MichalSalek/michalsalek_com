@@ -4,7 +4,7 @@ Zanim ktoś zamówi asystenta AI, zwykle pyta o dwie kwoty: ile kosztuje zbudowa
 
 Dostawcy liczą tokeny, czyli kawałki tekstu, zwykle krótsze niż słowo. Płacisz osobno za tokeny wejściowe (wszystko, co aplikacja wysyła do modelu) i wyjściowe (odpowiedź). Wyjściowe są kilka razy droższe.
 
-Do wejścia wlicza się dużo więcej niż pytanie klienta: instrukcja dla modelu, opis dostępnych funkcji, znalezione produkty lub dokumenty i wcześniejsza część rozmowy. Podczas testu mojego [demo sklepu z asystentem](/portfolio/ai-shopping-assistant/) z prawdziwym modelem jedno wywołanie zużyło łącznie 1974 tokeny wejściowe i wyjściowe, nie licząc tych z pamięci podręcznej dostawcy, o której piszę niżej.
+Do wejścia wlicza się dużo więcej niż pytanie klienta: instrukcja dla modelu, opis dostępnych funkcji, znalezione produkty lub dokumenty i wcześniejsza część rozmowy. Podczas testu mojego [demo sklepu z asystentem](/portfolio/ai-shopping-assistant/) z prawdziwym modelem jedno wywołanie zużyło łącznie 1974 tokeny, wejściowe i wyjściowe, liczone po pełnej cenie.
 
 ## Wzór na miesięczny koszt
 
@@ -17,7 +17,7 @@ Wywołanie to jedno zapytanie wysłane do modelu i najłatwiej przeoczyć, że n
 
 ## Przykład: 1000 rozmów miesięcznie
 
-Przyjmuję 6 wiadomości klienta w rozmowie, 2 wywołania modelu na każdą i średnio 2000 tokenów na wywołanie, w tym 1700 wejściowych i 300 wyjściowych. Miesięcznie daje to 20,4 mln tokenów wejściowych i 3,6 mln wyjściowych. To założenia do przykładu, więc podstaw własne liczby.
+Przyjmuję 6 wiadomości klienta w rozmowie, 2 wywołania modelu na każdą i średnio 2000 tokenów na wywołanie, w tym 1700 wejściowych i 300 wyjściowych. Miesięcznie daje to 20,4 mln tokenów wejściowych i 3,6 mln wyjściowych. Do wzoru podstaw własne liczby.
 
 | Model | Cena wejścia za 1 mln | Cena wyjścia za 1 mln | Koszt miesięczny |
 |---|---:|---:|---:|

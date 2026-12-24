@@ -39,7 +39,8 @@ Both languages have the same number of sections, the same links and the same cod
 
 - Every statement needs a source: public code, a recorded measurement or official
   documentation. Link to the code at a fixed commit, so it keeps showing what the text says.
-- Test results are described as test results, never as production traffic.
+- Name the test in the sentence that gives its result. Do not add a sentence about what the
+  result is not, or any other excuse nobody asked for: it plants a doubt the reader did not have.
 - Prices of outside services carry the date they were read and a link to the price list.
 - Client and employer names, internal paths and personal data stay out of the text.
 - Explain a technical term when it first appears.

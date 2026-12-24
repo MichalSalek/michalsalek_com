@@ -1,6 +1,6 @@
 In [Nailfolio](/portfolio/service-business-platform/), my application for nail artists, clients send messages to the artists. In a load test, 300 simulated people opened the app within two seconds, and 24% of the messages they sent ended in an error.
 
-This article describes where that came from, what I changed and what the measurements showed before and after. The numbers come from tests in a separate environment, not from the traffic of real users.
+This article describes where that came from, what I changed and what the measurements showed before and after.
 
 ## The test needs production latency
 
@@ -38,7 +38,7 @@ requests per second = connections / (queries per request × time of one query)
 
 The measured figure was lower: the application started to exceed the time limit at 35 requests per second. The processor had nothing to do with it, so a stronger server would have changed nothing.
 
-I reduced the number of queries needed to check who is signed in and doubled the pool to ten connections. A pool of twenty withstood even more traffic in the measurement, but the same measurement, still made with the old way of sending messages, showed write conflicts. Ten connections are enough for now, so I stayed there. I recorded in the code that the measurement has to be repeated before the next change.
+I reduced the number of queries needed to check who is signed in and doubled the pool to ten connections. A pool of twenty withstood even more traffic in the measurement, but the same measurement, still made with the old way of sending messages, showed write conflicts. Ten connections are enough for now.
 
 ## The result
 

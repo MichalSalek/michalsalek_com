@@ -1,6 +1,6 @@
 W [Nailfolio](/portfolio/service-business-platform/), mojej aplikacji dla stylistek paznokci, klientki piszą do stylistek wiadomości. W teście obciążenia 300 symulowanych osób otworzyło aplikację w ciągu dwóch sekund i 24% wysyłanych przez nie wiadomości skończyło się błędem.
 
-Opisuję, skąd się to wzięło, co zmieniłem i co pokazały pomiary przed zmianą i po niej. Liczby pochodzą z testów na osobnym środowisku, nie z ruchu prawdziwych użytkowniczek.
+Opisuję, skąd się to wzięło, co zmieniłem i co pokazały pomiary przed zmianą i po niej.
 
 ## W teście trzeba odtworzyć opóźnienie z produkcji
 
@@ -38,7 +38,7 @@ Drugi problem był prostszy. Serwer trzyma określoną liczbę połączeń z baz
 
 Pomiar dał mniej: aplikacja zaczynała przekraczać limit czasu przy 35 żądaniach na sekundę. Procesor nie miał z tym nic wspólnego, więc mocniejszy serwer niczego by nie zmienił.
 
-Zmniejszyłem liczbę zapytań przy sprawdzaniu, kto jest zalogowany, i podwoiłem pulę do dziesięciu połączeń. Pula dwudziestu wytrzymywała w pomiarze jeszcze większy ruch, ale w tym samym pomiarze, wykonanym jeszcze przy starym sposobie wysyłania, pojawiły się konflikty zapisu. Dziesięć połączeń na razie wystarcza, więc przy nich zostałem. W kodzie zapisałem, że przed kolejną zmianą trzeba powtórzyć pomiar.
+Zmniejszyłem liczbę zapytań przy sprawdzaniu, kto jest zalogowany, i podwoiłem pulę do dziesięciu połączeń. Pula dwudziestu wytrzymywała w pomiarze jeszcze większy ruch, ale w tym samym pomiarze, wykonanym jeszcze przy starym sposobie wysyłania, pojawiły się konflikty zapisu. Dziesięć połączeń na razie wystarcza.
 
 ## Wynik
 

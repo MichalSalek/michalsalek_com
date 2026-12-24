@@ -56,7 +56,7 @@ W drugim przypadku trzeba wybrać, co jest gorsze: brak wiadomości czy dwie tak
 
 ## Test z prawdziwą bazą i zabitym procesem
 
-Atrapa bazy danych nie wystarczy, żeby sprawdzić ten kod. [Test](https://github.com/MichalSalek/SaaS-FRAMEWORK-public/blob/220129c9449bc27802cf7ca3cf3f179d44413755/web-1/tests/postgres/email-outbox.crash.test.ts) łączy się z prawdziwym PostgreSQL, uruchamia osobny proces i zabija go sygnałem SIGKILL zaraz po zapisie. Następny przebieg wysyłki musi znaleźć niewysłany wiersz i wysłać wiadomość dokładnie raz. Drugi test zabija proces już po przyjęciu wiadomości przez dostawcę, czyli odtwarza najtrudniejszy przypadek, i sprawdza, że nie powstała druga wiadomość. W obu testach dostawcę poczty zastępuje atrapa, która rozpoznaje klucz.
+Atrapa bazy danych nie wystarczy, żeby sprawdzić ten kod. [Test](https://github.com/MichalSalek/SaaS-FRAMEWORK-public/blob/220129c9449bc27802cf7ca3cf3f179d44413755/web-1/tests/postgres/email-outbox.crash.test.ts) łączy się z prawdziwym PostgreSQL, uruchamia osobny proces i zabija go sygnałem SIGKILL zaraz po zapisie. Następny przebieg wysyłki musi znaleźć niewysłany wiersz i wysłać wiadomość dokładnie raz. Drugi test zabija proces już po tym, jak testowy dostawca poczty przyjął wiadomość. Odtwarza w ten sposób najtrudniejszy przypadek i sprawdza, czy nie powstała druga wiadomość.
 
 ## Co sprawdzić we własnej aplikacji
 

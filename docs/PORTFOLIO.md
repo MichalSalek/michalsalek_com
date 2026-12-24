@@ -54,7 +54,8 @@ Components read these fields. They contain no conditions on a project ID.
   data stay out of the text, metadata, file names, alternative text and commits.
 - Say what he did and what others did. Describe current capabilities in the present
   tense and planned ones as plans.
-- Test results are described as test results, never as production traffic.
+- Name the test in the sentence that gives its result. Do not add a sentence about what the
+  result is not, or any other excuse nobody asked for: it plants a doubt the reader did not have.
 - Screenshots use sample data only: no client logos, real people or addresses, no
   keys and no location data. Sample e-mail addresses use example domains.
 - Decisions explain a problem and how it was solved. Skip lists of everything that

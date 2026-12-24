@@ -4,7 +4,7 @@ Before commissioning an AI assistant, people usually ask about two amounts: what
 
 Providers count tokens, which are pieces of text usually shorter than a word. You pay separately for input tokens (everything the application sends to the model) and output tokens (the answer). Output tokens cost several times more.
 
-The input contains far more than the customer’s question: the instructions for the model, the description of the actions it can carry out, the products or documents found, and the earlier part of the conversation. In a test of my [demo shop with an assistant](/portfolio/ai-shopping-assistant/) with a real model, one call used 1,974 input and output tokens in total, not counting those from the provider’s cache, which I describe below.
+The input contains far more than the customer’s question: the instructions for the model, the description of the actions it can carry out, the products or documents found, and the earlier part of the conversation. In a test of my [demo shop with an assistant](/portfolio/ai-shopping-assistant/) with a real model, one call used 1,974 tokens in total, input and output, charged at the full price.
 
 ## The monthly cost formula
 
@@ -17,7 +17,7 @@ A model call is one request sent to the model, and it is easy to overlook that a
 
 ## Example: 1,000 conversations a month
 
-I assume 6 customer messages per conversation, 2 model calls for each and an average of 2,000 tokens per call, of which 1,700 are input and 300 are output. That gives 20.4 million input tokens and 3.6 million output tokens a month. These are assumptions for the example, so replace them with your own numbers.
+I assume 6 customer messages per conversation, 2 model calls for each and an average of 2,000 tokens per call, of which 1,700 are input and 300 are output. That gives 20.4 million input tokens and 3.6 million output tokens a month. Put your own numbers into the formula.
 
 | Model | Input price per 1M | Output price per 1M | Cost per month |
 |---|---:|---:|---:|

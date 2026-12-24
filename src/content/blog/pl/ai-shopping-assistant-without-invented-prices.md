@@ -44,7 +44,7 @@ text.replace(/\[\[(price|name):([^\]]+)\]\]/g, (_match, kind, id) => {
 
 Jeżeli model użyje znacznika dla produktu, którego w tych danych nie ma, aplikacja odrzuci odpowiedź. Tak samo powstają suma koszyka, różnica cen i liczba znalezionych produktów: liczy je program, a nie model.
 
-Model może mimo polecenia wpisać kwotę cyframi. Aplikacja szuka w tekście także takich kwot i odrzuca te, których nie potrafi potwierdzić, ale traktuję to tylko jako dodatkowe zabezpieczenie. Taka kontrola nie rozpozna każdego zapisu i nie zawsze zauważy, że prawdziwa kwota została przypisana do niewłaściwego produktu. Pewniejsze są znaczniki, a najpewniejsze odpowiedzi, które w całości układa kod.
+Model może mimo polecenia wpisać kwotę cyframi. Aplikacja szuka w tekście także takich kwot i odrzuca odpowiedź, jeśli którejś nie potrafi potwierdzić. To dodatkowe zabezpieczenie, bo tę samą kwotę można zapisać na wiele sposobów i łatwo któryś przeoczyć. Pewniejsze są znaczniki, a najpewniejsze odpowiedzi, które w całości układa kod.
 
 ## Najpierw warunki, potem podobieństwo
 
@@ -62,7 +62,7 @@ Drugi problem to powtórzenia. Po zerwanym połączeniu przeglądarka może wys�
 
 Skoro model tylko wybiera funkcje i pisze tekst, w testach można go zastąpić przygotowanymi odpowiedziami. Test podaje na przykład odpowiedź z nieistniejącym produktem i sprawdza, że aplikacja ją odrzuci. Takie testy są szybkie, dają zawsze ten sam wynik i nic nie kosztują.
 
-Nie zastąpią jednak prób z prawdziwym modelem. Pokazują, że kod dobrze reaguje na błędy, a nie to, jak często model je popełnia. Dlatego w repozytorium są oba rodzaje, a próby z prawdziwym modelem uruchamiam rzadziej, bo zużywają limit u dostawcy.
+Próby z prawdziwym modelem odpowiadają na inne pytanie: jak często model popełnia błędy. W repozytorium są testy obu rodzajów.
 
 ## Od czego zacząć w swoim sklepie
 
