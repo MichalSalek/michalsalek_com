@@ -28,9 +28,9 @@ test('figures borrowed from articles explain offer and project pages', async ({p
     await page.goto(localePath('pl', '/software/backend/'));
     await expect(page.locator(`[data-article-figure="${closest.slug}/${closest.preview}"] figure figcaption strong`)).toBeVisible();
     await page.goto(localePath('pl', '/portfolio/service-business-platform/'));
-    await expect(page.locator('[data-article-figure] figure')).toHaveCount(2);
+    await expect(page.locator('[data-article-figure] figure')).toHaveCount(1);
     await page.goto(localePath('pl', '/portfolio/ai-shopping-assistant/'));
-    await expect(page.locator('[data-article-figure] figure')).toHaveCount(3);
+    await expect(page.locator('[data-article-figure] figure')).toHaveCount(1);
 });
 
 test('on a phone a table with long cells becomes a list that names its columns', async ({page}) => {

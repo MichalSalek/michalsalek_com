@@ -63,7 +63,7 @@ for (const locale of site.locales) {
         test.setTimeout(90_000);
         for (const [width, height] of [[1440, 900], [900, 900], [768, 1024], [390, 664]]) for (const project of portfolioProjects) {
             await open(page, localePath(locale, portfolioPath(project)), width, height);
-            const image = page.locator('main article[data-project] figure');
+            const image = page.locator('main article[data-project] figure[data-asset]');
             await expect(image).toHaveCount(1);
             await expect(image).toHaveAttribute('data-asset', project.cover);
             if (project.featured) await expect(image).toHaveAttribute('data-asset-kind', 'screenshot');
@@ -73,7 +73,7 @@ for (const locale of site.locales) {
             expect(visible / box.height, `${project.id} at ${width}px`).toBeGreaterThan(0.75);
             // The side column has its own scroll, so a long word would be clipped there without widening the page.
             expect(await page.locator('main article[data-project] > header').evaluate(element => element.scrollWidth - element.clientWidth), `${project.id}: title fits its column`).toBeLessThanOrEqual(0);
-            const source = await loadedSource(page, 'main article[data-project] figure img');
+            const source = await loadedSource(page, 'main article[data-project] figure[data-asset] img');
             if (await image.locator('source').count()) expect(source.includes('-mobile-'), source).toBe(width < 700);
         }
     });
@@ -90,8 +90,9 @@ for (const locale of site.locales) {
     });
 
     test(`${locale}: portfolio pages stay short on a phone`, async ({page}) => {
-        // DECISION: The list never grows past its length from before the redesign; project pages stay under two thirds of theirs.
-        for (const [path, limit] of [['/portfolio/', 7455], ...portfolioProjects.map(project => [portfolioPath(project), 6200])] as [string, number][]) {
+        // DECISION: The list never grows past its length from before the redesign; project pages stay under two thirds of theirs,
+        // with 400px more for a page with one figure borrowed from an article (the owner asked for more to look at).
+        for (const [path, limit] of [['/portfolio/', 7455], ...portfolioProjects.map(project => [portfolioPath(project), ['service-business-platform', 'ai-shopping-assistant'].includes(project.id) ? 6600 : 6200])] as [string, number][]) {
             await open(page, localePath(locale, path), 390, 844);
             expect(await page.evaluate(() => document.documentElement.scrollHeight), path).toBeLessThanOrEqual(limit);
         }

@@ -82,7 +82,7 @@ at 320px, and the Markdown mirror gets them as a list or a table. Do not draw te
 A step holds up to about eight words. On a phone a table whose cells hold whole sentences turns into a list.
 
 A portfolio project can borrow a figure: `"figure": "<article>/<figure>"` in a decision of
-`src/content/portfolio/<language>/<project>.json`. Offer pages show the `preview` of their closest article.
+`src/content/portfolio/<language>/<project>.json`, one for each project, so its page stays short on a phone. Offer pages show the `preview` of their closest article.
 Numbers in a figure follow the same source rules as numbers in the article.
 
 ## Length and depth

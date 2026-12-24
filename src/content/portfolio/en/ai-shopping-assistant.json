@@ -15,7 +15,6 @@
     {
       "title": "Retrying a message does not add the product twice",
       "text": "Fixed rules in code, not the model, decide whether a message is an instruction to add something to the cart. Each addition made by a chat instruction has an ID that is saved together with the cart, so retrying the same message after an error or refreshing the page does not add the product a second time.",
-      "figure": "ai-shopping-assistant-without-invented-prices/repeated-order",
       "code": [
         "src/application/chat/cart-authorization.ts",
         "src/domain/cart/cart.ts",
@@ -25,7 +24,6 @@
     {
       "title": "Hard filters first, similarity second",
       "text": "“Something for my morning coffee, up to €40” contains a need and a specific condition. The application turns the conditions given, such as price, category and availability, into a query filter. LanceDB ranks only the products that pass it by vector similarity. Matches that are too weak are dropped.",
-      "figure": "ai-shopping-assistant-without-invented-prices/funnel",
       "code": [
         "src/infrastructure/catalog/lance-product-repository.ts",
         "tests/catalog.test.ts"

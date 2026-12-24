@@ -13,7 +13,7 @@
     },
     {
       "title": "Przepustowość sprawdzona pod obciążeniem",
-      "text": "Opisane tu testy k6 uruchamiam w osobnym środowisku CI, z takim opóźnieniem bazy, jakie zmierzono na produkcji. Gdy 300 symulowanych użytkowników otwierało aplikację w ciągu dwóch sekund, 24% wysyłanych wiadomości kończyło się konfliktem zapisu. Zastosowałem blokady wierszy przy wysyłce, ograniczyłem liczbę zapytań i powiększyłem pulę połączeń. Ten sam test przeszedł wtedy bez konfliktów. W osobnym teście z rosnącym ruchem aplikacja przekraczała limit czasu odpowiedzi (1 s dla 95% żądań) dopiero przy 74 żądaniach na sekundę, a przed zmianami już przy 35.",
+      "text": "Testy k6 uruchamiam w osobnym środowisku CI, z takim opóźnieniem bazy, jakie zmierzyłem na produkcji. Zastosowałem blokady wierszy przy wysyłaniu wiadomości, ograniczyłem liczbę zapytań i powiększyłem pulę połączeń. Limit w teście z rosnącym ruchem to odpowiedź w ciągu sekundy dla 95% żądań.",
       "figure": "postgresql-write-conflicts-under-load/results",
       "code": [
         "web-1/src/domain/messaging/operations/messaging-write.operations.ts",
@@ -24,7 +24,6 @@
     {
       "title": "Płatności i e-maile odporne na awarie",
       "text": "To samo zdarzenie ze Stripe, dostarczone dwa razy, zmienia subskrypcję tylko raz. Tam, gdzie e-maile idą przez kolejkę, zlecenie wysyłki zapisuje się w tej samej transakcji co zmiana danych, a e-mail wychodzi dopiero po jej zatwierdzeniu. Jeśli proces padnie przed wysyłką, zleceniem zajmie się zadanie cykliczne.",
-      "figure": "stripe-webhook-delivered-twice/lost-mail",
       "code": [
         "web-1/src/application/stripe/webhooks/stripe-webhook-claim.ts",
         "web-1/src/application/email-handler/outbox/email-outbox.writes.ts",
