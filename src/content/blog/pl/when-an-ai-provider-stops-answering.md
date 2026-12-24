@@ -1,5 +1,7 @@
 > **W skrócie:** dostawca modelu prędzej czy później odmówi odpowiedzi, najczęściej dlatego, że skończył się limit zużycia. Reszta aplikacji powinna wtedy działać dalej, a klient ma wiedzieć, kiedy spróbować ponownie. Drugi dostawca pomaga, ale tylko wtedy, gdy jego model naprawdę radzi sobie z tym samym zadaniem.
 
+[[figure:numbers]]
+
 Pierwsza wersja funkcji z AI wygląda zwykle tak: jeden model, jedno zapytanie i jeden klucz dostępu do usługi dostawcy. Działa, dopóki dostawca nie odmówi odpowiedzi, na przykład dlatego, że skończył się limit. Wtedy użytkownik widzi pusty ekran, a program próbuje w kółko tego samego.
 
 ## Jak wygląda wyczerpany limit
@@ -14,7 +16,11 @@ Ponawianie co sekundę nic by tu nie dało, a dostawca sam podał, ile trzeba cz
 
 Z tych dwóch odmów da się odczytać, jak działa taki limit. Za pierwszym razem brakowało 1843 tokenów, za drugim 1215. Obie liczby podzielone przez czas czekania dają ten sam wynik: około 2,3 tokena na sekundę. To dokładnie 200 000 tokenów rozłożone równo na całą dobę.
 
-Limit nie odnawia się więc o północy, tylko stopniowo, mniej więcej po 139 tokenów na minutę. Po jego wyczerpaniu jedno zapytanie na około 2000 tokenów mieści się raz na kilkanaście minut, a pełna pula wraca dopiero po dobie bez ruchu. Komunikat „spróbuj za chwilę” byłby w takiej sytuacji nieprawdziwy.
+Limit nie odnawia się więc o północy, tylko stopniowo, mniej więcej po 139 tokenów na minutę.
+
+[[figure:waiting]]
+
+Komunikat „spróbuj za chwilę” byłby w takiej sytuacji nieprawdziwy.
 
 ## Co powinien zobaczyć klient
 
@@ -24,19 +30,38 @@ Gdy model nie odpowiada, reszta aplikacji nadal może działać. Warto to zaplan
 - zachować to, co klient napisał,
 - nie wyłączać funkcji, które działają bez modelu.
 
-W demo sklepu po wyczerpaniu limitu można dalej przeglądać katalog i korzystać z koszyka, a czat pokazuje odliczanie i zachowuje rozmowę. Odliczanie przetrwa też odświeżenie strony, żeby klient nie wysyłał pytania, które i tak zostanie odrzucone. Wyniki wyszukiwania, które sklep zdążył znaleźć, zostają na ekranie, nawet jeśli zabrakło już limitu na radę modelu.
+Tak wygląda to w demo sklepu:
+
+| Funkcja | Co się z nią dzieje po wyczerpaniu limitu |
+|---|---|
+| Przeglądanie katalogu | działa |
+| Koszyk | działa |
+| Gotowe pytania w czacie, na przykład o meble ogrodowe | działają, bo wyszukuje program |
+| Pytanie własnymi słowami | nie dostaje odpowiedzi, a czat pokazuje odliczanie |
+| Dotychczasowa rozmowa | zostaje na ekranie |
+
+Odliczanie przetrwa też odświeżenie strony, a przycisk ponowienia jest do jego końca nieaktywny. Wyniki wyszukiwania, które sklep zdążył znaleźć, zostają na ekranie, nawet jeśli zabrakło już limitu na radę modelu.
 
 ## Kiedy wystarczy jeden dostawca
 
-Jeśli funkcja z AI jest dodatkiem, z którego korzysta kilka osób dziennie, wystarczy jeden dostawca, rozsądny limit czasu oczekiwania i czytelny komunikat. Drugi dostawca to druga umowa, drugi klucz i drugi zestaw testów.
+Jeśli funkcja z AI jest dodatkiem, z którego korzysta kilka osób dziennie, wystarczy jeden dostawca, rozsądny limit czasu oczekiwania i czytelny komunikat.
 
-Dodaj go wtedy, gdy przerwa rzeczywiście kosztuje, bo zatrzymuje pracę zespołu albo obsługę klientów.
+| | Jeden dostawca | Dwóch dostawców |
+|---|---|---|
+| Umowy i klucze dostępu | jeden zestaw | dwa zestawy |
+| Rozmowy do przetestowania | na jednym modelu | te same na obu modelach |
+| Co widzi klient przy awarii | komunikat i czas oczekiwania | odpowiedź drugiego modelu |
+| Kiedy się opłaca | gdy AI jest dodatkiem | gdy przerwa zatrzymuje pracę zespołu albo obsługę klientów |
 
 ### Zapasowy model, który odwrócił role
 
 Moje demo miało kiedyś zapasowy, mniejszy model. Technicznie wszystko działało: gdy główny odmówił w połowie rozmowy, zapasowy przejął ją i dodał produkt do koszyka dokładnie raz.
 
-Potem w zwykłej rozmowie na pytanie „w czym możesz mi pomóc” zapasowy model odpowiedział: „Możesz mi pomóc w szukaniu produktów”. Pomylił, kto jest klientem, a kto sprzedawcą. Główny model kilka sekund wcześniej też nie odpowiedział na to pytanie, tylko wyszukał produkty, ale ról nie pomylił.
+Potem w zwykłej rozmowie oba modele dostały to samo pytanie w odstępie kilku sekund.
+
+[[figure:swapped-roles]]
+
+Żaden nie odpowiedział dobrze, ale tylko zapasowy pomylił, kto jest klientem, a kto sprzedawcą.
 
 Od tamtej pory demo ma jeden model, a przy wyczerpanym limicie pokazuje odliczanie. Zapasowy model trzeba sprawdzić na tych samych rozmowach co główny. To, że odpowiada, jeszcze nie znaczy, że go zastąpi.
 
@@ -48,7 +73,9 @@ Najczęstsza pomyłka to traktowanie każdego błędu tak samo. Tymczasem błęd
 
 [[figure:decision]]
 
-Jeśli pierwszy dostawca nie działa, a program sprawdza to od nowa przy każdym dokumencie i za każdym razem czeka dwie minuty, samo czekanie zajmie ponad dobę. Dlatego niedziałający dostawca wypada z listy do końca partii.
+Niedziałający dostawca wypada z listy do końca partii, bo sprawdzanie go od nowa przy każdym dokumencie trwałoby bardzo długo.
+
+[[figure:dead-provider]]
 
 ### Jeden kod błędu, dwa znaczenia
 
@@ -60,6 +87,8 @@ const kind = /per[ _-]?minute|\b(?:tpm|rpm|itpm|otpm)\b/i.test(text) ? 'minute'
 ```
 
 Gdy nie znajdzie żadnego, zakłada gorszy wariant i nie czeka. Czekanie minuty na limit, który odnawia się przez dobę, byłoby stratą czasu.
+
+[[figure:same-code]]
 
 ## Kolejność dostawców, budżet i dane osobowe
 
@@ -82,6 +111,8 @@ const chain = new LlmChain({
 });
 ```
 
+[[figure:fallback]]
+
 Jeżeli dokumenty zawierają dane osobowe, zapasowym dostawcą nie może zostać firma, z którą nie masz odpowiedniej umowy. Dlatego dla każdego zadania można zawęzić listę, na przykład tylko do modelu na własnym serwerze.
 
 Przy każdym wyniku biblioteka podaje, który dostawca odpowiedział. Bez tej informacji łatwo przeoczyć, że od tygodnia wszystko obsługuje model zapasowy.
@@ -94,7 +125,11 @@ Taki licznik jest przybliżeniem. Widzi tylko te próby, dla których dostawca p
 
 ### Tokeny policzone dwa razy
 
-Pierwsza wersja mojej biblioteki sama źle liczyła. Niektórzy dostawcy podają łączną liczbę tokenów i liczbę wyjściowych, a wejściowych już nie. Program brał łączną jako wejście, a potem dodawał jeszcze wyjście. Przy 1000 tokenów łącznie, w tym 300 wyjściowych, wychodziło 1300. Poprawka to jedno odejmowanie, ale bez testu z takim dostawcą budżet kończyłby się za wcześnie i nikt by nie wiedział dlaczego.
+Pierwsza wersja mojej biblioteki sama źle liczyła. Niektórzy dostawcy podają łączną liczbę tokenów i liczbę wyjściowych, a wejściowych już nie. Program brał łączną jako wejście, a potem dodawał jeszcze wyjście.
+
+[[figure:counted-twice]]
+
+Poprawka to jedno odejmowanie, ale bez testu z takim dostawcą budżet kończyłby się za wcześnie i nikt by nie wiedział dlaczego.
 
 Jak oszacować samą kwotę, opisałem w artykule o [kosztach działania asystenta AI](/blog/how-much-an-ai-assistant-costs-to-run/).
 

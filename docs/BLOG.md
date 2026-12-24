@@ -7,11 +7,13 @@ static export; there is no CMS, database or runtime service.
 
 ## Sources
 
-- `src/content/blog/posts.json`: one record per article. The order is the display order,
-  newest first.
+- `src/content/blog/posts.json`: one record per article. Newer articles come first; articles of
+  the same day keep the order of the file, which is also the order of “next article”.
 - `src/content/blog/{en,pl}/<slug>.md`: the article text in both languages.
 - `src/content/blog/figures/<slug>.json`: the illustrations of the article as data, shared by both languages.
 - `src/content/figures.mjs`: draws the figures and writes their text version.
+- `src/content/blog-rules.mjs`: the rules below that a program can check. The unit tests apply them to every
+  article, and tools that prepare articles call the same functions.
 - `src/content/blog.mjs`: labels, addresses and lookups.
 - `src/content/markdown.mjs`: turns Markdown into HTML during the build. The browser
   receives finished HTML and no Markdown code.
@@ -22,9 +24,12 @@ static export; there is no CMS, database or runtime service.
 |---|---|
 | `slug` | English, shared by both languages: `/blog/<slug>/` and `/pl/blog/<slug>/`. It never changes after publication |
 | `publishedAt`, `updatedAt` | dates shown on the page, in the feed, the sitemap and structured data. Change `updatedAt` only with the text |
-| `cover` | asset ID in `assets/library/catalog.json`, used for the link preview |
+| `featured` | also listed on the homepage; keep three, for business owners and for developers |
+| `highlight` | one fact from the article: a short `value` and a `label`, shown large in article lists and link previews |
+| `preview` | the figure that stands for the article on offer pages; a drawn one that is clear without the text |
 | `contactTopic` | subject prefilled in the contact form below the article |
 | `projects` | portfolio project IDs; the article and those projects link to each other |
+| `services` | offer pages on the same subject; each lists up to three articles, the first page named is the closest one |
 | `pl`, `en` | title up to 70 characters, description of 80 to 170 characters shown under the title |
 
 ## Supported Markdown
@@ -43,24 +48,41 @@ same figures in the same order.
 
 ## Figures
 
-A figure explains the paragraph next to it: a mechanism, an order of events, a comparison of
-measured numbers or a choice. If the text is just as clear without it, leave it out.
+The reader should always have something to look at: what exactly happens, how two options differ, how
+much something takes. When a paragraph lists steps, compares things or quotes several numbers, turn it into a
+figure or a table and delete the sentences it replaces. Do not add a figure that repeats the text.
+
+Every article has:
+
+- `numbers` right after the short answer: four numbers that make sense on their own,
+- at least five figures, and at least eight figures and tables together,
+- no more than 200 words in Polish or 250 in English without a figure, a table or code in between.
 
 | Type | Use it for |
 |---|---|
+| `numbers` | the numbers that sum up the article; each value and its label read as one phrase |
+| `sequences` | steps of one process, or two or three variants of it, with the step where it breaks |
 | `bars` | comparing measured values, also before and after |
 | `columns` | a value that grows step by step |
+| `stack` | what a whole consists of |
+| `intervals` | when things happen and how long they last, on one time axis |
 | `lanes` | what two sides do, in order of time |
 | `tree` | questions that lead to a decision |
 | `failures` | steps and what happens when the server dies at each of them |
 | `timeline` | real events with their time |
+| `records` | one database row at consecutive moments, with the changed cells marked |
 | `pages` | what lies next to what in a database |
+| `dialog` | a quoted conversation |
 | `tokens` | a sentence cut into tokens |
 | `screenshot` | a real screen from the asset library |
 | `calculator` | the monthly cost of models with the reader's own numbers |
 
 Every figure has a `title` and texts as `{pl, en}`. The labels are real text: they stay readable
 at 320px, and the Markdown mirror gets them as a list or a table. Do not draw text in images.
+A step holds up to about eight words. On a phone a table whose cells hold whole sentences turns into a list.
+
+A portfolio project can borrow a figure: `"figure": "<article>/<figure>"` in a decision of
+`src/content/portfolio/<language>/<project>.json`. Offer pages show the `preview` of their closest article.
 Numbers in a figure follow the same source rules as numbers in the article.
 
 ## Length and depth
@@ -68,7 +90,7 @@ Numbers in a figure follow the same source rules as numbers in the article.
 Write as much as the material carries, usually 1,000 to 1,600 words in Polish. Each article has:
 
 - the short answer at the start, in two to four sentences,
-- two to four figures,
+- figures and tables, as described above,
 - something the reader will not find elsewhere: how the thing was measured, a mistake found in
   tests, a number worked out from real data or a surprising result,
 - a practical ending: a checklist or questions the reader can use in their own work.

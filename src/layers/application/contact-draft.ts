@@ -44,6 +44,16 @@ export function saveContactDraft(draft: ContactDraft): void {
         window.sessionStorage.removeItem(LEGACY_CONTACT_DRAFT_KEY);
     } catch { /* A blocked or full store must not prevent editing. */ }
 }
+/** Fired when another part of the page proposes text for the message; the mounted form adds it to the draft. */
+export const CONTACT_SUGGESTION_EVENT = 'contact-draft:suggestion';
+export function suggestContactText(text: string): void {
+    window.dispatchEvent(new CustomEvent<string>(CONTACT_SUGGESTION_EVENT, {detail: text}));
+}
+/** Adds a proposal without losing what the visitor wrote; a newer proposal replaces the untouched earlier one. */
+export function withSuggestion(text: string, suggestion: string, previous: string | null): string {
+    if (previous && text.includes(previous)) return text.replace(previous, () => suggestion);
+    return text.trim() ? `${text.trimEnd()}\n\n${suggestion}` : suggestion;
+}
 export function clearContactDraft(): void {
     memoryDraft = null;
     try {

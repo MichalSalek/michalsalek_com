@@ -105,7 +105,7 @@
       {
         "lane": 1,
         "text": {
-          "pl": "Zmienionych 0 wierszy, więc się wycofuje",
+          "pl": "Widzi 0 zmienionych wierszy i się wycofuje",
           "en": "0 rows changed, so it backs out"
         }
       },
@@ -136,7 +136,7 @@
           "en": "One transaction marks the event, changes the subscription and adds the email to send."
         },
         "failure": {
-          "pl": "Nic się nie zapisało. Stripe nie dostał potwierdzenia, więc wyśle zdarzenie jeszcze raz.",
+          "pl": "Nic się nie zapisze. Stripe nie dostanie potwierdzenia, więc wyśle zdarzenie jeszcze raz.",
           "en": "Nothing was saved. Stripe got no confirmation, so it sends the event again."
         }
       },
@@ -156,7 +156,7 @@
       },
       {
         "title": {
-          "pl": "Wywołanie dostawcy poczty",
+          "pl": "Wysyłka przez dostawcę poczty",
           "en": "Calling the mail provider"
         },
         "detail": {
@@ -179,8 +179,651 @@
         },
         "failure": {
           "pl": "Jeśli dostawca rozpoznaje powtórki, ponowna wysyłka nie utworzy drugiej wiadomości.",
-          "en": "If the provider recognises repeats, sending again creates no second message."
+          "en": "Sending again creates no second message if the provider recognises repeats."
         }
+      }
+    ]
+  },
+  "numbers": {
+    "type": "numbers",
+    "title": {
+      "pl": "W liczbach",
+      "en": "In numbers"
+    },
+    "items": [
+      {
+        "value": {
+          "pl": "3 dni",
+          "en": "3 days"
+        },
+        "label": {
+          "pl": "może trwać ponawianie jednego zdarzenia przez Stripe",
+          "en": "is how long Stripe may keep resending one event"
+        }
+      },
+      {
+        "value": {
+          "pl": "1 raz",
+          "en": "Once"
+        },
+        "label": {
+          "pl": "zmienia się subskrypcja, niezależnie od liczby doręczeń",
+          "en": "is how often the subscription changes, however many deliveries arrive"
+        }
+      },
+      {
+        "value": "5 min",
+        "label": {
+          "pl": "mija, zanim używana aplikacja sama wróci do nieobsłużonego zdarzenia",
+          "en": "is the wait before the application, while in use, retries an unhandled event"
+        }
+      },
+      {
+        "value": {
+          "pl": "4 próby",
+          "en": "4 tries"
+        },
+        "label": {
+          "pl": "wysłania e-maila to maksimum, potem sprawę przejmuje człowiek",
+          "en": "is the most an email gets before a person takes over"
+        }
+      }
+    ]
+  },
+  "causes": {
+    "type": "sequences",
+    "title": {
+      "pl": "Dwie zwykłe sytuacje, na które trzeba się przygotować",
+      "en": "Two ordinary situations to prepare for"
+    },
+    "rows": [
+      {
+        "label": {
+          "pl": "Zgubione potwierdzenie",
+          "en": "A lost confirmation"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "Stripe wysyła zdarzenie",
+              "en": "Stripe sends an event"
+            }
+          },
+          {
+            "text": {
+              "pl": "Aplikacja je obsługuje",
+              "en": "The application handles it"
+            }
+          },
+          {
+            "text": {
+              "pl": "Potwierdzenie nie dociera",
+              "en": "The confirmation does not arrive"
+            },
+            "tone": "stop"
+          },
+          {
+            "text": {
+              "pl": "Stripe wysyła zdarzenie jeszcze raz",
+              "en": "Stripe sends the event again"
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Zamieniona kolejność",
+          "en": "The wrong order"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "Powstaje subskrypcja",
+              "en": "A subscription is created"
+            }
+          },
+          {
+            "text": {
+              "pl": "Klient zmienia plan",
+              "en": "The customer changes the plan"
+            }
+          },
+          {
+            "text": {
+              "pl": "Dociera informacja o zmianie",
+              "en": "News of the change arrives"
+            }
+          },
+          {
+            "text": {
+              "pl": "Dociera informacja o utworzeniu",
+              "en": "News of its creation arrives"
+            },
+            "tone": "stop"
+          }
+        ]
+      }
+    ]
+  },
+  "together": {
+    "type": "records",
+    "title": {
+      "pl": "Zdarzenie i konto zmieniają się razem",
+      "en": "The event and the account change together"
+    },
+    "caption": {
+      "pl": "Przykładowe wartości. Kolumny processed i processed_at należą do zdarzenia, a pricing_plan do konta.",
+      "en": "Example values. The columns processed and processed_at belong to the event, pricing_plan to the account."
+    },
+    "moment": {
+      "pl": "Moment",
+      "en": "Stage"
+    },
+    "columns": [
+      "processed",
+      "processed_at",
+      "pricing_plan"
+    ],
+    "rows": [
+      {
+        "label": {
+          "pl": "Przed obsługą",
+          "en": "Before handling"
+        },
+        "cells": [
+          "false",
+          "null",
+          "basic"
+        ]
+      },
+      {
+        "label": {
+          "pl": "Po udanej transakcji",
+          "en": "After a successful transaction"
+        },
+        "cells": [
+          "true",
+          "12:00:01",
+          "pro"
+        ],
+        "changed": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "label": {
+          "pl": "Po błędzie",
+          "en": "After an error"
+        },
+        "cells": [
+          "false",
+          "null",
+          "basic"
+        ]
+      }
+    ]
+  },
+  "lock-time": {
+    "type": "intervals",
+    "title": {
+      "pl": "Jak długo wiersz jest zablokowany",
+      "en": "How long the row stays locked"
+    },
+    "caption": {
+      "pl": "Przykład: Stripe odpowiada po 800 ms, a sama transakcja trwa 50 ms.",
+      "en": "Example: Stripe answers after 800 ms and the transaction itself takes 50 ms."
+    },
+    "max": 900,
+    "ticks": [
+      {
+        "at": 0,
+        "text": "0"
+      },
+      {
+        "at": 450,
+        "text": "450 ms"
+      },
+      {
+        "at": 900,
+        "text": "900 ms"
+      }
+    ],
+    "groups": [
+      {
+        "label": {
+          "pl": "Pytanie do Stripe w środku transakcji",
+          "en": "Asking Stripe inside the transaction"
+        },
+        "rows": [
+          {
+            "label": {
+              "pl": "Oczekiwanie na Stripe",
+              "en": "Waiting for Stripe"
+            },
+            "text": "800 ms",
+            "spans": [
+              {
+                "from": 25,
+                "to": 825
+              }
+            ]
+          },
+          {
+            "label": {
+              "pl": "Blokada wiersza",
+              "en": "Row lock"
+            },
+            "text": "850 ms",
+            "spans": [
+              {
+                "from": 0,
+                "to": 850,
+                "tone": "accent"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Pytanie przed transakcją",
+          "en": "Asking before the transaction"
+        },
+        "rows": [
+          {
+            "label": {
+              "pl": "Oczekiwanie na Stripe",
+              "en": "Waiting for Stripe"
+            },
+            "text": "800 ms",
+            "spans": [
+              {
+                "from": 0,
+                "to": 800
+              }
+            ]
+          },
+          {
+            "label": {
+              "pl": "Blokada wiersza",
+              "en": "Row lock"
+            },
+            "text": "50 ms",
+            "spans": [
+              {
+                "from": 800,
+                "to": 850,
+                "tone": "accent"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "giving-up": {
+    "type": "timeline",
+    "title": {
+      "pl": "Zdarzenie, którego długo nie udaje się obsłużyć",
+      "en": "An event that keeps failing"
+    },
+    "events": [
+      {
+        "time": "0 min",
+        "title": {
+          "pl": "Obsługa kończy się błędem",
+          "en": "Handling ends in an error"
+        },
+        "detail": {
+          "pl": "Stripe dostaje 500 i wyśle zdarzenie później.",
+          "en": "Stripe gets a 500 and will send the event later."
+        }
+      },
+      {
+        "time": "5 min",
+        "title": {
+          "pl": "Aplikacja zaczyna próbować sama",
+          "en": "The application starts retrying"
+        },
+        "detail": {
+          "pl": "Podejmuje najwyżej pięć prób, przy zwykłym ruchu co minutę.",
+          "en": "Its own job makes up to five attempts, one a minute with normal traffic."
+        }
+      },
+      {
+        "time": {
+          "pl": "Najwcześniej po 10 min",
+          "en": "After 10 min at the earliest"
+        },
+        "tone": "stop",
+        "title": {
+          "pl": "Aplikacja kończy próby",
+          "en": "The job gives up"
+        },
+        "detail": {
+          "pl": "Zdarzenie czeka, aż sprawdzi je człowiek.",
+          "en": "The event is marked for a person to check."
+        }
+      },
+      {
+        "time": {
+          "pl": "Do 3 dni",
+          "en": "Up to 3 days"
+        },
+        "tone": "done",
+        "title": {
+          "pl": "Stripe nadal próbuje",
+          "en": "Stripe keeps trying"
+        },
+        "detail": {
+          "pl": "Udana próba obsługuje zdarzenie i zdejmuje oznaczenie.",
+          "en": "A successful attempt handles the event and removes the mark."
+        }
+      }
+    ]
+  },
+  "lost-mail": {
+    "type": "sequences",
+    "title": {
+      "pl": "Trzy kolejności i awaria w połowie",
+      "en": "Three sequences and a crash halfway through"
+    },
+    "rows": [
+      {
+        "label": {
+          "pl": "Najpierw e-mail, potem zapis",
+          "en": "Email first, then the database"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "E-mail wychodzi",
+              "en": "The email goes out"
+            }
+          },
+          {
+            "text": {
+              "pl": "Awaria",
+              "en": "Crash"
+            },
+            "tone": "stop"
+          },
+          {
+            "text": {
+              "pl": "Płatność nie zapisuje się w bazie",
+              "en": "The payment is not saved"
+            },
+            "tone": "stop"
+          }
+        ],
+        "result": {
+          "pl": "Odbiorca ma potwierdzenie zmiany, której nie ma w bazie.",
+          "en": "The recipient has confirmation of a change that is not in the database."
+        },
+        "tone": "stop"
+      },
+      {
+        "label": {
+          "pl": "Najpierw zapis, potem e-mail",
+          "en": "Database first, then the email"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "Płatność zapisuje się w bazie",
+              "en": "The payment is saved"
+            }
+          },
+          {
+            "text": {
+              "pl": "Awaria",
+              "en": "Crash"
+            },
+            "tone": "stop"
+          },
+          {
+            "text": {
+              "pl": "E-mail nie wychodzi",
+              "en": "The email never goes out"
+            },
+            "tone": "stop"
+          }
+        ],
+        "result": {
+          "pl": "Płatność jest zapisana, ale nikt się o niej nie dowie.",
+          "en": "The payment is saved, but nobody hears about it."
+        },
+        "tone": "stop"
+      },
+      {
+        "label": {
+          "pl": "Jeden zapis dla obu",
+          "en": "One write for both"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "Płatność i e-mail zapisują się razem",
+              "en": "The payment and the email to send are saved together"
+            }
+          },
+          {
+            "text": {
+              "pl": "Awaria",
+              "en": "Crash"
+            },
+            "tone": "stop"
+          },
+          {
+            "text": {
+              "pl": "Zadanie w tle wysyła e-mail",
+              "en": "A background job sends the email"
+            },
+            "tone": "done"
+          }
+        ],
+        "result": {
+          "pl": "Po ponownym uruchomieniu wiadomość wychodzi.",
+          "en": "After a restart the message goes out."
+        }
+      }
+    ]
+  },
+  "outbox-row": {
+    "type": "records",
+    "title": {
+      "pl": "Co dzieje się z wierszem z e-mailem",
+      "en": "What happens to the email’s row"
+    },
+    "moment": {
+      "pl": "Moment",
+      "en": "Stage"
+    },
+    "columns": [
+      "status",
+      "attempts"
+    ],
+    "note": {
+      "pl": "Co to znaczy",
+      "en": "What it means"
+    },
+    "rows": [
+      {
+        "label": {
+          "pl": "Transakcja zatwierdzona",
+          "en": "Transaction committed"
+        },
+        "cells": [
+          "reserved",
+          "0"
+        ],
+        "note": {
+          "pl": "czeka na wysłanie",
+          "en": "waiting to be sent"
+        }
+      },
+      {
+        "label": {
+          "pl": "Początek wysyłki",
+          "en": "Sending starts"
+        },
+        "cells": [
+          "sending",
+          "1"
+        ],
+        "changed": [
+          0,
+          1
+        ],
+        "note": {
+          "pl": "zajmuje się nim jeden proces",
+          "en": "one process is dealing with it"
+        }
+      },
+      {
+        "label": {
+          "pl": "Dostawca przyjął e-mail",
+          "en": "Provider accepted"
+        },
+        "cells": [
+          "accepted",
+          "1"
+        ],
+        "changed": [
+          0
+        ],
+        "note": {
+          "pl": "koniec pracy",
+          "en": "the work is done"
+        }
+      },
+      {
+        "label": {
+          "pl": "20 minut po awarii w trakcie wysyłki",
+          "en": "20 minutes after a crash while sending"
+        },
+        "cells": [
+          "unknown",
+          "1"
+        ],
+        "changed": [
+          0
+        ],
+        "note": {
+          "pl": "nie wiadomo, czy e-mail wyszedł",
+          "en": "nobody knows whether the email went out"
+        }
+      }
+    ]
+  },
+  "outdated": {
+    "type": "sequences",
+    "title": {
+      "pl": "E-mail, który stracił sens",
+      "en": "An email that no longer applies"
+    },
+    "rows": [
+      {
+        "steps": [
+          {
+            "text": {
+              "pl": "Płatność się nie udaje",
+              "en": "The payment fails"
+            }
+          },
+          {
+            "text": {
+              "pl": "E-mail czeka na ponowienie",
+              "en": "The email waits to be retried"
+            }
+          },
+          {
+            "text": {
+              "pl": "Płatność przechodzi inną kartą",
+              "en": "Payment goes through with another card"
+            }
+          },
+          {
+            "text": {
+              "pl": "E-mail zostaje w bazie, niewysłany",
+              "en": "The email stays in the database, unsent"
+            },
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  },
+  "kill-tests": {
+    "type": "sequences",
+    "title": {
+      "pl": "Dwa testy, w których proces ginie w połowie",
+      "en": "Two tests in which the process dies halfway"
+    },
+    "rows": [
+      {
+        "label": {
+          "pl": "Zaraz po zapisie",
+          "en": "Right after the write"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "E-mail do wysłania zapisany w bazie",
+              "en": "The email to send is saved in the database"
+            }
+          },
+          {
+            "text": "SIGKILL",
+            "tone": "stop"
+          },
+          {
+            "text": {
+              "pl": "Następny przebieg wysyłki",
+              "en": "The next sending run"
+            }
+          },
+          {
+            "text": {
+              "pl": "Wychodzi jedna wiadomość",
+              "en": "One message"
+            },
+            "tone": "done"
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Po przyjęciu e-maila przez dostawcę",
+          "en": "Right after the provider accepts"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "Testowy dostawca przyjmuje e-mail",
+              "en": "The test provider accepts the email"
+            }
+          },
+          {
+            "text": "SIGKILL",
+            "tone": "stop"
+          },
+          {
+            "text": {
+              "pl": "Ponowienie z tym samym kluczem",
+              "en": "A retry with the same key"
+            }
+          },
+          {
+            "text": {
+              "pl": "Nadal jedna wiadomość",
+              "en": "Still one message"
+            },
+            "tone": "done"
+          }
+        ]
       }
     ]
   }

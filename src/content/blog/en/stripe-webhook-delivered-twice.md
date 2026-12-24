@@ -1,5 +1,7 @@
 > **In short:** the same Stripe event can arrive twice, even at the same moment. Safe handling starts with marking the event in the database, in the same transaction as the change to the subscription. The email is saved next to it as a row to be sent, so it survives a server crash.
 
+[[figure:numbers]]
+
 Stripe tells an application about a payment through a webhook, an HTTP request that describes an event. If Stripe gets no confirmation, it sends the event again, [for up to three days](https://docs.stripe.com/webhooks). That is sensible, because networks fail. It also means that sooner or later the application receives the same event twice and has to cope with it.
 
 This is how I solved it in [Nailfolio](/portfolio/service-business-platform/): the subscription changes once, and the email about the payment is neither sent twice nor silently lost.
@@ -8,7 +10,9 @@ This is how I solved it in [Nailfolio](/portfolio/service-business-platform/): t
 
 The application may have handled the event, but the confirmation did not arrive: the connection dropped, a new version of the application was being deployed, or the answer came too late. From Stripe’s point of view nothing happened, so it tries again.
 
-The documentation also mentions something easy to miss: the order of events is not guaranteed. News of a change to a subscription can overtake news of its creation. At sign-in, Nailfolio therefore compares the subscription in the database with the one in Stripe and corrects any differences.
+[[figure:causes]]
+
+The second situation is easy to miss, yet the documentation says plainly that the order of events is not guaranteed. At sign-in, Nailfolio therefore compares the subscription status in the database with the one in Stripe and corrects any differences.
 
 ## Why checking for a known event is not enough
 
@@ -20,7 +24,7 @@ A moment passes between the check and the insert. If a second, identical event a
 
 ## The first process to mark an event handles it
 
-The event gets a row in the database saying that it has not been handled yet. Handling starts with an attempt to change that. This is a simplified extract from the [actual code](https://github.com/MichalSalek/SaaS-FRAMEWORK-public/blob/220129c9449bc27802cf7ca3cf3f179d44413755/web-1/src/application/stripe/webhooks/stripe-webhook-claim.ts):
+The event gets a row in the database saying that it has not been handled yet. Handling starts with an attempt to change that. This is a simplified extract from the [actual code](https://github.com/MichalSalek/SaaS-FRAMEWORK-public/blob/9b90e27560cc632db946ac5f047378594adc72f3/web-1/src/application/stripe/webhooks/stripe-webhook-claim.ts):
 
 ```ts
 const claimed = await tx.stripeEvent.updateMany({
@@ -36,9 +40,13 @@ The database changes the row only if it still has `processed: false`. The second
 
 Marking the event and changing the subscription happen in one transaction. If something fails, both are undone: the event is unhandled again and can safely be processed again. If the mark were saved separately, an error would leave an event that is “handled” without any change to the subscription.
 
+[[figure:together]]
+
 ### Questions to Stripe stay outside the transaction
 
 Some events require asking Stripe for more, for example which plan a price belongs to. That request goes out before the transaction opens. Otherwise a slow answer from outside would hold a database connection and a row lock while other requests waited in line.
+
+[[figure:lock-time]]
 
 ## What to answer Stripe
 
@@ -54,16 +62,15 @@ The second row hides a trap. When both deliveries arrive at exactly the same mom
 
 ### Stripe keeps trying after the application has given up
 
-The application’s own job gives up after five failed attempts and marks the event for a person to check. Stripe keeps trying for up to three days, and one of those attempts may work. Successful handling therefore removes that mark as well. Without this, someone would be looking for a failure that is long gone.
+Stripe keeps trying even after the application has finished its own attempts. Successful handling therefore also removes the mark that asks a person to check the event. Without this, someone would be looking for a failure that is long gone.
+
+[[figure:giving-up]]
 
 ## Where the email gets lost
 
-After the payment there is still a message to send. Both obvious sequences are wrong:
+After the payment there is still a message to send. Both obvious sequences fail when the program dies between the steps. A database and a mail server cannot share one transaction, but you can record in the database that the message needs to be sent.
 
-- Email before the database write: if the write fails, the recipient already has confirmation of a change that is not in the database.
-- Email after the write: if the program dies between the two steps, the payment is saved but the message never goes out.
-
-A database and a mail server cannot share one transaction. What you can do is record in the database that the message needs to be sent.
+[[figure:lost-mail]]
 
 ## The email to send, saved together with the change
 
@@ -74,6 +81,8 @@ The transaction that changes the subscription also creates a “to be sent” ro
 3. If it dies before that, a background job finds the unsent row and finishes the work. With normal traffic it runs every minute.
 
 The row also has its own key: the account, the kind of message and the specific occurrence, for example one attempt to collect payment for a given invoice. A second row with the same key is not saved.
+
+[[figure:outbox-row]]
 
 ## Four moments when the server can die
 
@@ -86,7 +95,7 @@ The last two are the hardest. After a restart the program sees a row marked “b
 | Mail provider | What can be done |
 |---|---|
 | Accepts an idempotency key, a fixed ID for each message sent | send again with the same key, and the provider recognises the repeat |
-| Does not accept such a key | do not send again, mark the message for investigation |
+| Does not accept such a key | do not send again; mark the message for investigation |
 
 In the second case you have to choose which is worse: no message or two identical ones. For payments I decided not to risk a second one and to report the case for checking instead.
 
@@ -95,7 +104,7 @@ In the second case you have to choose which is worse: no message or two identica
 | Setting | Value | Reason |
 |---|---|---|
 | Number of attempts | 4 | after that a person takes over |
-| Pause between attempts | 5, 10 and 20 minutes | gives a brief provider outage time to pass |
+| Pauses between attempts | 5, 10 and 20 minutes | gives a brief provider outage time to pass |
 | Retrying with the same key | up to 20 hours | the provider [remembers the key for 24 hours](https://resend.com/docs/dashboard/emails/idempotency-keys) |
 | A message that was never sent | expires after 72 hours | after three days the news is out of date |
 
@@ -105,11 +114,13 @@ Twenty hours instead of twenty-four is a margin. The application counts from the
 
 Retrying has one more effect. A subscriber could get a “payment failed” email despite having paid with another card a quarter of an hour earlier. Just before sending, the application therefore checks whether the content is still true. If the payment has gone through in the meantime, the message stays in the database with a note that it no longer applies.
 
+[[figure:outdated]]
+
 ## Testing with a real database and a killed process
 
-A mock database is not enough to test this code. [The test](https://github.com/MichalSalek/SaaS-FRAMEWORK-public/blob/220129c9449bc27802cf7ca3cf3f179d44413755/web-1/tests/postgres/email-outbox.crash.test.ts) connects to a real PostgreSQL, starts a separate process and kills it with SIGKILL right after the write. The next sending round has to find the unsent row and send the message exactly once.
+A mock database is not enough to test this code. [The test](https://github.com/MichalSalek/SaaS-FRAMEWORK-public/blob/9b90e27560cc632db946ac5f047378594adc72f3/web-1/tests/postgres/email-outbox.crash.test.ts) connects to a real PostgreSQL, starts a separate process and kills it with SIGKILL right after the write. The next sending run has to find the unsent row and send the message exactly once. A second test recreates the hardest case: the process dies after a test mail provider has accepted the message.
 
-A second test kills the process after a test mail provider has accepted the message. This recreates the hardest case and checks that no second message was created.
+[[figure:kill-tests]]
 
 SIGKILL matters here. Closing a program normally gives it time to clean up, while this signal gives none, just like a power cut.
 

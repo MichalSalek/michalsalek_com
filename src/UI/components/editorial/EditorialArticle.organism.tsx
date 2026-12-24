@@ -1,7 +1,11 @@
 import Container from '@mui/material/Container';
 import type { EditorialChapter, EditorialDocument, EditorialReference } from '@/src/content/editorial.mjs';
+import { blogMessages, blogPath, postsForService } from '@/src/content/blog.mjs';
 import { portfolioMessages, projectsForService } from '@/src/content/portfolio.mjs';
+import { keepShortWords } from '@/src/content/typography.mjs';
 import type { VisualAsset } from '@/src/content/visuals.mjs';
+import type { SharedFigure } from '@/src/content/load-page';
+import { ArticleFigureAtom } from '../blog/ArticleFigure.atom';
 import {explanationPlans, type DiagramSpec} from '@/src/content/explanation-plans.mjs';
 import { useLocale } from '@/src/i18n/context';
 import {ActionLinkAtom} from '../ActionLink.atom';
@@ -62,10 +66,11 @@ function Chapter({chapter, cover, diagrams}: {chapter: EditorialChapter; cover: 
     </section>;
 }
 
-export function EditorialArticle({document, title, artwork}: {document: EditorialDocument; title: string; artwork: VisualAsset | null}) {
+export function EditorialArticle({document, title, artwork, evidence}: {document: EditorialDocument; title: string; artwork: VisualAsset | null; evidence: SharedFigure | null}) {
     const {locale, path, messages} = useLocale();
     const labels = portfolioMessages[locale];
     const projects = projectsForService(locale, path);
+    const posts = postsForService(path);
     const openingCover = document.cover === 'opening' && artwork;
     const panoramaOpening = document.opening === 'panorama' && Boolean(openingCover);
     const openingIntro = panoramaOpening ? document.intro.slice(0, 1) : document.intro;
@@ -98,6 +103,11 @@ export function EditorialArticle({document, title, artwork}: {document: Editoria
                 {projects.length > 0 && <aside className={styles.projectExamples} aria-labelledby="project-examples-title" data-project-examples>
                     <h2 id="project-examples-title">{labels.selected}</h2>
                     <ul>{projects.map(project => <li key={project.path}><ActionLinkAtom href={project.path}>{project.title}</ActionLinkAtom></li>)}</ul>
+                </aside>}
+                {posts.length > 0 && <aside className={styles.projectExamples} aria-labelledby="service-articles-title" data-service-articles>
+                    <h2 id="service-articles-title">{blogMessages[locale].topic}</h2>
+                    {evidence && <ArticleFigureAtom figure={evidence}/>}
+                    <ul>{posts.map(post => <li key={post.slug}><ActionLinkAtom href={blogPath(post)}>{keepShortWords(locale, post[locale].title)}</ActionLinkAtom></li>)}</ul>
                 </aside>}
                 <aside className="related-services"><h2>{messages.relatedIntro}</h2><InfoTextBlockMolecule items={document.related.map(link => ({heading: link.title, content: <LinkButtonAtom href={link.path} context={link.title}>{messages.readMore}</LinkButtonAtom>}))}/></aside>
             </footer>

@@ -35,6 +35,9 @@ fi
 remote="$(ssh "${SSH_OPTIONS[@]}" "$DEPLOY_SSH" 'printf "%s" "$HOME"')/$DEPLOY_REMOTE_ROOT"
 [[ "$remote" =~ ^/[a-zA-Z0-9/._-]+$ ]] || exit 2
 remote_release="$remote/releases/$release"
+# The live sitemap is compared with the new one after publication; without it nothing is reported.
+previous_sitemap=".artifacts/previous-sitemap.xml"
+curl -fsS --max-time 20 "$DEPLOY_URL/sitemap.xml" -o "$previous_sitemap" || rm -f "$previous_sitemap"
 ssh "${SSH_OPTIONS[@]}" "$DEPLOY_SSH" "mkdir -p '$remote_release'"
 scp -q -P "$DEPLOY_SSH_PORT" "$archive" "$DEPLOY_SSH:$remote_release/site.tar.gz"
 checksum="$(sha256sum "$archive" | cut -d' ' -f1)"
@@ -50,4 +53,6 @@ ssh "${SSH_OPTIONS[@]}" "$DEPLOY_SSH" bash -s -- "$remote" activate "$release" <
 node scripts/verify-live.mjs "$DEPLOY_URL" "$sha"
 ssh "${SSH_OPTIONS[@]}" "$DEPLOY_SSH" bash -s -- "$remote" verify "$release" < scripts/deploy/remote-release.sh
 trap - ERR INT TERM
+# Search engines are told after the release is verified; their refusal never undoes a good release.
+if [[ -f "$previous_sitemap" ]]; then node scripts/index-now.mjs "$previous_sitemap" || echo 'Warning: IndexNow was not notified.' >&2; fi
 printf '%s\n' "Published $sha at $DEPLOY_URL (release $release)"

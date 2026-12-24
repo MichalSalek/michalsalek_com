@@ -3,11 +3,26 @@
     "slug": "ai-shopping-assistant-without-invented-prices",
     "publishedAt": "2026-12-23",
     "updatedAt": "2026-12-24",
-    "cover": "demo-shop-assistant",
+    "featured": true,
     "contactTopic": "ai-assistant",
     "projects": [
       "ai-shopping-assistant"
     ],
+    "services": [
+      "/software/custom-software/",
+      "/software/ai-automation/"
+    ],
+    "preview": "one-question",
+    "highlight": {
+      "pl": {
+        "value": "3",
+        "label": "błędy z rozmów z prawdziwym modelem i zmiany, które je usunęły"
+      },
+      "en": {
+        "value": "3",
+        "label": "mistakes a real model made and the changes that fixed them"
+      }
+    },
     "pl": {
       "title": "Jak pilnować, żeby asystent AI w sklepie nie zmyślał cen",
       "description": "Jak podzielić pracę między model językowy a kod sklepu, żeby ceny i sumy wstawiał program, a nie model. Przykład z działającego demo i publicznego kodu."
@@ -21,11 +36,26 @@
     "slug": "how-much-an-ai-assistant-costs-to-run",
     "publishedAt": "2026-12-23",
     "updatedAt": "2026-12-24",
-    "cover": "demo-shop-assistant",
+    "featured": true,
     "contactTopic": "ai",
     "projects": [
       "ai-shopping-assistant"
     ],
+    "services": [
+      "/software/ai-automation/",
+      "/software/automation/"
+    ],
+    "preview": "conversation-price",
+    "highlight": {
+      "pl": {
+        "value": "80×",
+        "label": "droższy jest najdroższy model od najtańszego"
+      },
+      "en": {
+        "value": "80×",
+        "label": "is how much more the dearest model costs than the cheapest"
+      }
+    },
     "pl": {
       "title": "Ile kosztuje działanie asystenta AI: jak policzyć to samemu",
       "description": "Wzór i kalkulator miesięcznego kosztu modelu językowego, porównanie sześciu modeli oraz powód, dla którego rozmowa po polsku kosztuje więcej niż po angielsku."
@@ -36,14 +66,63 @@
     }
   },
   {
+    "slug": "when-an-ai-provider-stops-answering",
+    "publishedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
+    "featured": false,
+    "contactTopic": "ai",
+    "projects": [
+      "ai-shopping-assistant"
+    ],
+    "services": [
+      "/software/ai-automation/",
+      "/software/architecture/"
+    ],
+    "preview": "waiting",
+    "highlight": {
+      "pl": {
+        "value": "797 s",
+        "label": "kazał czekać dostawca modelu, gdy skończył się limit"
+      },
+      "en": {
+        "value": "797 s",
+        "label": "is how long the model provider said to wait when the limit ran out"
+      }
+    },
+    "pl": {
+      "title": "Co zrobić, gdy dostawca modelu AI przestaje odpowiadać",
+      "description": "Co powinien zobaczyć klient, jak działa dzienny limit tokenów, kiedy wystarczy jeden dostawca i jak wliczać do budżetu nieudane próby."
+    },
+    "en": {
+      "title": "What to do when an AI model provider stops answering",
+      "description": "What the customer should see, how a daily token limit works, when one provider is enough and how to include failed attempts in the budget."
+    }
+  },
+  {
     "slug": "postgresql-write-conflicts-under-load",
     "publishedAt": "2026-12-23",
     "updatedAt": "2026-12-24",
-    "cover": "demo-nailfolio",
+    "featured": true,
     "contactTopic": "backend",
     "projects": [
       "service-business-platform"
     ],
+    "services": [
+      "/software/backend/",
+      "/software/architecture/",
+      "/software/fullstack/"
+    ],
+    "preview": "results",
+    "highlight": {
+      "pl": {
+        "value": "24%",
+        "label": "wiadomości w teście kończyło się konfliktem zapisu, a po zmianie 0%"
+      },
+      "en": {
+        "value": "24%",
+        "label": "of messages in the test ended in a write conflict, and none after the change"
+      }
+    },
     "pl": {
       "title": "24% wiadomości z błędem w teście: konflikty zapisu w PostgreSQL",
       "description": "Skąd wzięły się konflikty na poziomie Serializable w teście z 300 symulowanymi osobami i co zmieniły blokady wierszy oraz większa pula połączeń z bazą."
@@ -57,11 +136,26 @@
     "slug": "stripe-webhook-delivered-twice",
     "publishedAt": "2026-12-23",
     "updatedAt": "2026-12-24",
-    "cover": "demo-nailfolio",
+    "featured": false,
     "contactTopic": "integrations",
     "projects": [
       "service-business-platform"
     ],
+    "services": [
+      "/software/integrations/",
+      "/software/backend/"
+    ],
+    "preview": "lost-mail",
+    "highlight": {
+      "pl": {
+        "value": "2 razy",
+        "label": "przychodzi to samo zdarzenie, a subskrypcja ma się zmienić raz"
+      },
+      "en": {
+        "value": "Once",
+        "label": "is how often the subscription may change, even if the event arrives twice"
+      }
+    },
     "pl": {
       "title": "Webhook Stripe przychodzi dwa razy. Jak obsłużyć go raz",
       "description": "Jak zmienić subskrypcję tylko raz, gdy Stripe powtórzy zdarzenie, i nie zgubić e-maila, gdy serwer padnie zaraz po zapisie. Z kodem i testem awarii."
@@ -69,24 +163,6 @@
     "en": {
       "title": "A Stripe webhook arrives twice. How to handle it once",
       "description": "How to change a subscription only once when Stripe repeats an event, and not lose the email when the server dies right after the write. With code and a crash test."
-    }
-  },
-  {
-    "slug": "when-an-ai-provider-stops-answering",
-    "publishedAt": "2026-12-23",
-    "updatedAt": "2026-12-24",
-    "cover": "demo-shop-assistant",
-    "contactTopic": "ai",
-    "projects": [
-      "ai-shopping-assistant"
-    ],
-    "pl": {
-      "title": "Co zrobić, gdy dostawca modelu AI przestaje odpowiadać",
-      "description": "Co powinien zobaczyć klient, jak działa dzienny limit tokenów, kiedy wystarczy jeden dostawca i jak wliczać do budżetu nieudane próby."
-    },
-    "en": {
-      "title": "What to do when an AI model provider stops answering",
-      "description": "What the customer should see, how a daily token limit works, when one provider is enough and how to include failed attempts in the budget."
     }
   }
 ]

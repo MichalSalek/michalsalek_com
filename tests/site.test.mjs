@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { routes, standardRoutes, localePath, pageUrl, pageHref, site } from '../src/content/site.mjs';
 import {getPageMetadata} from '../src/content/page-metadata.mjs';
+import {changedPages, indexNowKey} from '../scripts/index-now.mjs';
 
 test('language counterparts have distinct, stable URLs', () => {
     for (const path of routes) {
@@ -33,4 +34,12 @@ test('every locale covers the same pages and interface messages', async () => {
             for (const section of article.sections) assert(section.title && section.subtitle && section.paragraphs.length);
         }
     }
+});
+
+test('search engines hear only about new pages and pages with a changed date', async () => {
+    const entry = (path, date) => `<url><loc>https://example.com${path}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
+    const before = entry('/') + entry('/a/', '2026-12-01') + entry('/b/', '2026-12-01') + entry('/gone/', '2026-12-01');
+    const after = entry('/') + entry('/a/', '2026-12-02') + entry('/b/', '2026-12-01') + entry('/new/', '2026-12-02') + entry('/plain/');
+    assert.deepEqual(changedPages(before, after), ['https://example.com/a/', 'https://example.com/new/', 'https://example.com/plain/']);
+    assert.equal(await readFile(`public/${indexNowKey}.txt`, 'utf8'), indexNowKey);
 });

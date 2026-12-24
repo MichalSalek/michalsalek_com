@@ -1,8 +1,10 @@
 > **W skrócie:** model językowy ma rozumieć klienta, a program ma podawać liczby. W moim demo ceny, sumy i zawartość koszyka wstawia kod sklepu, a to, co napisze model, sprawdza przed pokazaniem.
 
+[[figure:numbers]]
+
 Model językowy potrafi podać cenę, której nie ma w katalogu, i poda ją tym samym pewnym tonem co prawdziwą. W zwykłej rozmowie to drobiazg. W sklepie klient zobaczy w czacie 18 euro, a w koszyku 22 i nie będzie wiedział, której kwocie wierzyć.
 
-Zbudowałem [demo sklepu z asystentem zakupowym](https://ecommerce-agent.michalsalek.com/chat), w którym ten problem rozwiązuje podział pracy, a nie dokładniejsze polecenie dla modelu. Poniżej opisuję ten podział. Kod jest [publiczny](https://github.com/MichalSalek/ecommerce-agent-ai).
+Zbudowałem [demo sklepu z asystentem zakupowym](https://ecommerce-agent.michalsalek.com/chat), w którym ten problem rozwiązuje podział pracy, a nie dokładniejsze polecenie dla modelu. Kod jest [publiczny](https://github.com/MichalSalek/ecommerce-agent-ai).
 
 ## Dlaczego polecenie „nie zmyślaj” nie wystarcza
 
@@ -41,7 +43,7 @@ Po wyszukaniu lub porównaniu produktów główną odpowiedź układa kod, więc
 Karafka kosztuje [[price:carafe]], o [[difference:carafe]] więcej niż zaparzacz.
 ```
 
-Aplikacja zamienia każdy znacznik na wartość z katalogu. Zanim to zrobi, sprawdza, czy produkt o tym identyfikatorze jest w danych, na które powołuje się odpowiedź, czyli na przykład w wynikach wyszukiwania albo w koszyku. To skrócony fragment [prawdziwego kodu](https://github.com/MichalSalek/ecommerce-agent-ai/blob/1a07b51af827c3f643f296209356388589b3ae67/src/application/chat/presentation-validation.ts):
+Aplikacja zamienia każdy znacznik na wartość z katalogu. Zanim to zrobi, sprawdza, czy produkt o tym identyfikatorze jest w danych, na które powołuje się odpowiedź, czyli na przykład w wynikach wyszukiwania albo w koszyku. To skrócony fragment [prawdziwego kodu](https://github.com/MichalSalek/ecommerce-agent-ai/blob/2d52258850b09384ab1c6e586a298ada241a3d99/src/application/chat/presentation-validation.ts):
 
 ```ts
 text.replace(/\[\[(price|name):([^\]]+)\]\]/g, (_match, kind, id) => {
@@ -54,6 +56,8 @@ text.replace(/\[\[(price|name):([^\]]+)\]\]/g, (_match, kind, id) => {
 
 Jeżeli model użyje znacznika dla produktu, którego w tych danych nie ma, aplikacja odrzuci odpowiedź. Tak samo powstają suma koszyka, różnica cen i liczba znalezionych produktów: liczy je program, a nie model.
 
+[[figure:placeholders]]
+
 Model może mimo polecenia wpisać kwotę cyframi. Aplikacja szuka w tekście także takich kwot i odrzuca odpowiedź, jeśli którejś nie potrafi potwierdzić. To dodatkowe zabezpieczenie, bo tę samą kwotę można zapisać na wiele sposobów i łatwo któryś przeoczyć. Pewniejsze są znaczniki, a najpewniejsze odpowiedzi, które w całości układa kod.
 
 ## Najpierw warunki, potem podobieństwo
@@ -61,6 +65,8 @@ Model może mimo polecenia wpisać kwotę cyframi. Aplikacja szuka w tekście ta
 W zdaniu „coś do porannej kawy, do 40 euro” jest potrzeba i twardy warunek. Wyszukiwanie wektorowe dobrze radzi sobie z potrzebą, bo porównuje znaczenie słów. Warunku ceny nie rozumie: produkt za 60 euro może być „podobny” do zapytania.
 
 Dlatego warunki trafiają do zapytania jako zwykły filtr, a dopiero produkty, które go spełniają, są układane według podobieństwa. Ostatni krok odrzuca wyniki wyraźnie słabsze od najlepszego oraz te, których podobieństwo do pytania jest mniejsze niż ustalone minimum.
+
+[[figure:funnel]]
 
 ### Kubek na szczoteczki do zębów
 
@@ -74,17 +80,28 @@ Drugi przykład z tego samego pomiaru: na „zimowy płaszcz” sklep bez ubrań
 
 ## O koszyku decyduje kod
 
-O tym, czy wiadomość jest poleceniem dodania do koszyka, decydują stałe reguły w kodzie. Jeśli klient pyta „a gdybym wziął dwa?”, nic się nie dodaje, nawet gdy model uzna to za zgodę. Tak samo nie zadziała polecenie w cudzysłowie ani prośba o produkt z innego sklepu.
+O tym, czy wiadomość jest poleceniem dodania do koszyka, decydują stałe reguły w kodzie. Model może uznać za zgodę każdą z tych wiadomości, ale kod przepuszcza tylko dwie pierwsze.
+
+| Wiadomość klienta | Czy dodać do koszyka |
+|---|---|
+| Dodaj dwie karafki do koszyka | tak |
+| Biorę karafkę | tak |
+| A gdybym wziął dwa kubki? | nie, to pytanie |
+| Nie dodawaj jeszcze karafki | nie, klient chce poczekać |
+| Kolega napisał „dodaj karafkę” | nie, to cytat |
+| Dodaj buty z innego sklepu | nie, tego produktu tu nie ma |
 
 Drugi problem to powtórzenia. Po zerwanym połączeniu przeglądarka może wysłać tę samą wiadomość drugi raz. Każde polecenie dodania dostaje więc własny numer, zależny od rozmowy i wiadomości, i ten numer zapisuje się razem z koszykiem. Gdy to samo polecenie wróci, kod rozpoznaje numer i niczego nie dokłada.
 
+[[figure:repeated-order]]
+
 ## Trzy błędy, które wyszły w rozmowach z prawdziwym modelem
 
-**Zgubiona lista.** Klient prosił o coś do kawy, oglądał szczegóły pierwszego produktu, a potem pisał „porównaj te pięć”. Aplikacja nie przekazywała już modelowi poprzedniej listy, więc ten szukał jej od nowa, aż wyczerpał limit wywołań. Teraz ostatnio pokazaną grupę pamięta program, a nie model.
-
-**Podmieniony produkt.** Przy porównaniu kubków i karafki model wstawił w miejsce jednego z tych produktów kubek termiczny. Kontrola to wykryła, ale klient nie dostał porównania. Dziś program sam rozpoznaje nazwy z katalogu w wiadomości klienta i nie pyta o nie modelu.
-
-**Zaleta, której nie ma w opisie.** Model napisał, że listwy krzesła ogrodowego zapewniają dobrą wentylację. W katalogu jest tylko informacja, że siedzisko i oparcie są z listew. Teraz przy opisie jednego produktu model wybiera spośród zdań opartych na katalogu.
+| Co się stało | Skąd się wzięło | Jak działa to dziś |
+|---|---|---|
+| Klient napisał „porównaj te pięć”, a model szukał produktów od nowa, aż wyczerpał limit wywołań | po obejrzeniu jednego produktu aplikacja nie przekazywała modelowi poprzedniej listy | ostatnio pokazaną grupę pamięta program |
+| Przy porównaniu kubków i karafki model wstawił w miejsce jednego z nich kubek termiczny | model sam przypisywał nazwy do produktów. Kontrola to wykryła, ale klient nie dostał porównania | nazwy z katalogu rozpoznaje program |
+| Model napisał, że listwy krzesła ogrodowego zapewniają dobrą wentylację | w katalogu jest tylko informacja, że siedzisko i oparcie są z listew | model wybiera spośród zdań opartych na katalogu |
 
 Wspólny wniosek: za każdym razem pomogło przeniesienie kolejnego kawałka pracy z modelu do kodu, a nie dłuższe polecenie.
 
@@ -94,15 +111,28 @@ Na pytanie, czy do szklanej karafki można wlać wrzątek, łatwo odpowiedzieć 
 
 ## Jak to testować bez płacenia za model
 
-Skoro model tylko wybiera funkcje i pisze tekst, w testach można go zastąpić przygotowanymi odpowiedziami. Test podaje na przykład odpowiedź z nieistniejącym produktem i sprawdza, że aplikacja ją odrzuci. Takie testy są szybkie, dają zawsze ten sam wynik i nic nie kosztują.
+Skoro model tylko wybiera funkcje i pisze tekst, w testach można go zastąpić przygotowanymi odpowiedziami. Test podaje na przykład odpowiedź z nieistniejącym produktem i sprawdza, że aplikacja ją odrzuci. W grudniu 2026 roku demo miało 391 testów i żaden nie potrzebował prawdziwego modelu językowego.
 
-Próby z prawdziwym modelem odpowiadają na inne pytanie: jak często model popełnia błędy. To one pokazały trzy błędy opisane wyżej, a każdy z nich ma dziś swój test z przygotowanymi odpowiedziami.
+| | Przygotowane odpowiedzi | Prawdziwy model |
+|---|---|---|
+| Co sprawdza | czy kod odrzuci złą odpowiedź | jakie błędy popełnia model |
+| Wynik | zawsze ten sam | za każdym razem trochę inny |
+| Koszt | brak | opłata za tokeny |
+| Kiedy uruchamiać | po każdej zmianie w kodzie | po zmianie modelu albo instrukcji |
+
+Próby z prawdziwym modelem pokazały trzy błędy opisane wyżej, a każdy z nich ma dziś swój test z przygotowanymi odpowiedziami.
 
 ## Od czego zacząć w swoim sklepie
 
-1. Wypisz informacje, które mogą zaszkodzić, gdy będą nieprawdziwe: cena, dostępność, termin dostawy, warunki zwrotu.
-2. Dla każdej zdecyduj, z którego systemu ma pochodzić.
-3. Ustal, co asystent powie, gdy tej informacji nie ma.
-4. Dopiero potem wybieraj model.
+Wypisz informacje, które mogą zaszkodzić, gdy będą nieprawdziwe. Dla każdej ustal źródło i zdanie, które asystent powie, gdy tej informacji zabraknie. Możesz to zebrać w takiej tabeli:
+
+| Informacja | Skąd ją brać | Co powie asystent, gdy jej nie ma |
+|---|---|---|
+| Cena | katalog sklepu | „Nie znam ceny tego produktu.” |
+| Dostępność | stan magazynu | „Nie wiem, czy jest teraz w magazynie.” |
+| Termin dostawy | system przewoźnika | „Termin zobaczysz przy składaniu zamówienia.” |
+| Warunki zwrotu | regulamin sklepu | „Zasady zwrotu są na tej stronie.” |
+
+Model wybierz dopiero wtedy, gdy ta lista jest gotowa.
 
 Ta sama zasada działa poza sklepem. Asystent, który czyta faktury albo umowy, też powinien pokazywać kwoty, które program odczytał z konkretnego miejsca w dokumencie, a nie te, które przepisał model. O takich zastosowaniach piszę na stronie o [AI w pracy firmy](/software/ai-automation/), a o tym, ile kosztuje utrzymanie asystenta, w [osobnym artykule](/blog/how-much-an-ai-assistant-costs-to-run/).

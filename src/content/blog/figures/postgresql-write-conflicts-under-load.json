@@ -6,24 +6,32 @@
       "en": "Share of messages that ended in a write conflict"
     },
     "caption": {
-      "pl": "Ten sam test, 300 symulowanych osób w dwie sekundy. Zmienia się tylko opóźnienie bazy.",
-      "en": "The same test, 300 simulated people within two seconds. Only the database latency changes."
+      "pl": "W każdym teście 300 symulowanych osób wchodzi w ciągu dwóch sekund.",
+      "en": "In each test, 300 simulated people arrive within two seconds."
     },
     "groups": [
       {
         "bars": [
           {
             "label": {
-              "pl": "Opóźnienie 2 ms",
-              "en": "Latency of 2 ms"
+              "pl": "4 ms na zapytanie, dwie próby zapisu",
+              "en": "4 ms per query, two attempts"
+            },
+            "value": 25,
+            "text": "25%"
+          },
+          {
+            "label": {
+              "pl": "4 ms na zapytanie, pięć prób zapisu",
+              "en": "4 ms per query, five attempts"
             },
             "value": 2,
             "text": "2%"
           },
           {
             "label": {
-              "pl": "Opóźnienie 12 ms, jak na produkcji",
-              "en": "Latency of 12 ms, as in production"
+              "pl": "12 ms na zapytanie, pięć prób zapisu",
+              "en": "12 ms per query, five attempts"
             },
             "value": 24,
             "text": "24%",
@@ -227,7 +235,7 @@
     "groups": [
       {
         "label": {
-          "pl": "Wiadomości z konfliktem, 300 symulowanych osób w dwie sekundy",
+          "pl": "Wiadomości zakończone konfliktem, gdy w dwie sekundy wchodzi 300 symulowanych osób",
           "en": "Messages with a conflict, 300 simulated people within two seconds"
         },
         "bars": [
@@ -252,7 +260,7 @@
       },
       {
         "label": {
-          "pl": "Czas, w którym zmieściło się 95% wysłanych wiadomości, ten sam test",
+          "pl": "Czas, w którym w tym samym teście zmieściło się 95% wiadomości",
           "en": "Time within which 95% of messages were sent, the same test"
         },
         "bars": [
@@ -308,6 +316,289 @@
               "pl": "68 żądań/s",
               "en": "68 requests/s"
             },
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  "numbers": {
+    "type": "numbers",
+    "title": {
+      "pl": "W liczbach",
+      "en": "In numbers"
+    },
+    "items": [
+      {
+        "value": "24%",
+        "label": {
+          "pl": "wiadomości kończyło się konfliktem zapisu, a po zmianie 0%",
+          "en": "of messages ended in a write conflict, and none after the change"
+        }
+      },
+      {
+        "value": "12 ms",
+        "label": {
+          "pl": "trwa jedno zapytanie do bazy na produkcji",
+          "en": "is what one database query takes in production"
+        }
+      },
+      {
+        "value": "2×",
+        "label": {
+          "pl": "więcej żądań na sekundę wytrzymuje aplikacja: 68 zamiast 33",
+          "en": "the traffic within the limits: 68 requests a second, up from 33"
+        }
+      },
+      {
+        "value": "0",
+        "label": {
+          "pl": "różnic między bazą a tym, co aplikacja potwierdziła",
+          "en": "differences between the database and what the application confirmed"
+        }
+      }
+    ]
+  },
+  "test-path": {
+    "type": "sequences",
+    "title": {
+      "pl": "Droga jednego zapytania w teście",
+      "en": "The path of one query in the test"
+    },
+    "rows": [
+      {
+        "steps": [
+          {
+            "text": {
+              "pl": "Aplikacja wysyła zapytanie",
+              "en": "The application sends a query"
+            }
+          },
+          {
+            "text": {
+              "pl": "Proxy zatrzymuje je na 6 ms",
+              "en": "The proxy holds it for 6 ms"
+            }
+          },
+          {
+            "text": {
+              "pl": "PostgreSQL odpowiada",
+              "en": "PostgreSQL answers"
+            }
+          },
+          {
+            "text": {
+              "pl": "Proxy zatrzymuje odpowiedź na 6 ms",
+              "en": "The proxy holds the answer for 6 ms"
+            }
+          }
+        ],
+        "result": {
+          "pl": "Jedno zapytanie trwa około 12 ms, tak jak na produkcji.",
+          "en": "One query takes about 12 ms, as it does in production."
+        }
+      }
+    ]
+  },
+  "overlap": {
+    "type": "intervals",
+    "title": {
+      "pl": "Dwie wiadomości wysłane w odstępie 20 ms",
+      "en": "Two messages sent 20 ms apart"
+    },
+    "caption": {
+      "pl": "Przykład z sześcioma zapytaniami w każdej transakcji. Przy odległej bazie transakcje nakładają się przez 52 ms.",
+      "en": "An example with six queries in each transaction. With a remote database the transactions overlap for 52 ms."
+    },
+    "max": 100,
+    "ticks": [
+      {
+        "at": 0,
+        "text": "0"
+      },
+      {
+        "at": 50,
+        "text": "50 ms"
+      },
+      {
+        "at": 100,
+        "text": "100 ms"
+      }
+    ],
+    "groups": [
+      {
+        "label": {
+          "pl": "Baza na tym samym komputerze, 0,5 ms na zapytanie",
+          "en": "Database on the same computer, 0.5 ms per query"
+        },
+        "rows": [
+          {
+            "label": {
+              "pl": "Wiadomość A",
+              "en": "Message A"
+            },
+            "text": "3 ms",
+            "spans": [
+              {
+                "from": 0,
+                "to": 3
+              }
+            ]
+          },
+          {
+            "label": {
+              "pl": "Wiadomość B",
+              "en": "Message B"
+            },
+            "text": "3 ms",
+            "spans": [
+              {
+                "from": 20,
+                "to": 23
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Baza w innym centrum danych, 12 ms na zapytanie",
+          "en": "Database in another data centre, 12 ms per query"
+        },
+        "rows": [
+          {
+            "label": {
+              "pl": "Wiadomość A",
+              "en": "Message A"
+            },
+            "text": "72 ms",
+            "spans": [
+              {
+                "from": 0,
+                "to": 72,
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "label": {
+              "pl": "Wiadomość B",
+              "en": "Message B"
+            },
+            "text": "72 ms",
+            "spans": [
+              {
+                "from": 20,
+                "to": 92,
+                "tone": "accent"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "attempts": {
+    "type": "bars",
+    "title": {
+      "pl": "Jak długo jedna wiadomość zajmuje połączenie z bazą",
+      "en": "How long one message occupies a database connection"
+    },
+    "caption": {
+      "pl": "Przykład: sześć zapytań po 12 ms w każdej próbie.",
+      "en": "Example: six queries of 12 ms in each attempt."
+    },
+    "groups": [
+      {
+        "bars": [
+          {
+            "label": {
+              "pl": "Zapis za pierwszym razem",
+              "en": "Succeeds first time"
+            },
+            "value": 72,
+            "text": "72 ms"
+          },
+          {
+            "label": {
+              "pl": "Zapis za drugim razem",
+              "en": "Succeeds second time"
+            },
+            "value": 144,
+            "text": "144 ms"
+          },
+          {
+            "label": {
+              "pl": "Pięć prób",
+              "en": "Five attempts"
+            },
+            "value": 360,
+            "text": "360 ms",
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  "pool": {
+    "type": "bars",
+    "title": {
+      "pl": "Rachunek i pomiar",
+      "en": "Calculated and measured"
+    },
+    "caption": {
+      "pl": "Żądania na sekundę. Rachunek pokazuje górną granicę, a pomiar największy ruch, który aplikacja wytrzymała.",
+      "en": "Requests per second. The calculation gives the upper bound, the measurement shows the most the application coped with."
+    },
+    "groups": [
+      {
+        "label": {
+          "pl": "5 połączeń, 10 zapytań w żądaniu",
+          "en": "5 connections, 10 queries per request"
+        },
+        "max": 104,
+        "bars": [
+          {
+            "label": {
+              "pl": "Rachunek",
+              "en": "Calculated"
+            },
+            "value": 42,
+            "text": "42"
+          },
+          {
+            "label": {
+              "pl": "Pomiar",
+              "en": "Measured"
+            },
+            "value": 33,
+            "text": "33",
+            "tone": "accent"
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "10 połączeń, 8 zapytań w żądaniu",
+          "en": "10 connections, 8 queries per request"
+        },
+        "max": 104,
+        "bars": [
+          {
+            "label": {
+              "pl": "Rachunek",
+              "en": "Calculated"
+            },
+            "value": 104,
+            "text": "104"
+          },
+          {
+            "label": {
+              "pl": "Pomiar",
+              "en": "Measured"
+            },
+            "value": 68,
+            "text": "68",
             "tone": "accent"
           }
         ]

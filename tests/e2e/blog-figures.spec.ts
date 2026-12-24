@@ -19,6 +19,8 @@ for (const locale of site.locales) {
                 const problems = await figure.evaluate(element => {
                     const box = element.getBoundingClientRect();
                     return [...element.querySelectorAll<HTMLElement>('*')].filter(item => {
+                        // Hidden on a phone: every cell of such a table shows the name of its column instead.
+                        if (item.closest('table[data-stacks] thead')) return false;
                         const own = [...item.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent!.trim());
                         const rect = item.getBoundingClientRect();
                         return rect.right > box.right + 1 || (own && (parseFloat(getComputedStyle(item).fontSize) < 12 || item.scrollWidth > item.clientWidth + 1 && getComputedStyle(item).display !== 'inline'));
@@ -45,6 +47,25 @@ for (const locale of site.locales) {
         await expect(costs).toHaveText(expected(0));
     });
 }
+
+test('the calculator hands its numbers to the contact form and keeps what the visitor wrote', async ({page}) => {
+    await page.goto(localePath('pl', blogPath(cost)));
+    const message = page.locator('[name="message"]');
+    const figure = page.locator('figure[data-figure="calculator"]');
+    const link = figure.getByRole('link', {name: 'Wstaw te liczby do formularza kontaktowego'});
+    await expect(page.locator('form button[type="submit"]')).toBeEnabled();
+    await expect(figure.getByRole('status')).toBeEmpty();
+    await figure.getByRole('spinbutton').first().fill('2500');
+    await expect(figure.getByRole('status')).toHaveText('Koszt samego modelu: od 9,60 USD do 768,00 USD miesięcznie.');
+    await link.click();
+    await expect(page.locator('#project-contact')).toBeInViewport();
+    await expect(message).toHaveValue(/Rozmowy w miesiącu: 2500\n[\s\S]*od 9,60 USD do 768,00 USD miesięcznie/);
+    await message.fill(`Dzień dobry.\n\n${await message.inputValue()}zwroty i dostawę`);
+    await figure.getByRole('spinbutton').first().fill('100');
+    await link.click();
+    await expect(message).toHaveValue(/^Dzień dobry\.\n\n[\s\S]*Rozmowy w miesiącu: 100\n[\s\S]*zwroty i dostawę$/);
+    await expect(message).not.toHaveValue(/2500/);
+});
 
 test('without JavaScript the calculator shows the example from the article', async ({browser}) => {
     const context = await browser.newContext({javaScriptEnabled: false});

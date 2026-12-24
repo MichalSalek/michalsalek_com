@@ -14,6 +14,7 @@
     {
       "title": "Throughput measured under load",
       "text": "The k6 tests described here run in a separate CI environment, with database latency set to match the figure measured in production. When 300 simulated users opened the app within two seconds, 24% of attempts to send a message failed with a write conflict. I switched sending to row locks, cut the number of queries and enlarged the connection pool. The same test then ran without conflicts. In a separate test with rising traffic, the app stayed within the response time limit (1 second for 95% of requests) until traffic reached 74 requests per second, up from 35 before the changes.",
+      "figure": "postgresql-write-conflicts-under-load/results",
       "code": [
         "web-1/src/domain/messaging/operations/messaging-write.operations.ts",
         "web-1/src/application/db/database-pool.config.ts",
@@ -23,6 +24,7 @@
     {
       "title": "Payments and emails that survive failures",
       "text": "A Stripe event delivered twice changes the subscription only once. Where an email goes through the queue, the request to send it is saved in the same transaction as the data change, and the email goes out only after the commit. If the process dies before sending, a scheduled job picks the request up.",
+      "figure": "stripe-webhook-delivered-twice/lost-mail",
       "code": [
         "web-1/src/application/stripe/webhooks/stripe-webhook-claim.ts",
         "web-1/src/application/email-handler/outbox/email-outbox.writes.ts",

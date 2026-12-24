@@ -122,6 +122,7 @@
 .footer { margin-top: calc(var(--space-6) + var(--space-5)); }
 .footer > :global(.related-services) { margin-bottom: var(--space-6); }
 .projectExamples { margin-bottom: var(--space-6); }
+.projectExamples figure { max-width: 46rem; }
 .projectExamples ul { display: grid; gap: var(--space-2); list-style: none; padding: 0; }
 @media (max-width: 899px) {
   .opening_split, .opening_compact { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }

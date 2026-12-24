@@ -6,7 +6,7 @@
 .article :global(.fig) :where(li + li) { margin-top: 0; }
 .article :global(.fig) :where(strong, b) { color: var(--site-ink); font-weight: 600; }
 .article :global(.fig) figcaption { margin-bottom: var(--space-3); }
-.article :global(.fig) figcaption strong { font-size: 1.0625rem; line-height: 1.35; }
+.article :global(.fig) figcaption strong { display: block; font-size: 1.0625rem; line-height: 1.35; }
 .article :global(.fig) figcaption p { margin-top: var(--space-1); }
 .article :global(.fig-heading) { color: var(--site-ink); font-weight: 600; }
 .article :global(.fig-groups) { display: grid; gap: var(--space-3); }
@@ -69,8 +69,73 @@
 .article :global(.fig-tokens) > span:has(+ [data-word]) { margin-right: 10px; }
 .article :global(.fig-screen) img { display: block; width: 100%; height: auto; border: 1px solid var(--site-border); }
 
+/* The numbers open the article, so they stand without a frame. */
+.article :global(.fig[data-figure='numbers']) { padding: var(--space-2) 0; border-width: 1px 0; }
+.article :global(.fig[data-figure='numbers']) figcaption { margin-bottom: var(--space-2); }
+.article :global(.fig-numbers) { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--space-2) var(--space-3); }
+.article :global(.fig-numbers) > li { display: grid; align-content: start; gap: 6px; }
+.article :global(.fig-numbers) strong { font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.article :global(.fig-heading) + :is(:global(.fig-steps), :global(.fig-stack), :global(.fig-intervals)) { margin-top: 12px; }
+.article :global(.fig-steps) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 28px; }
+.article :global(.fig-steps) > li { position: relative; padding: 10px 12px; border-top: 3px solid var(--site-muted); background: var(--site-tint); overflow-wrap: break-word; }
+.article :global(.fig-steps) > li + li::before { content: '→'; position: absolute; top: calc(50% - .75em); left: -22px; color: var(--site-ink); }
+.article :global(.fig-steps) > li[data-tone='stop'] { border-top-color: var(--site-accent); color: var(--site-accent); font-weight: 600; }
+.article :global(.fig-steps) > li[data-tone='done'] { border-top-color: var(--site-ink); color: var(--site-ink); font-weight: 600; }
+.article :global(.fig-result) { margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--site-ink); color: var(--site-ink); }
+.article :global(.fig-result[data-tone='stop']) { border-left-color: var(--site-accent); }
+
+.article :global(.fig-stack) { display: flex; gap: 2px; height: 36px; }
+.article :global(.fig-stack) > span { min-width: 3px; background: var(--site-ink); }
+.article :global(.fig-stack) > span[data-tone='muted'] { background: var(--site-muted); }
+.article :global(.fig-stack) > span[data-tone='soft'] { background: var(--site-border); }
+.article :global(.fig-stack) > span[data-tone='accent'] { background: var(--site-accent); }
+.article :global(.fig-parts) { display: grid; gap: 6px; margin-top: 12px; }
+.article :global(.fig-parts) > li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: baseline; gap: 10px; }
+.article :global(.fig-parts) > li::before { content: ''; align-self: center; width: 14px; height: 14px; background: var(--site-ink); }
+.article :global(.fig-parts) > li[data-tone='muted']::before { background: var(--site-muted); }
+.article :global(.fig-parts) > li[data-tone='soft']::before { background: var(--site-border); }
+.article :global(.fig-parts) > li[data-tone='accent']::before { background: var(--site-accent); }
+.article :global(.fig-parts) b { font-variant-numeric: tabular-nums; }
+
+.article :global(.fig-intervals) { display: grid; gap: 10px; }
+.article :global(.fig-intervals) > li, .article :global(.fig-ticks) { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 8rem); align-items: center; gap: var(--space-2); }
+.article :global(.fig-line) { position: relative; display: block; height: 24px; background: var(--site-tint); }
+.article :global(.fig-line) > span { position: absolute; inset-block: 0; min-width: 3px; background: var(--site-muted); }
+.article :global(.fig-line) > span[data-tone='accent'] { background: var(--site-accent); }
+.article :global(.fig-line) > span[data-tone='done'] { background: var(--site-ink); }
+.article :global(.fig-line) > span[data-tone='wait'] { border: 2px dashed var(--site-muted); background: none; }
+.article :global(.fig-ticks) { margin-top: 6px; font-size: .875rem; }
+.article :global(.fig-ticks) > span { position: relative; grid-column: 2; height: 1.5em; }
+.article :global(.fig-ticks) > span > span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.article :global(.fig-ticks) > span > span:first-child { transform: none; }
+.article :global(.fig-ticks) > span > span:last-child:not(:first-child) { transform: translateX(-100%); }
+
+.article :global(.fig) :global(.table-scroll) { margin-bottom: 0; }
+.article :global(.fig-records) { margin: 0; font-size: inherit; }
+.article :global(.fig-records) :is(th, td) { padding: 10px 12px; }
+.article :global(.fig-records) tbody th { font-weight: 400; }
+.article :global(.fig-records) code { padding: 0; background: none; color: inherit; white-space: nowrap; }
+.article :global(.fig-records) td[data-changed] { background: var(--site-tint); box-shadow: inset 3px 0 0 var(--site-accent); color: var(--site-ink); }
+
+.article :global(.fig-dialog) { display: grid; gap: 12px; }
+.article :global(.fig-dialog) > li { justify-self: start; max-width: 85%; padding: 10px 14px; background: var(--site-tint); }
+.article :global(.fig-dialog) > li[data-side='1'] { justify-self: end; border: 1px solid var(--site-border); background: none; }
+.article :global(.fig-dialog) > li[data-tone='stop'] { border-left: 3px solid var(--site-accent); }
+.article :global(.fig-dialog) b { font-size: .875rem; }
+
 @media (max-width: 599px) {
   .article :global(.fig) { padding: var(--space-2); }
+  .article :global(.fig-numbers) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .article :global(.fig-numbers) strong { font-size: 1.625rem; }
+  .article :global(.fig-steps) { grid-auto-flow: row; gap: 26px; }
+  .article :global(.fig-steps) > li + li::before { content: '↓'; top: -25px; left: 12px; }
+  .article :global(.fig-intervals) > li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--space-1); }
+  .article :global(.fig-intervals) :global(.fig-line) { grid-column: 1 / -1; grid-row: 2; }
+  .article :global(.fig-ticks) { grid-template-columns: minmax(0, 1fr); }
+  .article :global(.fig-ticks) > span { grid-column: 1; }
+  .article :global(.fig-dialog) > li { max-width: 94%; }
+  .article :global(.fig-records) tbody td:not(:first-child) { grid-template-columns: 8rem minmax(0, 1fr); align-items: baseline; padding: 6px 10px; }
   .article :global(.fig-bars) > li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--space-1); }
   .article :global(.fig-bars) :global(.fig-track) { grid-column: 1 / -1; grid-row: 2; }
   .article :global(.fig-columns) { gap: 3px; height: 200px; font-size: .75rem; }

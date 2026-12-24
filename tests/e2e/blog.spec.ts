@@ -22,7 +22,7 @@ for (const locale of site.locales) {
         await entrance.getByRole('link', {name: 'Blog', exact: true}).click();
         await expect(page.getByRole('heading', {level: 1})).toHaveText(blogIndex[locale].title);
         const post = blogPosts[0];
-        await page.locator('main article').getByRole('link', {name: post[locale].title, exact: true}).click();
+        await page.locator('[data-article-list]').getByRole('link', {name: post[locale].title, exact: true}).click();
         await expect(page).toHaveURL(new RegExp(`${localePath(locale, blogPath(post))}$`));
         await expect(page.getByRole('heading', {level: 1})).toHaveText(post[locale].title);
         await expect(page.locator('main article header').getByRole('link', {name: owner.name, exact: true})).toHaveAttribute('href', localePath(locale, '/portfolio/'));

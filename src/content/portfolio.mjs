@@ -5,11 +5,11 @@
 export const portfolioProjects = [
     {
         id: 'service-business-platform', slug: 'service-business-platform', kind: 'own', featured: true, contactTopic: 'saas',
-        cover: 'demo-nailfolio', publishedAt: '2026-11-06', updatedAt: '2026-12-23',
+        cover: 'demo-nailfolio', publishedAt: '2026-11-06', updatedAt: '2026-12-24',
         services: ['/software/custom-software/', '/software/fullstack/'],
         technologies: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'Prisma', 'Stripe', 'Playwright', 'k6'],
         links: [{kind: 'app', href: 'https://nailfolio.app/'}, {kind: 'code', href: 'https://github.com/MichalSalek/SaaS-FRAMEWORK-public'}],
-        repository: {url: 'https://github.com/MichalSalek/SaaS-FRAMEWORK-public', commit: '220129c9449bc27802cf7ca3cf3f179d44413755'},
+        repository: {url: 'https://github.com/MichalSalek/SaaS-FRAMEWORK-public', commit: '9b90e27560cc632db946ac5f047378594adc72f3'},
         pl: {
             short: 'Nailfolio',
             title: 'Nailfolio, aplikacja dla stylistek paznokci',
@@ -69,11 +69,11 @@ export const portfolioProjects = [
     },
     {
         id: 'ai-shopping-assistant', slug: 'ai-shopping-assistant', kind: 'own', featured: true, contactTopic: 'ai-assistant',
-        cover: 'demo-shop-assistant', publishedAt: '2026-12-23', updatedAt: '2026-12-23',
+        cover: 'demo-shop-assistant', publishedAt: '2026-12-23', updatedAt: '2026-12-24',
         services: ['/software/ai-automation/', '/software/fullstack/'],
         technologies: ['TypeScript', 'Next.js', 'React', 'Vercel AI SDK', 'LanceDB', 'Zod', 'Docker', 'Playwright'],
         links: [{kind: 'demo', href: 'https://ecommerce-agent.michalsalek.com/chat'}, {kind: 'code', href: 'https://github.com/MichalSalek/ecommerce-agent-ai'}],
-        repository: {url: 'https://github.com/MichalSalek/ecommerce-agent-ai', commit: '1a07b51af827c3f643f296209356388589b3ae67'},
+        repository: {url: 'https://github.com/MichalSalek/ecommerce-agent-ai', commit: '2d52258850b09384ab1c6e586a298ada241a3d99'},
         pl: {
             short: 'Sklep z asystentem AI',
             title: 'Sklep z asystentem zakupowym AI',

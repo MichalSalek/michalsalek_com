@@ -7,7 +7,7 @@
     },
     "caption": {
       "pl": "Zapis z testów demo, 16 listopada 2026, czas UTC. Limit wynosił 200 000 tokenów na dobę.",
-      "en": "From the tests of the demo, 16 November 2026, UTC. The limit was 200,000 tokens a day."
+      "en": "From testing the demo, 16 November 2026, UTC. The limit was 200,000 tokens a day."
     },
     "events": [
       {
@@ -78,7 +78,7 @@
           "en": "A per-minute limit?"
         },
         "answer": {
-          "pl": "Przy włączonym ponawianiu poczekaj i zapytaj jeszcze raz, w ramach łącznego limitu czekania. Bez niego pomiń dostawcę.",
+          "pl": "Jeśli ponawianie jest włączone, poczekaj i zapytaj jeszcze raz, o ile pozwala na to łączny limit czekania. Jeśli nie, pomiń dostawcę.",
           "en": "With retries switched on, wait and ask again within the total waiting limit. Without them, skip the provider."
         }
       },
@@ -107,5 +107,324 @@
       "pl": "Zwróć odpowiedź i zapisz, który dostawca jej udzielił.",
       "en": "Return the answer and record which provider gave it."
     }
+  },
+  "numbers": {
+    "type": "numbers",
+    "title": {
+      "pl": "W liczbach",
+      "en": "In numbers"
+    },
+    "items": [
+      {
+        "value": "797 s",
+        "label": {
+          "pl": "kazał czekać dostawca, gdy skończył się limit",
+          "en": "is how long the provider said to wait when the limit ran out"
+        }
+      },
+      {
+        "value": "14 min",
+        "label": {
+          "pl": "trzeba czekać na każde kolejne zapytanie po wyczerpaniu limitu",
+          "en": "is the wait for each further request once the limit is used up"
+        }
+      },
+      {
+        "value": "33 h",
+        "label": {
+          "pl": "zajmie tysiąc prób połączenia z niedziałającym dostawcą",
+          "en": "is how long 1,000 attempts to reach a dead provider take"
+        }
+      },
+      {
+        "value": {
+          "pl": "1300",
+          "en": "1,300"
+        },
+        "label": {
+          "pl": "tokenów zamiast 1000 policzyła pierwsza wersja biblioteki w przykładzie niżej",
+          "en": "tokens instead of 1,000 is what the first version of the library counts in the example below"
+        }
+      }
+    ]
+  },
+  "waiting": {
+    "type": "bars",
+    "title": {
+      "pl": "Ile trzeba czekać po wyczerpaniu limitu",
+      "en": "How long you wait once the limit is used up"
+    },
+    "caption": {
+      "pl": "Przy limicie 200 000 tokenów na dobę i zapytaniach po około 2000 tokenów.",
+      "en": "With a limit of 200,000 tokens a day and requests of about 2,000 tokens."
+    },
+    "groups": [
+      {
+        "bars": [
+          {
+            "label": {
+              "pl": "Jedno zapytanie",
+              "en": "One request"
+            },
+            "value": 14.4,
+            "text": "14 min"
+          },
+          {
+            "label": {
+              "pl": "Dziesięć zapytań",
+              "en": "Ten requests"
+            },
+            "value": 144,
+            "text": {
+              "pl": "2 h 24 min",
+              "en": "2 h 24 min"
+            }
+          },
+          {
+            "label": {
+              "pl": "Cały limit od nowa",
+              "en": "The whole limit again"
+            },
+            "value": 1440,
+            "text": "24 h",
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  "swapped-roles": {
+    "type": "dialog",
+    "title": {
+      "pl": "Ta sama rozmowa, dwa modele",
+      "en": "The same conversation, two models"
+    },
+    "messages": [
+      {
+        "who": {
+          "pl": "Klient",
+          "en": "Customer"
+        },
+        "side": 0,
+        "text": {
+          "pl": "W czym możesz mi pomóc?",
+          "en": "What can you help me with?"
+        }
+      },
+      {
+        "who": {
+          "pl": "Główny model",
+          "en": "Main model"
+        },
+        "side": 1,
+        "text": {
+          "pl": "Wyszukuje produkty, choć nikt o nie nie prosił.",
+          "en": "Searches for products, although nobody asked for any."
+        }
+      },
+      {
+        "who": {
+          "pl": "Zapasowy model",
+          "en": "Backup model"
+        },
+        "side": 1,
+        "tone": "stop",
+        "text": {
+          "pl": "„Możesz mi pomóc w szukaniu produktów.”",
+          "en": "“You can help me look for products.”"
+        }
+      }
+    ]
+  },
+  "dead-provider": {
+    "type": "bars",
+    "title": {
+      "pl": "Tysiąc dokumentów i niedziałający dostawca",
+      "en": "A thousand documents and a provider that is down"
+    },
+    "caption": {
+      "pl": "Samo czekanie na odpowiedź, po dwie minuty na próbę.",
+      "en": "Only the time spent waiting for an answer, two minutes per attempt."
+    },
+    "groups": [
+      {
+        "bars": [
+          {
+            "label": {
+              "pl": "Próba przy każdym dokumencie",
+              "en": "An attempt for every document"
+            },
+            "value": 2000,
+            "text": "33 h 20 min",
+            "tone": "accent"
+          },
+          {
+            "label": {
+              "pl": "Dostawca pominięty po pierwszej próbie",
+              "en": "Provider skipped after the first attempt"
+            },
+            "value": 2,
+            "text": "2 min"
+          }
+        ]
+      }
+    ]
+  },
+  "same-code": {
+    "type": "sequences",
+    "title": {
+      "pl": "Ten sam kod 429, dwie różne decyzje",
+      "en": "Same 429 code, two different decisions"
+    },
+    "rows": [
+      {
+        "steps": [
+          {
+            "text": {
+              "pl": "429, w treści „tokens per minute”",
+              "en": "429, the text says “tokens per minute”"
+            }
+          },
+          {
+            "text": {
+              "pl": "Limit minutowy",
+              "en": "A per-minute limit"
+            }
+          },
+          {
+            "text": {
+              "pl": "Przy włączonym ponawianiu poczekaj i zapytaj jeszcze raz",
+              "en": "With retries on, wait and ask again"
+            },
+            "tone": "done"
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "text": {
+              "pl": "429, w treści „tokens per day”",
+              "en": "429, the text says “tokens per day”"
+            }
+          },
+          {
+            "text": {
+              "pl": "Limit dzienny",
+              "en": "A daily limit"
+            },
+            "tone": "stop"
+          },
+          {
+            "text": {
+              "pl": "Zapytaj następnego dostawcę",
+              "en": "Ask the next provider"
+            },
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  },
+  "fallback": {
+    "type": "sequences",
+    "title": {
+      "pl": "Co robi program, gdy pierwszy dostawca odmówi",
+      "en": "What the program does when the first provider refuses"
+    },
+    "rows": [
+      {
+        "steps": [
+          {
+            "text": {
+              "pl": "Zapytanie do „hosted”",
+              "en": "A request to “hosted”"
+            }
+          },
+          {
+            "text": {
+              "pl": "Limit wyczerpany",
+              "en": "Limit used up"
+            },
+            "tone": "stop"
+          },
+          {
+            "text": {
+              "pl": "To samo zapytanie do „local”",
+              "en": "The same request to “local”"
+            }
+          },
+          {
+            "text": {
+              "pl": "Odpowiedź z dopiskiem „local”",
+              "en": "An answer labelled “local”"
+            },
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  },
+  "counted-twice": {
+    "type": "stack",
+    "title": {
+      "pl": "Tokeny policzone poprawnie i dwa razy",
+      "en": "A correct count and a double count"
+    },
+    "rows": [
+      {
+        "label": {
+          "pl": "Poprawnie: 1000 tokenów",
+          "en": "Correct: 1,000 tokens"
+        },
+        "parts": [
+          {
+            "label": {
+              "pl": "Wejście",
+              "en": "Input"
+            },
+            "value": 700,
+            "text": "700"
+          },
+          {
+            "label": {
+              "pl": "Wyjście",
+              "en": "Output"
+            },
+            "value": 300,
+            "text": "300",
+            "tone": "muted"
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Z błędem: 1300 tokenów",
+          "en": "With the mistake: 1,300 tokens"
+        },
+        "parts": [
+          {
+            "label": {
+              "pl": "Łączna liczba wzięta za wejście",
+              "en": "The total taken as input"
+            },
+            "value": 1000,
+            "text": {
+              "pl": "1000",
+              "en": "1,000"
+            }
+          },
+          {
+            "label": {
+              "pl": "Wyjście dodane drugi raz",
+              "en": "Output added again"
+            },
+            "value": 300,
+            "text": "300",
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
   }
 }

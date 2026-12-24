@@ -11,7 +11,8 @@ export type PortfolioProject = {
 /** Localized project details stored in portfolio/<locale>/<id>.json; `code` lists repository paths. */
 export type PortfolioContent = {
     responsibility: string; problem: string; status: string;
-    decisions: {title: string; text: string; code?: string[]}[];
+    /** `figure` borrows an illustration from an article: `<article>/<figure>`. */
+    decisions: {title: string; text: string; figure?: string; code?: string[]}[];
 };
 export type OpenSourceProject = {name: string; href: string} & Record<Locale, string>;
 export const portfolioProjects: PortfolioProject[];

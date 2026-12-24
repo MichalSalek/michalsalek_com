@@ -52,8 +52,10 @@ export function renderArticle(locale, markdown, figures = {}, media = {}) {
             },
             table(token) {
                 // The base renderer keeps alignment; the wrapper lets a wide table scroll on a phone, also by keyboard.
-                const cells = (row, tag) => `<tr>${row.map(cell => `<${tag}${tag === 'th' ? ' scope="col"' : ''}${cell.align ? ` style="text-align:${cell.align}"` : ''}>${this.parser.parseInline(cell.tokens)}</${tag}>`).join('')}</tr>`;
-                return `<div class="table-scroll" tabindex="0"><table><thead>${cells(token.header, 'th')}</thead><tbody>${token.rows.map(row => cells(row, 'td')).join('')}</tbody></table></div>\n`;
+                // On a phone a table with whole sentences in its cells turns into a list; short cells stay in columns.
+                const stacks = token.header.length > 2 && token.rows.some(row => row.some(cell => cell.text.replace(/\]\([^)]*\)/g, '').length > 60));
+                const cells = (row, tag) => `<tr>${row.map((cell, index) => `<${tag}${tag === 'th' ? ' scope="col"' : stacks ? ` data-column="${token.header[index].text.replaceAll('"', '&quot;')}"` : ''}${cell.align ? ` style="text-align:${cell.align}"` : ''}>${this.parser.parseInline(cell.tokens)}</${tag}>`).join('')}</tr>`;
+                return `<div class="table-scroll" tabindex="0"><table${stacks ? ' data-stacks' : ''}><thead>${cells(token.header, 'th')}</thead><tbody>${token.rows.map(row => cells(row, 'td')).join('')}</tbody></table></div>\n`;
             },
         },
     });

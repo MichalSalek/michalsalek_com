@@ -6,8 +6,8 @@
       "en": "The same question in the pieces that a provider counts"
     },
     "caption": {
-      "pl": "Tak dzieli tekst o200k, narzędzie używane w modelach OpenAI.",
-      "en": "This is how text is split by o200k, a tool used in OpenAI models."
+      "pl": "Tak dzieli tekst o200k.",
+      "en": "This is how o200k splits text."
     },
     "sentences": [
       {
@@ -114,7 +114,7 @@
       "en": "Each new message costs more"
     },
     "caption": {
-      "pl": "Przykład: 825 tokenów stałej instrukcji i 250 tokenów na każdą wymianę zdań.",
+      "pl": "Przykład: 825 tokenów stałej instrukcji i 250 na każdą wiadomość z odpowiedzią.",
       "en": "Example: 825 tokens of fixed instructions and 250 tokens for each exchange."
     },
     "axis": {
@@ -125,32 +125,415 @@
       {
         "label": "2",
         "value": 1325,
-        "text": "1325"
+        "text": {
+          "pl": "1325",
+          "en": "1,325"
+        }
       },
       {
         "label": "4",
         "value": 1825,
-        "text": "1825"
+        "text": {
+          "pl": "1825",
+          "en": "1,825"
+        }
       },
       {
         "label": "6",
         "value": 2325,
-        "text": "2325"
+        "text": {
+          "pl": "2325",
+          "en": "2,325"
+        }
       },
       {
         "label": "8",
         "value": 2825,
-        "text": "2825"
+        "text": {
+          "pl": "2825",
+          "en": "2,825"
+        }
       },
       {
         "label": "10",
         "value": 3325,
-        "text": "3325"
+        "text": {
+          "pl": "3325",
+          "en": "3,325"
+        }
       },
       {
         "label": "12",
         "value": 3825,
-        "text": "3825"
+        "text": {
+          "pl": "3825",
+          "en": "3,825"
+        }
+      }
+    ]
+  },
+  "numbers": {
+    "type": "numbers",
+    "title": {
+      "pl": "W liczbach",
+      "en": "In numbers"
+    },
+    "items": [
+      {
+        "value": "80×",
+        "label": {
+          "pl": "droższy jest najdroższy model od najtańszego",
+          "en": "is the price gap between the dearest model and the cheapest"
+        }
+      },
+      {
+        "value": {
+          "pl": "0,6%",
+          "en": "0.6%"
+        },
+        "label": {
+          "pl": "zapytania to słowa klienta, resztę dokłada aplikacja",
+          "en": "of a request is the customer’s words; the application adds the rest"
+        }
+      },
+      {
+        "value": "7×",
+        "label": {
+          "pl": "więcej tokenów wejściowych zużywa rozmowa z 20 wiadomościami niż z 6",
+          "en": "is how much more input a 20-message conversation needs than one with 6"
+        }
+      },
+      {
+        "value": "128 USD",
+        "label": {
+          "pl": "kosztuje w przybliżeniu 10 000 wiadomości ze skryptu przy modelu Claude Sonnet 5.6",
+          "en": "is roughly what 10,000 messages from a script cost with Claude Sonnet 5.6"
+        }
+      }
+    ]
+  },
+  "request": {
+    "type": "stack",
+    "title": {
+      "pl": "Z czego składa się jedno zapytanie do modelu",
+      "en": "What one request to the model consists of"
+    },
+    "caption": {
+      "pl": "Pierwsze zapytanie w rozmowie z moim demo ma według dostawcy około 2700 tokenów. Podział policzyłem w o200k, narzędziu używanym w modelach OpenAI.",
+      "en": "The first request in a conversation with my demo has about 2,700 tokens according to the provider. I worked out the split with o200k, a tool used in OpenAI models."
+    },
+    "rows": [
+      {
+        "parts": [
+          {
+            "label": {
+              "pl": "Opis ośmiu funkcji sklepu",
+              "en": "Description of eight shop functions"
+            },
+            "value": 1420,
+            "text": {
+              "pl": "około 1420",
+              "en": "about 1,420"
+            }
+          },
+          {
+            "label": {
+              "pl": "Instrukcja dla modelu",
+              "en": "Instructions for the model"
+            },
+            "value": 1200,
+            "text": {
+              "pl": "około 1200",
+              "en": "about 1,200"
+            },
+            "tone": "muted"
+          },
+          {
+            "label": {
+              "pl": "Stan rozmowy i koszyka",
+              "en": "State of the conversation and the cart"
+            },
+            "value": 62,
+            "text": "62",
+            "tone": "soft"
+          },
+          {
+            "label": {
+              "pl": "Pytanie klienta",
+              "en": "The customer’s question"
+            },
+            "value": 17,
+            "text": "17",
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  "from-talks-to-bill": {
+    "type": "sequences",
+    "title": {
+      "pl": "Od rozmów do rachunku",
+      "en": "From conversations to the bill"
+    },
+    "rows": [
+      {
+        "steps": [
+          {
+            "text": {
+              "pl": "1000 rozmów",
+              "en": "1,000 conversations"
+            }
+          },
+          {
+            "text": {
+              "pl": "6000 wiadomości klientów",
+              "en": "6,000 customer messages"
+            }
+          },
+          {
+            "text": {
+              "pl": "12 000 wywołań modelu",
+              "en": "12,000 model calls"
+            }
+          },
+          {
+            "text": {
+              "pl": "24 mln tokenów",
+              "en": "24 million tokens"
+            }
+          }
+        ],
+        "result": {
+          "pl": "Od 3,84 do 307,20 USD miesięcznie, zależnie od modelu.",
+          "en": "From 3.84 to 307.20 USD a month, depending on the model."
+        }
+      }
+    ]
+  },
+  "conversation-price": {
+    "type": "bars",
+    "title": {
+      "pl": "Koszt jednej rozmowy z asystentem",
+      "en": "The cost of one conversation with an assistant"
+    },
+    "caption": {
+      "pl": "Sześć wiadomości klienta, dwa wywołania modelu na każdą. Cenniki z 23 grudnia 2026.",
+      "en": "Six customer messages, two model calls for each. Price lists of 23 December 2026."
+    },
+    "groups": [
+      {
+        "bars": [
+          {
+            "label": "Claude Haiku 5.5",
+            "value": 0.384,
+            "text": {
+              "pl": "0,4 centa",
+              "en": "0.4 cents"
+            }
+          },
+          {
+            "label": "gpt-6-luna",
+            "value": 0.384,
+            "text": {
+              "pl": "0,4 centa",
+              "en": "0.4 cents"
+            }
+          },
+          {
+            "label": "Gemini 3.5 Flash-Lite",
+            "value": 1.512,
+            "text": {
+              "pl": "1,5 centa",
+              "en": "1.5 cents"
+            }
+          },
+          {
+            "label": "Claude Sonnet 5.6",
+            "value": 7.68,
+            "text": {
+              "pl": "7,7 centa",
+              "en": "7.7 cents"
+            }
+          },
+          {
+            "label": "Claude Opus 5.6",
+            "value": 15.36,
+            "text": {
+              "pl": "15,4 centa",
+              "en": "15.4 cents"
+            }
+          },
+          {
+            "label": "gpt-6.3-astra",
+            "value": 30.72,
+            "text": {
+              "pl": "30,7 centa",
+              "en": "30.7 cents"
+            },
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  "whole-conversation": {
+    "type": "bars",
+    "title": {
+      "pl": "Ile tokenów wejściowych zużywa cała rozmowa",
+      "en": "How many input tokens a whole conversation uses"
+    },
+    "caption": {
+      "pl": "Ten sam przykład, jedno wywołanie modelu na wiadomość.",
+      "en": "The same example, one model call per message."
+    },
+    "groups": [
+      {
+        "bars": [
+          {
+            "label": {
+              "pl": "6 wiadomości",
+              "en": "6 messages"
+            },
+            "value": 10200,
+            "text": {
+              "pl": "10 200",
+              "en": "10,200"
+            }
+          },
+          {
+            "label": {
+              "pl": "12 wiadomości",
+              "en": "12 messages"
+            },
+            "value": 29400,
+            "text": {
+              "pl": "29 400",
+              "en": "29,400"
+            }
+          },
+          {
+            "label": {
+              "pl": "20 wiadomości",
+              "en": "20 messages"
+            },
+            "value": 69000,
+            "text": {
+              "pl": "69 000",
+              "en": "69,000"
+            },
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  "languages": {
+    "type": "bars",
+    "title": {
+      "pl": "Trzy artykuły z tego bloga w obu językach",
+      "en": "Three articles from this blog in both languages"
+    },
+    "caption": {
+      "pl": "Liczba tokenów w tekście bez kodu, 24 grudnia 2026.",
+      "en": "Tokens in the text without code, 24 December 2026."
+    },
+    "groups": [
+      {
+        "label": {
+          "pl": "Artykuł „Asystent zakupowy”",
+          "en": "Shopping assistant article"
+        },
+        "max": 2704,
+        "bars": [
+          {
+            "label": {
+              "pl": "Po polsku",
+              "en": "In Polish"
+            },
+            "value": 2570,
+            "text": {
+              "pl": "2570",
+              "en": "2,570"
+            },
+            "tone": "accent"
+          },
+          {
+            "label": {
+              "pl": "Po angielsku",
+              "en": "In English"
+            },
+            "value": 1967,
+            "text": {
+              "pl": "1967",
+              "en": "1,967"
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Artykuł „Konflikty w PostgreSQL”",
+          "en": "PostgreSQL conflicts article"
+        },
+        "max": 2704,
+        "bars": [
+          {
+            "label": {
+              "pl": "Po polsku",
+              "en": "In Polish"
+            },
+            "value": 2704,
+            "text": {
+              "pl": "2704",
+              "en": "2,704"
+            },
+            "tone": "accent"
+          },
+          {
+            "label": {
+              "pl": "Po angielsku",
+              "en": "In English"
+            },
+            "value": 1865,
+            "text": {
+              "pl": "1865",
+              "en": "1,865"
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Artykuł „Webhook Stripe”",
+          "en": "Stripe webhook article"
+        },
+        "max": 2704,
+        "bars": [
+          {
+            "label": {
+              "pl": "Po polsku",
+              "en": "In Polish"
+            },
+            "value": 2326,
+            "text": {
+              "pl": "2326",
+              "en": "2,326"
+            },
+            "tone": "accent"
+          },
+          {
+            "label": {
+              "pl": "Po angielsku",
+              "en": "In English"
+            },
+            "value": 1634,
+            "text": {
+              "pl": "1634",
+              "en": "1,634"
+            }
+          }
+        ]
       }
     ]
   }

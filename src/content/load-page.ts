@@ -3,8 +3,8 @@ import type { Messages } from '@/src/i18n/context';
 import { readFile } from 'node:fs/promises';
 import type { VisualAsset } from './visuals.mjs';
 import {portfolioProjects, portfolioPath, findPortfolioProject, sourceLink, type PortfolioContent, type PortfolioProject, type ProjectKind, type ProjectLink} from './portfolio.mjs';
-import {blogPath, blogPosts, findBlogPost, postsForProject} from './blog.mjs';
-import type {FigureMedia, Figures} from './figures.mjs';
+import {blogPath, blogPosts, findBlogPost, postsForProject, postsForService} from './blog.mjs';
+import {renderFigure, type FigureMedia, type Figures} from './figures.mjs';
 import {renderArticle, type ArticleBlock} from './markdown.mjs';
 import {getPageMetadata} from './page-metadata.mjs';
 import {keepShortWords} from './typography.mjs';
@@ -16,15 +16,17 @@ export type ServiceCard = {path: PagePath; title: string; paragraphs: string[]; 
 export type PortfolioCard = {id: string; path: PagePath; kind: ProjectKind; featured: boolean; title: string; product: string; scope: string; technologies: string[]; links: ProjectLink[]; artwork: VisualAsset};
 export type ProjectPage = Omit<PortfolioContent, 'decisions'> & {
     id: string; kind: ProjectKind; product: string; technologies: string[]; links: ProjectLink[]; artwork: VisualAsset;
-    decisions: {title: string; text: string; code: {label: string; href: string}[]}[];
+    decisions: {title: string; text: string; figure: SharedFigure | null; code: {label: string; href: string}[]}[];
     related: {path: PagePath; title: string}[];
     next: {path: PagePath; title: string};
     articles: {path: PagePath; title: string}[];
 };
-export type BlogEntry = {path: PagePath; title: string; description: string; publishedAt: string};
+/** A figure of an article shown on another page; `source` is `<article>/<figure>`, so the Markdown mirror can find it. */
+export type SharedFigure = {source: string; html: string};
+export type BlogEntry = {path: PagePath; title: string; description: string; publishedAt: string; highlight: {value: string; label: string}};
 export type BlogArticle = BlogEntry & {
     slug: string; updatedAt: string; blocks: ArticleBlock[]; minutes: number; headings: {id: string; title: string}[];
-    projects: {path: PagePath; title: string}[]; next: {path: PagePath; title: string} | null;
+    projects: {path: PagePath; title: string}[]; services: {path: PagePath; title: string}[]; next: {path: PagePath; title: string} | null;
 };
 export type SitePageProps = {
     locale: Locale;
@@ -42,6 +44,8 @@ export type SitePageProps = {
     project: ProjectPage | null;
     blogEntries: BlogEntry[];
     article: BlogArticle | null;
+    /** The figure that introduces the articles listed on an offer page. */
+    evidence: SharedFigure | null;
     editorial: EditorialDocument | null;
 };
 
@@ -66,6 +70,12 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
     });
     const metadata = getPageMetadata(locale, path, dictionary.pages);
     const pageLink = (route: PagePath) => ({path: route, title: getPageMetadata(locale, route, dictionary.pages).title});
+    const articleFigures = async (slug: string) => JSON.parse(await readFile(`src/content/blog/figures/${slug}.json`, 'utf8')) as Figures;
+    const sharedFigure = async (source: string): Promise<SharedFigure> => {
+        const [slug, id] = source.split('/'), figure = (await articleFigures(slug))[id];
+        if (!figure) throw new Error(`Unknown article figure: ${source}`);
+        return {source, html: renderFigure(locale, id, figure)};
+    };
     const catalogueEntry = findPortfolioProject(path);
     let project: ProjectPage | null = null;
     if (catalogueEntry) {
@@ -75,21 +85,22 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
             id: catalogueEntry.id, kind: catalogueEntry.kind, product: tidy(catalogueEntry[locale].product),
             responsibility: tidy(content.responsibility), problem: tidy(content.problem), status: tidy(content.status),
             technologies: catalogueEntry.technologies, links: catalogueEntry.links, artwork: portfolioArtwork(catalogueEntry),
-            decisions: content.decisions.map(({title, text, code = []}) => ({title: tidy(title), text: tidy(text), code: code.map(file => sourceLink(catalogueEntry, file))})),
+            decisions: await Promise.all(content.decisions.map(async ({title, text, figure, code = []}) => ({title: tidy(title), text: tidy(text), figure: figure ? await sharedFigure(figure) : null, code: code.map(file => sourceLink(catalogueEntry, file))}))),
             related: catalogueEntry.services.map(pageLink), next: {path: portfolioPath(following), title: tidy(following[locale].title)},
             articles: postsForProject(catalogueEntry.id).map(post => ({path: blogPath(post), title: tidy(post[locale].title)})),
         };
     }
-    const entry = (post: (typeof blogPosts)[number]): BlogEntry => ({path: blogPath(post), title: tidy(post[locale].title), description: tidy(post[locale].description), publishedAt: post.publishedAt});
+    const entry = (post: (typeof blogPosts)[number]): BlogEntry => ({path: blogPath(post), title: tidy(post[locale].title), description: tidy(post[locale].description), publishedAt: post.publishedAt, highlight: {value: post.highlight[locale].value, label: tidy(post.highlight[locale].label)}});
     const post = findBlogPost(path);
     let article: BlogArticle | null = null;
     if (post) {
-        const figures = JSON.parse(await readFile(`src/content/blog/figures/${post.slug}.json`, 'utf8')) as Figures;
+        const figures = await articleFigures(post.slug);
         const {blocks, headings, words} = renderArticle(locale, await readFile(`src/content/blog/${locale}/${post.slug}.md`, 'utf8'), figures, manifest[locale][path]?.figures);
         const following = blogPosts[(blogPosts.indexOf(post) + 1) % blogPosts.length];
         article = {
             ...entry(post), slug: post.slug, updatedAt: post.updatedAt, blocks, headings, minutes: Math.max(1, Math.round(words / 200)),
             projects: post.projects.map(id => pageLink(portfolioPath(portfolioProjects.find(item => item.id === id)!))),
+            services: post.services.map(pageLink),
             next: following === post ? null : {path: blogPath(following), title: tidy(following[locale].title)},
         };
     }
@@ -97,6 +108,7 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
     const related = (relatedServices[path] ?? routes.filter(route => route.startsWith(path.startsWith('/sound/') ? '/sound/' : '/software/') && route !== path).slice(0, 2)).map(pageLink);
     const editorial = compileEditorial({locale, path, sections, intro: metadata.intro ?? [], related});
     if (!editorial && (path.startsWith('/software/') || /^\/sound\/.+\/$/.test(path))) throw new Error(`Missing individual editorial composition: ${path}`);
+    const [closest] = postsForService(path);
     const {intro: pageIntro, ...pageMetadata} = metadata;
     return {
         locale, path, ...pageMetadata, ...(!editorial && pageIntro ? {intro: pageIntro} : {}), messages: dictionary.ui,
@@ -108,8 +120,9 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
         navigation: routes.map(pageLink),
         portfolioCards,
         project,
-        blogEntries: path === '/blog/' ? blogPosts.map(entry) : [],
+        blogEntries: path === '/blog/' ? blogPosts.map(entry) : path === '/' ? blogPosts.filter(item => item.featured).map(entry) : [],
         article,
+        evidence: closest ? await sharedFigure(`${closest.slug}/${closest.preview}`) : null,
         editorial,
     };
 }

@@ -161,7 +161,7 @@ for (const locale of site.locales) {
             assert.deepEqual(all('[data-blog-article] h2').map(heading => visible(heading.textContent)), titles.map(visible), `${label}: article sections`);
             assert.equal(all('[data-blog-article] nav a').length, titles.length, `${label}: article contents`);
         }
-        if (path === '/blog/') assert.deepEqual(all('main article h2 a').map(link => link.getAttribute('href')), blogPosts.map(item => localePath(locale, blogPath(item))), `${label}: every article listed`);
+        if (path === '/blog/') assert.deepEqual(all('[data-article-list] h2 a').map(link => link.getAttribute('href')), blogPosts.map(item => localePath(locale, blogPath(item))), `${label}: every article listed`);
         if (path.startsWith('/blog/')) assert.equal(attr('link[type="application/rss+xml"]', 'href'), `${pageUrl(locale, '/blog/')}feed.xml`, `${label}: feed link`);
         for (const anchor of all('main a[href^="#"]')) assert.equal(all(`[id="${anchor.getAttribute('href').slice(1)}"]`).length, 1, `${label}: working page anchor`);
         const updated = (project ?? post)?.updatedAt;

@@ -5,6 +5,7 @@ import {blogMessages} from '@/src/content/blog.mjs';
 import {owner} from '@/src/content/owner.mjs';
 import {keepShortWords} from '@/src/content/typography.mjs';
 import {useLocale} from '@/src/i18n/context';
+import {ActionLinkAtom} from '../ActionLink.atom';
 import {AppLinkAtom} from '../AppLink.atom';
 import {ContactSection} from '../ContactSection.organism';
 import {CostCalculator} from './CostCalculator.molecule';
@@ -16,6 +17,18 @@ function PublishedAt({date}: {date: string}) {
     return <time dateTime={date}>{new Intl.DateTimeFormat(locale === 'pl' ? 'pl-PL' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(date))}</time>;
 }
 
+/** Every article opens with its most telling number. */
+function ArticleList({entries, heading: Heading}: {entries: BlogEntry[]; heading: 'h2' | 'h3'}) {
+    return <ul className={styles.list} data-article-list>{entries.map(entry => <li key={entry.path}>
+        <p className={styles.fact}><strong>{entry.highlight.value}</strong> <span>{entry.highlight.label}</span></p>
+        <div>
+            <Heading><AppLinkAtom href={entry.path}>{entry.title}</AppLinkAtom></Heading>
+            <p>{entry.description}</p>
+            <p className={styles.meta}><PublishedAt date={entry.publishedAt}/></p>
+        </div>
+    </li>)}</ul>;
+}
+
 export function BlogIndexPage({entries, title}: {entries: BlogEntry[]; title: string}) {
     const {locale} = useLocale();
     const labels = blogMessages[locale];
@@ -24,12 +37,22 @@ export function BlogIndexPage({entries, title}: {entries: BlogEntry[]; title: st
             <Typography variant="h1" component="h1">{keepShortWords(locale, title)}</Typography>
             <p>{keepShortWords(locale, labels.intro)}</p>
         </header>
-        {entries.map(entry => <article className={styles.entry} key={entry.path}>
-            <h2><AppLinkAtom href={entry.path}>{entry.title}</AppLinkAtom></h2>
-            <p>{entry.description}</p>
-            <p className={styles.meta}><PublishedAt date={entry.publishedAt}/></p>
-        </article>)}
+        <ArticleList entries={entries} heading="h2"/>
         <ContactSection/>
+    </Container>;
+}
+
+/** Selected articles on the homepage, under the projects they come from. */
+export function BlogShowcase({entries}: {entries: BlogEntry[]}) {
+    const {locale} = useLocale();
+    const labels = blogMessages[locale];
+    return <Container component="section" className={styles.showcase} aria-labelledby="blog-showcase-title">
+        <header>
+            <Typography variant="h2" component="h2" id="blog-showcase-title">{labels.selected}</Typography>
+            <p>{keepShortWords(locale, labels.intro)}</p>
+        </header>
+        <ArticleList entries={entries} heading="h3"/>
+        <ActionLinkAtom href="/blog/">{labels.all}</ActionLinkAtom>
     </Container>;
 }
 
@@ -56,8 +79,8 @@ export function BlogArticlePage({article, title}: {article: BlogArticle; title: 
         </article>
         <footer className={styles.footer}>
             {article.projects.length > 0 && <div><p>{labels.project}</p><ul>{article.projects.map(link => <li key={link.path}><AppLinkAtom href={link.path}>{link.title}</AppLinkAtom></li>)}</ul></div>}
-            {article.next && <div><p>{labels.next}</p><p><AppLinkAtom href={article.next.path}>{article.next.title}</AppLinkAtom></p></div>}
-            <div><p><AppLinkAtom href="/blog/">{labels.all}</AppLinkAtom></p></div>
+            {article.services.length > 0 && <div><p>{labels.services}</p><ul>{article.services.map(link => <li key={link.path}><AppLinkAtom href={link.path}>{link.title}</AppLinkAtom></li>)}</ul></div>}
+            {article.next && <div><p>{labels.next}</p><ul><li><AppLinkAtom href={article.next.path}>{article.next.title}</AppLinkAtom></li><li><AppLinkAtom href="/blog/">{labels.all}</AppLinkAtom></li></ul></div>}
         </footer>
         <ContactSection/>
     </Container>;

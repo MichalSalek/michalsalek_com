@@ -56,6 +56,14 @@ async function derivative(id,variant,caption,locale){
  }
  cache.set(key,result);return result;
 }
+// The preview of an article is one large fact beside the title: it has to make sense in a feed, next to other posts.
+async function highlightShare(slug,locale,{value,label},title){
+ const lines=(text,limit)=>{const result=[];let line='';for(const word of text.split(' ')){if(line&&`${line} ${word}`.length>limit){result.push(line);line=word;}else line=line?`${line} ${word}`:word;}if(line)result.push(line);return result;};
+ const block=(items,x,y,size,step,fill,weight)=>items.map((item,index)=>`<text x="${x}" y="${y+index*step}" font-family="Arial,sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${escapeXml(item)}</text>`).join('');
+ const svg=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#fff"/><rect x="0" y="0" width="560" height="630" fill="#202522"/>${block([value],56,250,value.length>5?120:160,0,'#fff',700)}${block(lines(label,27),56,330,32,44,'#fff',400)}${block(lines(title,24),616,130,44,56,'#202522',700)}${block([site.owner],616,540,28,0,'#a13d25',700)}${block([`${new URL(site.origin).host}/blog`],616,580,24,0,'#59645d',400)}</svg>`);
+ const data=await sharp(svg).flatten({background:'#fff'}).jpeg({quality:94,chromaSubsampling:'4:4:4'}).toBuffer();
+ return {id:`blog-${slug}`,kind:'illustration',src:await save(`blog-${slug}-share-${locale}`,data,'jpg'),width:1200,height:630};
+}
 const manifest={};
 if(new Set(Object.values(heroMedia)).size!==Object.keys(heroMedia).length)throw Error('Service opening scenes must be distinct.');
 for(const page of routes.filter(path=>path.startsWith('/software/')))if(!heroMedia[page])throw Error(`Missing opening scene: ${page}`);
@@ -74,8 +82,8 @@ for(const locale of site.locales){manifest[locale]={};const pages=new Set([...Ob
  }
  const cover=portfolioProjects[0].cover;
  manifest[locale]['/portfolio/']={card:null,hero:null,share:{...await derivative(cover,'share',{locale,title:portfolioIndex[locale].title}),alt:portfolioIndex[locale].title},article:[]};
- for(const [path,asset,title] of [['/blog/',blogPosts[0].cover,blogIndex[locale].title],...blogPosts.map(post=>[blogPath(post),post.cover,post[locale].title])])
-  manifest[locale][path]={card:null,hero:null,share:{...await derivative(asset,'share',{locale,title,section:blogMessages[locale].name}),alt:title},article:[]};
+ manifest[locale]['/blog/']={card:null,hero:null,share:{...await highlightShare('blog',locale,{value:blogMessages[locale].name,label:blogMessages[locale].intro},blogIndex[locale].title),alt:blogIndex[locale].title},article:[]};
+ for(const post of blogPosts)manifest[locale][blogPath(post)]={card:null,hero:null,share:{...await highlightShare(post.slug,locale,post.highlight[locale],post[locale].title),alt:`${post[locale].title}. ${post.highlight[locale].value} ${post.highlight[locale].label}`},article:[]};
  // Screens shown inside articles; other figures are drawn from their data.
  for(const post of blogPosts){
   const figures=JSON.parse(await readFile(new URL(`../src/content/blog/figures/${post.slug}.json`,import.meta.url),'utf8'));const media={};

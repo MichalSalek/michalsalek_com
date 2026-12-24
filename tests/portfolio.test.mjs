@@ -154,4 +154,6 @@ test('Polish one-letter words stay with the next word', () => {
     assert.equal(keepShortWords('pl', 'Praca w domu i w biurze (z psem)'), 'Praca w\u00a0domu i\u00a0w\u00a0biurze (z\u00a0psem)');
     assert.equal(keepShortWords('pl', '1 000 000 tokenów, 29 400 i 2026 1234'), '1\u00a0000\u00a0000 tokenów, 29\u00a0400 i\u00a02026 1234');
     assert.equal(keepShortWords('en', 'I work in a studio'), 'I work in a studio');
+    assert.equal(keepShortWords('en', '12 ms, 24 December 2026, 5 months and 3 maybe'), '12\u00a0ms, 24\u00a0December 2026, 5 months and 3 maybe');
+    assert.equal(keepShortWords('pl', 'do 40 euro, 2 sztuki, 3 dniówki'), 'do 40\u00a0euro, 2\u00a0sztuki, 3 dniówki');
 });

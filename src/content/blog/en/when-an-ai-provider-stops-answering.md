@@ -1,5 +1,7 @@
 > **In short:** sooner or later a model provider refuses to answer, most often because a usage limit has run out. The rest of the application should keep working, and the customer should know when to try again. A second provider helps, but only if its model really copes with the same task.
 
+[[figure:numbers]]
+
 The first version of an AI feature usually looks like this: one model, one request and one access key for the provider’s service. It works until the provider refuses to answer, for example because a limit has been used up. Then the user sees an empty screen while the program keeps trying the same thing.
 
 ## What a used-up limit looks like
@@ -14,7 +16,11 @@ Retrying every second would have achieved nothing, and the provider itself said 
 
 These two refusals reveal how such a limit works. The first request was 1,843 tokens over the limit, the second 1,215. Divided by the waiting time, both give the same result: about 2.3 tokens per second. That is exactly 200,000 tokens spread evenly over a whole day.
 
-So the limit does not renew at midnight. It comes back gradually, about 139 tokens a minute. Once it is used up, a request of about 2,000 tokens fits once every fifteen minutes or so, and the full allowance returns only after a day without traffic. A “try again in a moment” message would be untrue in this situation.
+So the limit does not renew at midnight. It comes back gradually, about 139 tokens a minute.
+
+[[figure:waiting]]
+
+A “try again in a moment” message would be untrue in this situation.
 
 ## What the customer should see
 
@@ -24,19 +30,38 @@ When the model does not answer, the rest of the application can still work. It i
 - keep what the customer wrote,
 - leave the features that work without a model switched on.
 
-In the demo shop, when the limit is used up, you can still browse the catalogue and use the cart, while the chat shows a countdown and keeps the conversation. The countdown also survives a page refresh, so the customer does not send a question that would be refused anyway. Search results that the shop has already found stay on the screen, even if no limit was left for the model’s advice.
+This is how it looks in the demo shop:
+
+| Feature | What happens to it when the limit is used up |
+|---|---|
+| Browsing the catalogue | works |
+| Cart | works |
+| Ready-made questions in the chat, for example about garden furniture | work, because the program does the search |
+| A question in the customer’s own words | gets no answer for now, and the chat shows a countdown |
+| The conversation so far | stays on the screen |
+
+The countdown also survives a page refresh, and the retry button stays disabled until it ends. Search results that the shop has already found stay on the screen, even if no limit was left for the model’s advice.
 
 ## When one provider is enough
 
-If the AI feature is an extra that a few people use each day, one provider, a sensible time limit for the answer and a clear message are enough. A second provider means a second agreement, a second key and a second set of tests.
+If the AI feature is an extra that a few people use each day, one provider, a sensible time limit for the answer and a clear message are enough.
 
-Add a second provider when an interruption has a real cost because it stops a team’s work or customer service.
+| | One provider | Two providers |
+|---|---|---|
+| Agreements and access keys | one set | two sets |
+| Conversations to test | on one model | the same ones on both models |
+| What the customer sees during an outage | a message and the waiting time | an answer from the second model |
+| When it pays off | when AI is an extra | when an interruption stops a team’s work or customer service |
 
 ### The backup model that swapped the roles
 
 My demo once had a smaller backup model. Technically everything worked: when the main one refused in the middle of a conversation, the backup took over and added the product to the cart exactly once.
 
-Then, in an ordinary conversation in Polish, I asked “what can you help me with?”, and the backup model answered: “You can help me look for products”. It confused who was the customer and who was the shop. A few seconds earlier, the main model had not answered this question either and searched for products instead, but it did not confuse the roles.
+Then, in an ordinary conversation in Polish, both models got the same question a few seconds apart.
+
+[[figure:swapped-roles]]
+
+Neither answered well, but only the backup confused who was the customer and who was the shop.
 
 Since then the demo has had one model, and when the limit is used up, it shows a countdown. A backup model has to be tested on the same conversations as the main one. The fact that it answers does not mean that it can stand in.
 
@@ -48,7 +73,9 @@ The most common mistake is to treat every error the same way. A wrong key will s
 
 [[figure:decision]]
 
-If the first provider is down and the program finds that out again for each of 1,000 documents, waiting two minutes each time, the waiting alone takes more than a day. That is why a provider that is down drops off the list for the rest of the batch.
+A provider that is down drops off the list for the rest of the batch, because checking it again for every document would take a very long time.
+
+[[figure:dead-provider]]
 
 ### One error code, two meanings
 
@@ -60,6 +87,8 @@ const kind = /per[ _-]?minute|\b(?:tpm|rpm|itpm|otpm)\b/i.test(text) ? 'minute'
 ```
 
 If it finds none, it assumes the worse case and does not wait. Waiting a minute for a limit that takes a day to renew would be a waste of time.
+
+[[figure:same-code]]
 
 ## The order of providers, the budget and personal data
 
@@ -82,6 +111,8 @@ const chain = new LlmChain({
 });
 ```
 
+[[figure:fallback]]
+
 If the documents contain personal data, a company you have no suitable agreement with cannot be the backup provider. That is why the list can be narrowed for each task, for example to a model on your own server.
 
 With every result, the library reports which provider answered. Without that information it is easy to miss that the backup model has been handling everything for a week.
@@ -94,7 +125,11 @@ Such a counter is an approximation. It sees only the attempts for which the prov
 
 ### Tokens counted twice
 
-The first version of my library made a counting mistake of its own. Some providers report the total number of tokens and the number of output tokens, but not the number of input tokens. The program took the total as input and then added the output as well. With 1,000 tokens in total, of which 300 were output, the result was 1,300. The fix is a single subtraction, but without a test for such a provider the budget would run out too early and nobody would know why.
+The first version of my library made a counting mistake of its own. Some providers report the total number of tokens and the number of output tokens, but not the number of input tokens. The program took the total as input and then added the output as well.
+
+[[figure:counted-twice]]
+
+The fix is a single subtraction, but without a test for such a provider the budget would run out too early and nobody would know why.
 
 I describe how to estimate what the model will cost in the article on [what an AI assistant costs to run](/blog/how-much-an-ai-assistant-costs-to-run/).
 

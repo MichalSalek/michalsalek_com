@@ -1,59 +1,48 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile, readdir} from 'node:fs/promises';
-import {blogPath, blogPosts, blogRoutes, findBlogPost, postsForProject} from '../src/content/blog.mjs';
+import {blogPath, blogPosts, blogRoutes, findBlogPost, postsForProject, postsForService} from '../src/content/blog.mjs';
+import {postProblems, textProblems} from '../src/content/blog-rules.mjs';
 import {figureProblems, figureText, monthlyCost, renderFigure} from '../src/content/figures.mjs';
-import {articleSource, renderArticle} from '../src/content/markdown.mjs';
-import {portfolioProjects} from '../src/content/portfolio.mjs';
+import {renderArticle} from '../src/content/markdown.mjs';
 import {routes, site} from '../src/content/site.mjs';
-import {isContactTopic} from '../src/layers/application/contact-context.ts';
+import {contactTopics} from '../src/layers/application/contact-context.ts';
 
 const read = (locale, slug) => readFile(`src/content/blog/${locale}/${slug}.md`, 'utf8');
 const figuresOf = async slug => JSON.parse(await readFile(`src/content/blog/figures/${slug}.json`, 'utf8'));
-const day = /^\d{4}-\d{2}-\d{2}$/;
 
-test('every article has one record, both languages and a registered address', async () => {
+test('every article has one record, both languages, figures and a registered address', async () => {
     assert(blogPosts.length > 0);
     assert.deepEqual(blogRoutes, ['/blog/', ...blogPosts.map(blogPath)]);
     for (const route of blogRoutes) assert.equal(routes.filter(item => item === route).length, 1, route);
     for (const locale of site.locales) assert.deepEqual((await readdir(`src/content/blog/${locale}`)).sort(), blogPosts.map(post => `${post.slug}.md`).sort(), locale);
     assert.deepEqual((await readdir('src/content/blog/figures')).sort(), blogPosts.map(post => `${post.slug}.json`).sort(), 'one set of figures for each article');
-    const catalog = JSON.parse(await readFile('assets/library/catalog.json', 'utf8'));
-    for (const post of blogPosts) {
-        assert.match(post.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-        assert.equal(findBlogPost(blogPath(post)), post);
-        assert(day.test(post.publishedAt) && day.test(post.updatedAt) && post.updatedAt >= post.publishedAt, `${post.slug}: dates`);
-        assert(isContactTopic(post.contactTopic), `${post.slug}: ${post.contactTopic}`);
-        assert(catalog.some(asset => asset.id === post.cover), `${post.slug}: cover`);
-        for (const id of post.projects) assert(portfolioProjects.some(project => project.id === id), `${post.slug}: ${id}`);
-        for (const locale of site.locales) {
-            assert(post[locale].title.length <= 70, `${post.slug} ${locale}: title length`);
-            assert(post[locale].description.length >= 80 && post[locale].description.length <= 170, `${post.slug} ${locale}: description length ${post[locale].description.length}`);
-        }
-    }
-    for (const project of portfolioProjects) for (const post of postsForProject(project.id)) assert(post.projects.includes(project.id));
+    assert.equal(blogPosts.filter(post => post.featured).length, 3, 'the homepage lists three articles');
 });
 
-test('articles render with the same structure, code and links in both languages', async () => {
+test('published articles follow the rules of the blog', async () => {
     for (const post of blogPosts) {
-        const [pl, en] = await Promise.all(site.locales.map(locale => read(locale, post.slug)).reverse());
-        const figures = await figuresOf(post.slug);
-        const rendered = {pl: renderArticle('pl', pl, figures), en: renderArticle('en', en, figures)};
-        assert.deepEqual(figureProblems(figures, {pl, en}), [], post.slug);
-        assert(Object.keys(figures).length >= 2, `${post.slug}: at least two figures that explain something`);
-        assert.equal(rendered.pl.headings.length, rendered.en.headings.length, `${post.slug}: sections`);
-        assert(rendered.pl.headings.length >= 3, `${post.slug}: at least three sections`);
-        const code = source => [...source.matchAll(/```(?!text)[a-z]+\n([\s\S]*?)```/g)].map(match => match[1]);
-        assert.deepEqual(code(pl), code(en), `${post.slug}: the same code`);
-        const links = source => [...source.matchAll(/\]\(([^)]+)\)/g)].map(match => match[1]).sort();
-        assert.deepEqual(links(pl), links(en), `${post.slug}: the same links`);
-        for (const [locale, source] of [['pl', pl], ['en', en]]) {
-            assert.doesNotMatch(source.replace(/```[\s\S]*?```/g, ''), /[—–·]/, `${post.slug} ${locale}: dashes`);
-            const mirror = articleSource(locale, source, site.origin, figures);
-            assert(mirror.includes(site.origin) || !source.includes('](/'), `${post.slug} ${locale}: absolute links`);
-            assert.doesNotMatch(mirror, /^\[\[figure:/m, `${post.slug} ${locale}: figures as text`);
-        }
+        assert.equal(findBlogPost(blogPath(post)), post);
+        assert.deepEqual(postProblems(post, Object.keys(contactTopics)), [], post.slug);
+        const [pl, en] = await Promise.all(['pl', 'en'].map(locale => read(locale, post.slug)));
+        assert.deepEqual(textProblems({pl, en}, await figuresOf(post.slug), post.preview), [], post.slug);
+        for (const id of post.projects) assert(postsForProject(id).includes(post));
+        for (const path of post.services) assert(postsForService(path).length <= 3);
     }
+});
+
+test('the rules name what an author got wrong', async () => {
+    const [post] = blogPosts, topics = Object.keys(contactTopics);
+    const broken = {...post, slug: 'A_b', updatedAt: '2020-01-01', cover: 'x', featured: 'yes', contactTopic: 'x', projects: ['x'], services: ['/blog/'], preview: 1, highlight: {pl: {value: '123456789', label: ''}, en: post.highlight.en}, pl: {title: '', description: 'x — y'}};
+    assert.deepEqual(postProblems(broken, topics).map(problem => problem.split(':')[0]), ['slug', 'dates', 'unknown fields', 'featured', 'contactTopic', 'projects', 'services', 'preview', 'pl title', 'pl description', 'pl highlight value', 'pl highlight label', 'pl']);
+    const names = ['one', 'two', 'three', 'four', 'five'], table = '| a | b |\n|---|---|\n| c | d |';
+    const figures = Object.fromEntries(names.map((name, index) => [name, index === 0 ? {type: 'numbers', title: 'x', items: []} : {type: 'tokens', title: 'x', sentences: []}]));
+    const text = `> Krótko.\n\n[[figure:one]]\n\n## A\n\n[[figure:two]]\n\n${table}\n\n## B\n\n[[figure:three]]\n\n${table}\n\n[[figure:four]]\n\n## C\n\n${table}\n\n[[figure:five]]\n\n[x](/contact/)`;
+    assert.deepEqual(textProblems({pl: text, en: text}, figures, 'two'), []);
+    assert.deepEqual(textProblems({pl: text.slice(2), en: `${text.replace('[x](/contact/)', 'y – z')}\n\n## D`}, figures), ['en: dash or middle dot', 'pl: the short answer at the start is missing', 'both languages need the same number of sections', 'both languages need the same links']);
+    const dry = `${text.replace(`${table}\n\n`, '')}\n\n${'słowo '.repeat(201)}`;
+    assert.deepEqual(textProblems({pl: dry, en: text}, figures, 'one'), ['preview: one is not a drawn figure of the article', 'pl: at least eight figures and tables together', 'pl: 202 words without a figure, a table or code, from “[x](/contact/) słowo słowo słowo słowo słowo”', 'both languages need the same number of tables']);
+    assert(textProblems({pl: text, en: text}, {...figures, one: figures.two}).includes('pl: key numbers belong right after the short answer'));
 });
 
 test('the renderer localizes links, protects code and refuses unsafe or unsupported Markdown', () => {

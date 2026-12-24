@@ -11,7 +11,8 @@ const labels = {
 };
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const pick = (locale, value) => (value !== null && typeof value === 'object' ? value[locale] : value) ?? '';
-const say = (locale, value) => escape(keepShortWords(locale, String(pick(locale, value))));
+// The word joiner keeps “e-mail” on one line in narrow boxes.
+const say = (locale, value) => escape(keepShortWords(locale, String(pick(locale, value))).replace(/\b(e-)(?=mail)/gi, '$1\u2060'));
 const tone = value => (value ? ` data-tone="${escape(value)}"` : '');
 const percent = (value, max) => `${Math.round((value / max) * 1000) / 10}%`;
 
@@ -21,6 +22,42 @@ export const monthlyCost = ({conversations, messages, calls, inputTokens, output
 export const money = (locale, value) => `${new Intl.NumberFormat(locale === 'pl' ? 'pl-PL' : 'en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always'}).format(value)} USD`;
 
 const types = {
+    // The numbers that sum up an article, right after its short answer.
+    numbers: {
+        html: (locale, figure) => `<ul class="fig-numbers">${figure.items.map(item => `<li><strong>${say(locale, item.value)}</strong> <span>${say(locale, item.label)}</span></li>`).join('')}</ul>`,
+        text: (locale, figure) => figure.items.map(item => `- ${pick(locale, item.value)} ${pick(locale, item.label)}`),
+    },
+    // Variants of one process side by side: the steps of each, where it breaks and how it ends.
+    sequences: {
+        html: (locale, figure) => `<ul class="fig-groups">${figure.rows.map(row => `<li>${row.label ? `<p class="fig-heading">${say(locale, row.label)}</p>` : ''}<ol class="fig-steps">${row.steps.map(step => `<li${tone(step.tone)}>${say(locale, step.text)}</li>`).join('')}</ol>${row.result ? `<p class="fig-result"${tone(row.tone)}>${say(locale, row.result)}</p>` : ''}</li>`).join('')}</ul>`,
+        text: (locale, figure) => figure.rows.map(row => `- ${row.label ? `${pick(locale, row.label)}: ` : ''}${row.steps.map((step, index) => `(${index + 1}) ${pick(locale, step.text)}`).join(', ')}${row.result ? `. ${pick(locale, row.result)}` : ''}`),
+    },
+    // What a whole consists of. Bars share one scale, so their lengths can be compared too.
+    stack: {
+        html: (locale, figure) => {
+            const total = row => row.parts.reduce((sum, part) => sum + part.value, 0), max = Math.max(...figure.rows.map(total));
+            return `<ul class="fig-groups">${figure.rows.map(row => `<li>${row.label ? `<p class="fig-heading">${say(locale, row.label)}</p>` : ''}<p class="fig-stack" aria-hidden="true">${row.parts.map(part => `<span${tone(part.tone)} style="width:${percent(part.value, max)}"></span>`).join('')}</p><ul class="fig-parts">${row.parts.map(part => `<li${tone(part.tone)}><span>${say(locale, part.label)}</span> <b>${say(locale, part.text)}</b></li>`).join('')}</ul></li>`).join('')}</ul>`;
+        },
+        text: (locale, figure) => figure.rows.flatMap(row => [...(row.label ? [`${pick(locale, row.label)}:`, ''] : []), ...row.parts.map(part => `- ${pick(locale, part.label)}: ${pick(locale, part.text)}`), '']),
+    },
+    // When things happen and how long they last, on one axis.
+    intervals: {
+        html: (locale, figure) => `<ul class="fig-groups">${figure.groups.map(group => {
+            const max = group.max ?? figure.max, ticks = group.ticks ?? figure.ticks;
+            return `<li>${group.label ? `<p class="fig-heading">${say(locale, group.label)}</p>` : ''}<ul class="fig-intervals">${group.rows.map(row => `<li><span class="fig-label">${say(locale, row.label)}</span><span class="fig-line" aria-hidden="true">${row.spans.map(span => `<span${tone(span.tone)} style="left:${percent(span.from, max)};width:${percent(span.to - span.from, max)}"></span>`).join('')}</span><span class="fig-value">${say(locale, row.text)}</span></li>`).join('')}</ul><p class="fig-ticks" aria-hidden="true"><span>${ticks.map(tick => `<span style="left:${percent(tick.at, max)}">${say(locale, tick.text)}</span>`).join('')}</span></p></li>`;
+        }).join('')}</ul>`,
+        text: (locale, figure) => figure.groups.flatMap(group => [...(group.label ? [`${pick(locale, group.label)}:`, ''] : []), ...group.rows.map(row => `- ${pick(locale, row.label)}: ${pick(locale, row.text)}`), '']),
+    },
+    // One database row at consecutive moments; `changed` lists the cells that differ from the moment before, `note` explains the row.
+    records: {
+        html: (locale, figure) => `<div class="table-scroll" tabindex="0"><table class="fig-records" data-stacks><thead><tr><th scope="col">${say(locale, figure.moment)}</th>${figure.columns.map(column => `<th scope="col"><code>${say(locale, column)}</code></th>`).join('')}${figure.note ? `<th scope="col">${say(locale, figure.note)}</th>` : ''}</tr></thead><tbody>${figure.rows.map(row => `<tr><th scope="row">${say(locale, row.label)}</th>${row.cells.map((cell, index) => `<td${row.changed?.includes(index) ? ' data-changed' : ''} data-column="${say(locale, figure.columns[index])}"><code>${say(locale, cell)}</code></td>`).join('')}${row.note ? `<td data-column="${say(locale, figure.note)}">${say(locale, row.note)}</td>` : ''}</tr>`).join('')}</tbody></table></div>`,
+        text: (locale, figure) => [[figure.moment, ...figure.columns, ...(figure.note ? [figure.note] : [])], ...figure.rows.map(row => [row.label, ...row.cells, ...(row.note ? [row.note] : [])])].flatMap((cells, index) => [`| ${cells.map(cell => pick(locale, cell)).join(' | ')} |`, ...(index === 0 ? [`|${'---|'.repeat(cells.length)}`] : [])]),
+    },
+    // A quoted conversation; `side` 1 is the assistant.
+    dialog: {
+        html: (locale, figure) => `<ol class="fig-dialog">${figure.messages.map(item => `<li data-side="${item.side}"${tone(item.tone)}><b>${say(locale, item.who)}</b><p>${say(locale, item.text)}</p></li>`).join('')}</ol>`,
+        text: (locale, figure) => figure.messages.map(item => `- ${pick(locale, item.who)}: ${pick(locale, item.text)}`),
+    },
     // Horizontal bars, grouped when several measures share one figure. Every group has its own scale.
     bars: {
         html: (locale, figure) => `<ul class="fig-groups">${figure.groups.map(group => {

@@ -5,6 +5,7 @@ import { JSDOM } from 'jsdom';
 import sharp from 'sharp';
 import { blogIndex, blogPath, blogPosts, findBlogPost } from '../src/content/blog.mjs';
 import { articleSource } from '../src/content/markdown.mjs';
+import {figureText} from '../src/content/figures.mjs';
 import { findPortfolioProject } from '../src/content/portfolio.mjs';
 import { site, routes, localePath, pageUrl } from '../src/content/site.mjs';
 
@@ -40,7 +41,7 @@ for (const locale of site.locales) {
         const post = findBlogPost(path);
         // An article keeps its own Markdown, with code blocks and tables; other pages are read from the exported HTML.
         if (post) lines.push(`Author: ${site.owner}`, `Published: ${post.publishedAt}`, `Updated: ${post.updatedAt}`, '', post[locale].description, '', articleSource(locale, await readFile(`src/content/blog/${locale}/${post.slug}.md`, 'utf8'), site.origin, JSON.parse(await readFile(`src/content/blog/figures/${post.slug}.json`, 'utf8'))), '');
-        else for (const element of document.querySelectorAll('main h2, main h3, main p, main li, main dt, main dd, main figcaption, main [data-context-diagram], main figure[data-asset-kind="screenshot"] img')) {
+        else for (const element of document.querySelectorAll('main h2, main h3, main p, main li, main dt, main dd, main figcaption, main [data-context-diagram], main [data-article-figure], main figure[data-asset-kind="screenshot"] img')) {
             const diagram = element.closest('[data-context-diagram]');
             if (diagram) {
                 if (diagram !== element) continue;
@@ -52,6 +53,13 @@ for (const locale of site.locales) {
                 const exception = diagram.querySelector('[data-diagram-exception]');
                 if (exception) lines.push('', `**${text(exception.querySelector('strong'))}**: ${text(exception.querySelector('p'))}`);
                 lines.push('');
+                continue;
+            }
+            const borrowed = element.closest('[data-article-figure]');
+            if (borrowed) {
+                if (borrowed !== element) continue;
+                const [slug, id] = borrowed.dataset.articleFigure.split('/');
+                lines.push(figureText(locale, JSON.parse(await readFile(`src/content/blog/figures/${slug}.json`, 'utf8'))[id]), '');
                 continue;
             }
             const tag = element.localName;

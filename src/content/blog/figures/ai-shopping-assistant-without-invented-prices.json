@@ -24,7 +24,7 @@
         "lane": 0,
         "text": {
           "pl": "Wybiera wyszukiwanie: kawa, najwyżej 40 euro",
-          "en": "Chooses a search: coffee, at most 40 euros"
+          "en": "Chooses a search: coffee, up to €40"
         }
       },
       {
@@ -37,7 +37,7 @@
       {
         "lane": 1,
         "text": {
-          "pl": "Odrzuca droższe produkty, a resztę układa według podobieństwa",
+          "pl": "Odrzuca droższe i układa resztę według podobieństwa",
           "en": "Drops dearer products and ranks the rest by similarity"
         }
       },
@@ -73,8 +73,8 @@
       "en": "The same question in the live demo"
     },
     "caption": {
-      "pl": "Kartę produktu i cenę wstawił sklep, nie model.",
-      "en": "The product card and the price come from the shop, not from the model."
+      "pl": "Kartę produktu i cenę wstawił kod sklepu.",
+      "en": "The product card and the price were filled in by the shop’s code."
     }
   },
   "similarity": {
@@ -84,8 +84,8 @@
       "en": "Products closest to “something for morning coffee”"
     },
     "caption": {
-      "pl": "Im wyższa liczba, tym bliższe znaczenie. Pomiar obejmuje produkty z katalogu demo do 40 euro.",
-      "en": "The higher the number, the closer the meaning. Measured for products up to 40 euros in the demo catalogue."
+      "pl": "Im wyższa liczba, tym bliższe znaczenie. Wykres pokazuje produkty za najwyżej 40 euro, a model przekazuje wyszukiwarce zapytanie po angielsku.",
+      "en": "The higher the number, the closer the meaning. The chart shows products up to €40."
     },
     "groups": [
       {
@@ -168,6 +168,199 @@
               "pl": "0,34",
               "en": "0.34"
             }
+          }
+        ]
+      }
+    ]
+  },
+  "numbers": {
+    "type": "numbers",
+    "title": {
+      "pl": "W liczbach",
+      "en": "In numbers"
+    },
+    "items": [
+      {
+        "value": {
+          "pl": "6 z 86",
+          "en": "6 of 86"
+        },
+        "label": {
+          "pl": "produktów pasuje do pytania o coś do kawy, do 40 euro",
+          "en": "products match a coffee request with a €40 limit"
+        }
+      },
+      {
+        "value": "0",
+        "label": {
+          "pl": "cen wpisanych przez model w wynikach wyszukiwania",
+          "en": "prices in the search results are typed by the model"
+        }
+      },
+      {
+        "value": "400",
+        "label": {
+          "pl": "znaków może mieć najdłuższa rada modelu",
+          "en": "characters is the longest advice the model may give"
+        }
+      },
+      {
+        "value": "3",
+        "label": {
+          "pl": "błędy z rozmów z prawdziwym modelem opisuję niżej",
+          "en": "mistakes made by a real model are described below"
+        }
+      }
+    ]
+  },
+  "placeholders": {
+    "type": "sequences",
+    "title": {
+      "pl": "Co dzieje się ze znacznikiem",
+      "en": "What happens to a placeholder"
+    },
+    "rows": [
+      {
+        "label": {
+          "pl": "Produkt jest w wynikach",
+          "en": "The product is in the results"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "Model pisze: „Karafka kosztuje [[price:carafe]]”",
+              "en": "The model writes: “The carafe costs [[price:carafe]]”"
+            }
+          },
+          {
+            "text": {
+              "pl": "Karafka jest w wynikach, kod wstawia cenę z katalogu",
+              "en": "The code finds the carafe in the results and reads its price from the catalogue"
+            }
+          },
+          {
+            "text": {
+              "pl": "Klient widzi: „Karafka kosztuje 19.00 EUR”",
+              "en": "The customer sees: “The carafe costs 19.00 EUR”"
+            },
+            "tone": "done"
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Produktu nie ma w wynikach",
+          "en": "The product is not in the results"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "Model pisze: „Polecam [[name:thermos]]”",
+              "en": "The model writes: “I recommend [[name:thermos]]”"
+            }
+          },
+          {
+            "text": {
+              "pl": "Tego produktu nie ma w wynikach",
+              "en": "The code finds no such product in the results"
+            },
+            "tone": "stop"
+          },
+          {
+            "text": {
+              "pl": "Aplikacja odrzuca odpowiedź",
+              "en": "The application rejects the answer"
+            },
+            "tone": "stop"
+          }
+        ]
+      }
+    ]
+  },
+  "funnel": {
+    "type": "bars",
+    "title": {
+      "pl": "Od całego katalogu do sześciu wyników",
+      "en": "From the whole catalogue to six results"
+    },
+    "caption": {
+      "pl": "Ile produktów zostaje po każdym warunku z pytania „coś do porannej kawy, do 40 euro”.",
+      "en": "Products left after each filter for “something for my morning coffee, up to €40”."
+    },
+    "groups": [
+      {
+        "bars": [
+          {
+            "label": {
+              "pl": "Cały katalog",
+              "en": "Whole catalogue"
+            },
+            "value": 86,
+            "text": "86"
+          },
+          {
+            "label": {
+              "pl": "Do 40 euro",
+              "en": "Up to €40"
+            },
+            "value": 65,
+            "text": "65"
+          },
+          {
+            "label": {
+              "pl": "Dość podobne do pytania",
+              "en": "Similar enough to the question"
+            },
+            "value": 13,
+            "text": "13"
+          },
+          {
+            "label": {
+              "pl": "Z grupy „kawa”",
+              "en": "In the “coffee” group"
+            },
+            "value": 6,
+            "text": "6",
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  "repeated-order": {
+    "type": "sequences",
+    "title": {
+      "pl": "Ta sama wiadomość przychodzi dwa razy",
+      "en": "The same message arrives twice"
+    },
+    "rows": [
+      {
+        "steps": [
+          {
+            "text": {
+              "pl": "Klient pisze: „Dodaj dwie karafki”",
+              "en": "The customer writes: “Add two carafes”"
+            }
+          },
+          {
+            "text": {
+              "pl": "Koszyk ma 2 sztuki, a numer polecenia jest zapisany",
+              "en": "The cart holds 2 items and the instruction’s number"
+            }
+          },
+          {
+            "text": {
+              "pl": "Połączenie się zrywa, wiadomość wraca",
+              "en": "The connection drops and the message comes back"
+            },
+            "tone": "stop"
+          },
+          {
+            "text": {
+              "pl": "Numer jest znany, w koszyku nadal są 2 sztuki",
+              "en": "Number recognised, still 2 items"
+            },
+            "tone": "done"
           }
         ]
       }

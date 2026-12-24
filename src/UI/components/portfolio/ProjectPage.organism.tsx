@@ -6,6 +6,7 @@ import {keepShortWords} from '@/src/content/typography.mjs';
 import {useLocale} from '@/src/i18n/context';
 import {contactHref} from '@/src/layers/application/contact-context';
 import {AppLinkAtom} from '../AppLink.atom';
+import {ArticleFigureAtom} from '../blog/ArticleFigure.atom';
 import {ContactSection} from '../ContactSection.organism';
 import {ProjectArtwork, ProjectLinks, Technologies} from './ProjectParts.molecule';
 import styles from './portfolio.module.css';
@@ -37,6 +38,7 @@ export function ProjectPage({project, title}: {project: ProjectPageContent; titl
                     {project.decisions.map(decision => <div className={styles.decision} key={decision.title}>
                         <h3>{decision.title}</h3>
                         <p>{decision.text}</p>
+                        {decision.figure && <ArticleFigureAtom figure={decision.figure}/>}
                         {decision.code.length > 0 && <ul className={styles.code} aria-label={labels.sources}>{decision.code.map(file => <li key={file.href}><a href={file.href}>{file.label}</a></li>)}</ul>}
                     </div>)}
                 </section>

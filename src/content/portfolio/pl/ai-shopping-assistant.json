@@ -5,6 +5,7 @@
     {
       "title": "Ceny wstawia i liczy aplikacja",
       "text": "Zanim funkcja się uruchomi, aplikacja sprawdza schematem Zod argumenty podane przez model. W odpowiedzi model wpisuje znaczniki, a aplikacja wstawia w ich miejsce ceny, sumy i różnice wyliczone z katalogu. Podstawowe testy agenta używają przygotowanych odpowiedzi modelu, więc nie wymagają płatnych wywołań.",
+      "figure": "ai-shopping-assistant-without-invented-prices/placeholders",
       "code": [
         "src/application/chat/native-tools.ts",
         "src/application/chat/presentation-validation.ts",
@@ -14,6 +15,7 @@
     {
       "title": "Ponowienie wiadomości nie dodaje produktu drugi raz",
       "text": "O tym, czy wiadomość jest poleceniem dodania do koszyka, decydują stałe reguły w kodzie, a nie model. Każde dodanie produktu zlecone w rozmowie ma identyfikator zapisywany razem z koszykiem. Ponowienie tej samej wiadomości po błędzie albo odświeżenie strony nie dodaje więc produktu drugi raz.",
+      "figure": "ai-shopping-assistant-without-invented-prices/repeated-order",
       "code": [
         "src/application/chat/cart-authorization.ts",
         "src/domain/cart/cart.ts",
@@ -23,6 +25,7 @@
     {
       "title": "Najpierw twarde filtry, potem podobieństwo",
       "text": "Prośba „coś do porannej kawy, do 40 euro” zawiera opis potrzeby i konkretny warunek. Aplikacja zamienia podane warunki, takie jak cena, kategoria i dostępność, na filtr zapytania. LanceDB układa według podobieństwa wektorów tylko produkty, które go spełniają. Zbyt słabe dopasowania są odrzucane.",
+      "figure": "ai-shopping-assistant-without-invented-prices/funnel",
       "code": [
         "src/infrastructure/catalog/lance-product-repository.ts",
         "tests/catalog.test.ts"
