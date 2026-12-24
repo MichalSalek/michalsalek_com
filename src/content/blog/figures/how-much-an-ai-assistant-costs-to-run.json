@@ -188,8 +188,8 @@
       },
       {
         "value": {
-          "pl": "0,6%",
-          "en": "0.6%"
+          "pl": "0,8%",
+          "en": "0.8%"
         },
         "label": {
           "pl": "zapytania to słowa klienta, resztę dokłada aplikacja",
@@ -219,8 +219,8 @@
       "en": "What one request to the model consists of"
     },
     "caption": {
-      "pl": "Pierwsze zapytanie w rozmowie z moim demo ma według dostawcy około 2700 tokenów. Podział policzyłem w o200k, narzędziu używanym w modelach OpenAI.",
-      "en": "The first request in a conversation with my demo has about 2,700 tokens according to the provider. I worked out the split with o200k, a tool used in OpenAI models."
+      "pl": "Pierwsze zapytanie w rozmowie z moim demo ma według dostawcy około 2030 tokenów. Podział policzyłem w o200k, narzędziu używanym w modelach OpenAI.",
+      "en": "The first request in a conversation with my demo has about 2,030 tokens according to the provider. I worked out the split with o200k, a tool used in OpenAI models."
     },
     "rows": [
       {
@@ -230,10 +230,10 @@
               "pl": "Opis ośmiu funkcji sklepu",
               "en": "Description of eight shop functions"
             },
-            "value": 1420,
+            "value": 1290,
             "text": {
-              "pl": "około 1420",
-              "en": "about 1,420"
+              "pl": "około 1290",
+              "en": "about 1,290"
             }
           },
           {
@@ -241,10 +241,10 @@
               "pl": "Instrukcja dla modelu",
               "en": "Instructions for the model"
             },
-            "value": 1200,
+            "value": 660,
             "text": {
-              "pl": "około 1200",
-              "en": "about 1,200"
+              "pl": "około 660",
+              "en": "about 660"
             },
             "tone": "muted"
           },

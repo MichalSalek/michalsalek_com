@@ -1,9 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { routes, standardRoutes, localePath, pageUrl, pageHref, site } from '../src/content/site.mjs';
 import {getPageMetadata} from '../src/content/page-metadata.mjs';
-import {changedPages, indexNowKey} from '../scripts/index-now.mjs';
 
 test('language counterparts have distinct, stable URLs', () => {
     for (const path of routes) {
@@ -36,11 +35,8 @@ test('every locale covers the same pages and interface messages', async () => {
     }
 });
 
-test('search engines hear only about new pages and pages with another text', async () => {
-    const page = (path, text) => `# Title\n\nHTML: https://example.com${path}\n\n${text}`;
-    const before = {'a.md': page('/a/', 'one'), 'b.md': page('/b/', 'same'), 'gone.md': page('/gone/', 'x')};
-    assert.deepEqual(changedPages(before, {'a.md': page('/a/', 'two'), 'b.md': page('/b/', 'same'), 'new.md': page('/new/', 'x')}), ['https://example.com/a/', 'https://example.com/new/']);
-    assert.deepEqual(changedPages(before, before), []);
-    assert.throws(() => changedPages({}, {'c.md': 'no address'}), /No page address/);
-    assert.equal(await readFile(`public/${indexNowKey}.txt`, 'utf8'), indexNowKey);
+test('the IndexNow key file holds the key it is named after', async () => {
+    const names = (await readdir('public')).filter(name => /^[a-f0-9]{32}\.txt$/.test(name));
+    assert.equal(names.length, 1);
+    assert.equal(await readFile(`public/${names[0]}`, 'utf8'), names[0].slice(0, -4));
 });

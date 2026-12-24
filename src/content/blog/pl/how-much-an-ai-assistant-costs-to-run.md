@@ -12,6 +12,8 @@ Do wejścia wlicza się dużo więcej niż pytanie klienta.
 
 [[figure:request]]
 
+Wcześniej instrukcja miała około 1200 tokenów i powtarzała te same zasady w kilku miejscach. Po skróceniu pierwsze zapytanie zmalało o jedną czwartą, z 2700 do 2030 tokenów. Taką instrukcję warto co jakiś czas przeczytać od początku, bo po każdej poprawce coś się do niej dopisuje, a płaci się za nią przy każdym zapytaniu.
+
 Z każdą wiadomością dochodzą jeszcze znalezione produkty lub dokumenty i wcześniejsza część rozmowy. Podczas testu mojego [demo sklepu z asystentem](/portfolio/ai-shopping-assistant/) z prawdziwym modelem jedno zapytanie do modelu zużyło 1974 tokeny wejściowe i wyjściowe liczone po pełnej cenie. Powtarzająca się część zapytania bywa tańsza, o czym piszę niżej.
 
 ### Po polsku płaci się więcej

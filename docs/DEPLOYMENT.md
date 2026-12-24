@@ -38,10 +38,9 @@ canonical URLs and an uncached release marker are checked. A cache must not hide
 an outdated release. A 502, 503 or 504 is retried twice with a warning in the log, because one
 gateway error is not evidence about the release; a repeated one stops it.
 
-Before publication `scripts/index-now.mjs` remembers the Markdown mirrors of the live pages. After a
-verified release it compares them with the new ones and reports new pages and pages with another text to
-IndexNow, which passes them to Bing and other search engines. A refusal only prints a warning. The key is public by design: the same value has to be
-in `public/<key>.txt`.
+`AFTER_DEPLOY_COMMAND` in `.deploy.env` names an optional command that runs after a verified release; its
+failure only prints a warning. Here it tells search engines which pages changed. IndexNow requires the public
+file `public/<key>.txt`, which contains the same key as its name.
 
 Old releases are retained deliberately. Remove obsolete ones only after checking
 that neither `public_html` nor `previous` points to them. The original legacy

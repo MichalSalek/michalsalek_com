@@ -12,6 +12,8 @@ The input contains far more than the customer’s question.
 
 [[figure:request]]
 
+The instructions used to have about 1,200 tokens and repeated the same rules in several places. After I shortened them, the first request became a quarter smaller, down from 2,700 tokens to 2,030. It is worth rereading such instructions from the beginning now and then: every fix adds something to them, and you pay for them with every request.
+
 Each message also adds the products or documents found and the earlier part of the conversation. In a test of the assistant in my [demo shop](/portfolio/ai-shopping-assistant/), using a real model, one request to the model used 1,974 input and output tokens charged at the full price. The repeated part of a request can be cheaper, as I describe below.
 
 ### Some languages cost more
