@@ -187,6 +187,11 @@ export const openSourceProjects = [
         en: 'Switches the language model provider after a failure and keeps to a budget.',
     },
     {
+        name: 'markdown-docs-mcp', href: 'https://github.com/MichalSalek/markdown-docs-mcp',
+        pl: 'Agent kodujący pyta dokumentację projektu i zużywa o jedną trzecią mniej tokenów.',
+        en: 'A coding agent asks the project documentation and uses a third fewer tokens.',
+    },
+    {
         name: 'prisma-dto-gen', href: 'https://github.com/MichalSalek/prisma-dto-gen',
         pl: 'Typy TypeScript ze schematu Prisma.',
         en: 'TypeScript types from a Prisma schema.',
