@@ -5,6 +5,7 @@ import { JSDOM } from 'jsdom';
 import sharp from 'sharp';
 import { blogIndex, blogPath, blogPosts, findBlogPost } from '../src/content/blog.mjs';
 import { articleSource } from '../src/content/markdown.mjs';
+import {figureBySource} from '../src/content/figure-sources.mjs';
 import {figureText} from '../src/content/figures.mjs';
 import { findPortfolioProject } from '../src/content/portfolio.mjs';
 import { site, routes, localePath, pageUrl } from '../src/content/site.mjs';
@@ -58,8 +59,7 @@ for (const locale of site.locales) {
             const borrowed = element.closest('[data-article-figure]');
             if (borrowed) {
                 if (borrowed !== element) continue;
-                const [slug, id] = borrowed.dataset.articleFigure.split('/');
-                lines.push(figureText(locale, JSON.parse(await readFile(`src/content/blog/figures/${slug}.json`, 'utf8'))[id]), '');
+                lines.push(figureText(locale, await figureBySource(borrowed.dataset.articleFigure)), '');
                 continue;
             }
             const tag = element.localName;

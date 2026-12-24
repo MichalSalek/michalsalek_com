@@ -19,11 +19,7 @@ export const serviceEditorialPlans = {
     '/software/integrations/': {
         opening: 'panorama', cover: 'opening', toc: 'rail', reference: 'inline', chapters: [
             {id: 'connection', title: text('Połączenie używanych narzędzi', 'Connecting the tools in use'), layout: 'prose', take: [{section: 0, paragraphs: 'all'}]},
-            {id: 'matching', title: text('Jak powiązać dwa wpisy', 'How two records are matched'), layout: 'ledger', take: [{section: 1, paragraphs: [0, 1]}], exhibitPosition: 'aside', exhibit: figure(['document', 'task', 'link'], 'records', 'Zamówienie i zlecenie realizacji', 'Order and fulfilment job', 'Przykład pokazuje identyfikatory potrzebne do porównania wpisów.', 'The example shows the identifiers needed to compare records.', [
-                item('Zamówienie', 'Order', 'Numer zamówienia identyfikuje sprawę w sklepie.', 'The order number identifies the case in the shop.'),
-                item('Zlecenie', 'Fulfilment job', 'Zlecenie dotyczy tego samego numeru zamówienia.', 'The job refers to the same order number.'),
-                item('Powiązanie', 'Link', 'Zwrócony numer zlecenia zostaje zapisany przy zamówieniu.', 'The returned job number is saved against the order.'),
-            ])},
+            {id: 'matching', title: text('Jak powiązać dwa wpisy', 'How two records are matched'), layout: 'ledger', take: [{section: 1, paragraphs: [0, 1]}]},
             {id: 'recovery', title: text('Powtórzenia, błędy i uprawnienia', 'Retries, errors and permissions'), layout: 'decisions', take: [{section: 1, paragraphs: [2, 3]}, {section: 2, paragraphs: [0]}]},
             {id: 'operation', title: text('Utrzymanie połączenia', 'Keeping the connection running'), layout: 'aside', take: [{section: 2, paragraphs: [1, 2, 3]}]},
         ],
@@ -33,7 +29,7 @@ export const serviceEditorialPlans = {
             {id: 'pause', title: text('Proces może czekać na decyzję', 'A workflow can wait for a decision'), layout: 'decisions', take: [{section: 1, paragraphs: [0, 1]}], exhibitPosition: 'before', exhibit: sequenceFigure(['form', 'clock', 'branch'], 'states', 'Zgłoszenie wymagające zgody', 'A request requiring approval', 'Przykładowy proces wznawia pracę po uzgodnionej decyzji.', 'This example workflow continues after the agreed decision.', [
                 item('Zgłoszenie', 'Request', 'Formularz uruchamia sprawdzenie danych i utworzenie zadania.', 'The form starts a data check and creates a task.'),
                 item('Oczekiwanie', 'Waiting', 'Proces zatrzymuje się do decyzji osoby uprawnionej.', 'The workflow pauses for a decision by an authorised person.'),
-                item('Dalszy krok', 'Next step', 'Decyzja uruchamia uzgodnione działanie; brak odpowiedzi może wywołać przypomnienie.', 'The decision starts the agreed action; no response can trigger a reminder.'),
+                item('Dalszy krok', 'Next step', 'Decyzja uruchamia uzgodnione działanie; brak odpowiedzi może wywołać przypomnienie.', 'The decision starts the agreed action; if nobody replies, a reminder can follow.'),
             ])},
             {id: 'workflow', title: text('Od zadania do reguły', 'From task to rule'), layout: 'sequence', take: [{section: 0, paragraphs: 'all'}]},
             {id: 'exceptions', title: text('Zatrzymanie i wznowienie', 'Stopping and resuming'), layout: 'aside', take: [{section: 1, paragraphs: [2, 3]}, {section: 2, paragraphs: [0]}]},
@@ -42,11 +38,7 @@ export const serviceEditorialPlans = {
     },
     '/software/reporting/': {
         opening: 'essay', cover: 'question', toc: 'inline', reference: 'glossary', chapters: [
-            {id: 'question', title: text('Raport odpowiada na pytanie', 'A report answers a question'), layout: 'feature', take: [{section: 0, paragraphs: 'all'}], exhibitPosition: 'after', exhibit: figure(['link', 'clock', 'search'], 'lineage', 'Opłacone zamówienia oczekujące na wysyłkę', 'Paid orders awaiting dispatch', 'Przykładowe zestawienie wymaga uzgodnienia znaczenia danych i ich aktualności.', 'This example report requires agreed definitions and update status.', [
-                item('Wspólny numer', 'Shared number', 'Numer zamówienia łączy informacje o płatności i realizacji.', 'The order number connects payment and fulfilment information.'),
-                item('Status i czas', 'Status and time', 'Zestawienie pokazuje statusy, czas oczekiwania i ostatnią aktualizację.', 'The report shows statuses, waiting time and the last update.'),
-                item('Brak danych', 'Missing data', 'Brak informacji o płatności nie oznacza kwoty zero.', 'Missing payment information does not mean a zero amount.'),
-            ])},
+            {id: 'question', title: text('Raport odpowiada na pytanie', 'A report answers a question'), layout: 'feature', take: [{section: 0, paragraphs: 'all'}]},
             {id: 'definitions', title: text('Źródła i znaczenie danych', 'Sources and data definitions'), layout: 'ledger', take: [{section: 1, paragraphs: [0, 1]}]},
             {id: 'access', title: text('Dostęp i sprawdzenie wyniku', 'Access and validation'), layout: 'split', take: [{section: 1, paragraphs: [2]}, {section: 2, paragraphs: [0, 1]}]},
             {id: 'launch', title: text('Uruchomienie raportu', 'Launching the report'), layout: 'prose', take: [{section: 2, paragraphs: [2]}]},
@@ -69,7 +61,7 @@ export const serviceEditorialPlans = {
             {id: 'draft', title: text('Niepotwierdzony zapis', 'An unconfirmed save'), layout: 'feature', take: [{section: 1, paragraphs: 'all'}], exhibitPosition: 'before', exhibit: sequenceFigure(['form', 'clock', 'search'], 'states', 'Formularz po utracie połączenia', 'A form after a connection loss', 'Przykład zachowuje rozróżnienie między wpisanymi danymi a potwierdzonym zapisem.', 'The example distinguishes entered values from a confirmed save.', [
                 item('Wpisane dane', 'Entered values', 'Wartości mogą pozostać w formularzu.', 'Values can remain in the form.'),
                 item('Brak potwierdzenia', 'Unconfirmed', 'Interfejs pokazuje, że zapis nie został potwierdzony.', 'The interface shows that the save is unconfirmed.'),
-                item('Ponowienie', 'Retry', 'Po powrocie połączenia sprawdzamy wcześniejszą próbę przed ponowieniem.', 'After reconnection, the previous attempt is checked before retrying.'),
+                item('Ponowienie', 'Retry', 'Po powrocie połączenia sprawdzamy wcześniejszą próbę przed ponowieniem.', 'After reconnecting, we check the last attempt before retrying.'),
             ])},
             {id: 'system', title: text('Interfejs jako część systemu', 'The interface as part of the system'), layout: 'split', take: [{section: 2, paragraphs: 'all'}]},
         ],
@@ -88,10 +80,10 @@ export const serviceEditorialPlans = {
     },
     '/software/custom-software/': {
         opening: 'panorama', cover: 'opening', toc: 'inline', reference: 'inline', chapters: [
-            {id: 'roles', title: text('Jedna sprawa, różne uprawnienia', 'One case, different permissions'), layout: 'feature', take: [{section: 0, paragraphs: [0, 1]}], exhibitPosition: 'after', exhibit: figure(['person', 'task', 'search'], 'permissions', 'Przykładowa obsługa zgłoszeń', 'Example request handling', 'Zakres widoczności i zmian ustalamy dla rzeczywistego procesu.', 'We agree visibility and permitted changes for the actual workflow.', [
-                item('Klient', 'Customer', 'Widzi własne sprawy.', 'Sees their own cases.'),
-                item('Pracownik', 'Employee', 'Otrzymuje przypisane zadania i zmienia ich status.', 'Receives assigned jobs and changes their status.'),
-                item('Kierownik', 'Manager', 'Ma przegląd spraw; zakres decyzji wymaga uzgodnienia.', 'Has an overview of cases; decision rights are agreed separately.'),
+            {id: 'roles', title: text('Jedna sprawa, różne uprawnienia', 'One case, different permissions'), layout: 'feature', take: [{section: 0, paragraphs: [0, 1]}], exhibitPosition: 'after', exhibit: figure(['person', 'task', 'search'], 'permissions', 'Ta sama sprawa na trzech ekranach', 'The same case on three screens', 'Każda osoba zaczyna od widoku, którego potrzebuje najczęściej.', 'Each person starts from the view they need most often.', [
+                item('Klient', 'Customer', 'Wysyła opis i zdjęcia, a potem widzi status swojej sprawy.', 'Sends a description and photographs, then sees the status of the case.'),
+                item('Pracownik', 'Employee', 'Ma listę swoich zleceń na dziś i oznacza wykonane.', 'Has a list of today’s jobs and marks the finished ones.'),
+                item('Kierownik', 'Manager', 'Widzi wszystkie sprawy, najpierw te opóźnione.', 'Sees all cases, the delayed ones first.'),
             ])},
             {id: 'fit', title: text('Zakres aplikacji', 'Application scope'), layout: 'split', take: [{section: 0, paragraphs: [2]}, {section: 1, paragraphs: [0, 1]}]},
             {id: 'ai', title: text('Funkcje AI w procesie', 'AI features in the workflow'), layout: 'aside', take: [{section: 1, paragraphs: [2]}]},

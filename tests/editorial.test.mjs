@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {compileEditorial, compileWithPlan, compositionSignature, editorialPaths, editorialPlans} from '../src/content/editorial.mjs';
+import {figureBySource, serviceFigureSource} from '../src/content/figure-sources.mjs';
+import {figureProblems, renderFigure} from '../src/content/figures.mjs';
+import {serviceFigures} from '../src/content/service-figures.mjs';
 import {routes} from '../src/content/site.mjs';
 
 const json = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -63,10 +66,30 @@ test('compositions vary in structure, length and reference format', () => {
     assert(chapterCounts.size > 1, 'chapter counts should vary');
     for (const [path, plan] of Object.entries(editorialPlans)) {
         assert(plan.chapters.length >= 2 && plan.chapters.length <= 5, `${path} chapter count`);
-        assert(plan.chapters.some(chapter => chapter.exhibit), `${path} needs an exhibit`);
+        assert(plan.chapters.some(chapter => chapter.exhibit) || serviceFigures[path]?.length > 0, `${path} needs an exhibit or a figure`);
     }
     assert(new Set(plans.map(plan => plan.reference)).size >= 3, 'reference formats should vary');
     assert(new Set(plans.map(plan => plan.opening)).size >= 3, 'opening compositions should vary');
+});
+
+test('every software page shows concrete examples at a real place in its text', async () => {
+    assert.deepEqual(Object.keys(serviceFigures).sort(), editorialPaths.filter(path => path.startsWith('/software/')).sort());
+    for (const [path, items] of Object.entries(serviceFigures)) {
+        assert(items.length >= 2 && items.length <= 4, `${path}: two to four figures`);
+        const own = Object.fromEntries(items.filter(item => item.figure).map(item => [item.id, item.figure]));
+        const places = Object.keys(own).map(id => `[[figure:${id}]]`).join('\n');
+        assert.deepEqual(figureProblems(own, {pl: places, en: places}), [], path);
+        for (const item of items) {
+            const chapter = editorialPlans[path].chapters.find(({id}) => id === item.chapter);
+            const [source] = await Promise.all([sources('pl')]);
+            const count = chapter?.take.reduce((sum, take) => sum + (take.paragraphs === 'all' ? source[path].sections[take.section].paragraphs.length : take.paragraphs?.length ?? 0), 0);
+            assert(item.after >= 0 && item.after < count, `${path} ${item.id ?? item.source}: after paragraph ${item.after} of ${item.chapter}`);
+            const figure = await figureBySource(serviceFigureSource(path, item));
+            if (figure.type === 'table') for (const row of figure.rows) assert.equal(row.length, figure.columns.length, `${path} ${item.id}: complete rows`);
+            for (const locale of locales) assert(renderFigure(locale, 'example', figure).includes('<figcaption>'), `${path} ${item.chapter}`);
+        }
+    }
+    await assert.rejects(figureBySource('services/backend/unknown'), /Unknown figure/);
 });
 
 test('compiler rejects incomplete, repeated and invalid selections and untranslated content', () => {

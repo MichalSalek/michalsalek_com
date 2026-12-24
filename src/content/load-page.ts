@@ -4,7 +4,9 @@ import { readFile } from 'node:fs/promises';
 import type { VisualAsset } from './visuals.mjs';
 import {portfolioProjects, portfolioPath, findPortfolioProject, sourceLink, type PortfolioContent, type PortfolioProject, type ProjectKind, type ProjectLink} from './portfolio.mjs';
 import {blogPath, blogPosts, findBlogPost, postsForProject, postsForService} from './blog.mjs';
+import {figureBySource, serviceFigureSource} from './figure-sources.mjs';
 import {renderFigure, type FigureMedia, type Figures} from './figures.mjs';
+import {serviceFigures} from './service-figures.mjs';
 import {renderArticle, type ArticleBlock} from './markdown.mjs';
 import {getPageMetadata} from './page-metadata.mjs';
 import {keepShortWords} from './typography.mjs';
@@ -21,8 +23,9 @@ export type ProjectPage = Omit<PortfolioContent, 'decisions'> & {
     next: {path: PagePath; title: string};
     articles: {path: PagePath; title: string}[];
 };
-/** A figure of an article shown on another page; `source` is `<article>/<figure>`, so the Markdown mirror can find it. */
+/** A figure outside an article; its source lets the Markdown mirror find the data. */
 export type SharedFigure = {source: string; html: string};
+export type ChapterFigure = SharedFigure & {chapter: string; after: number};
 export type BlogEntry = {path: PagePath; title: string; description: string; publishedAt: string; highlight: {value: string; label: string}};
 export type BlogArticle = BlogEntry & {
     slug: string; updatedAt: string; blocks: ArticleBlock[]; minutes: number; headings: {id: string; title: string}[];
@@ -46,6 +49,7 @@ export type SitePageProps = {
     article: BlogArticle | null;
     /** The figure that introduces the articles listed on an offer page. */
     evidence: SharedFigure | null;
+    chapterFigures: ChapterFigure[];
     editorial: EditorialDocument | null;
 };
 
@@ -71,11 +75,7 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
     const metadata = getPageMetadata(locale, path, dictionary.pages);
     const pageLink = (route: PagePath) => ({path: route, title: getPageMetadata(locale, route, dictionary.pages).title});
     const articleFigures = async (slug: string) => JSON.parse(await readFile(`src/content/blog/figures/${slug}.json`, 'utf8')) as Figures;
-    const sharedFigure = async (source: string): Promise<SharedFigure> => {
-        const [slug, id] = source.split('/'), figure = (await articleFigures(slug))[id];
-        if (!figure) throw new Error(`Unknown article figure: ${source}`);
-        return {source, html: renderFigure(locale, id, figure)};
-    };
+    const sharedFigure = async (source: string): Promise<SharedFigure> => ({source, html: renderFigure(locale, source.split('/').at(-1)!, await figureBySource(source))});
     const catalogueEntry = findPortfolioProject(path);
     let project: ProjectPage | null = null;
     if (catalogueEntry) {
@@ -122,6 +122,7 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
         project,
         blogEntries: path === '/blog/' ? blogPosts.map(entry) : path === '/' ? blogPosts.filter(item => item.featured).map(entry) : [],
         article,
+        chapterFigures: await Promise.all((serviceFigures[path] ?? []).map(async item => ({chapter: item.chapter, after: item.after, ...await sharedFigure(serviceFigureSource(path, item))}))),
         evidence: closest ? await sharedFigure(`${closest.slug}/${closest.preview}`) : null,
         editorial,
     };

@@ -318,8 +318,8 @@
       "en": "The cost of one conversation with an assistant"
     },
     "caption": {
-      "pl": "Sześć wiadomości klienta, dwa wywołania modelu na każdą. Cenniki z 23 grudnia 2026.",
-      "en": "Six customer messages, two model calls for each. Price lists of 23 December 2026."
+      "pl": "Sześć wiadomości klienta, przy każdej dwa zapytania do modelu. Ceny w centach amerykańskich, z cenników z 23 grudnia 2026.",
+      "en": "Six customer messages with two requests to the model for each. US cents, from price lists of 23 December 2026."
     },
     "groups": [
       {

@@ -73,6 +73,7 @@ Every article has:
 | `records` | one database row at consecutive moments, with the changed cells marked |
 | `pages` | what lies next to what in a database |
 | `dialog` | a quoted conversation |
+| `table` | a comparison or a list of cases outside an article, where Markdown tables are not available |
 | `tokens` | a sentence cut into tokens |
 | `screenshot` | a real screen from the asset library |
 | `calculator` | the monthly cost of models with the reader's own numbers |
@@ -82,8 +83,21 @@ at 320px, and the Markdown mirror gets them as a list or a table. Do not draw te
 A step holds up to about eight words. On a phone a table whose cells hold whole sentences turns into a list.
 
 A portfolio project can borrow a figure: `"figure": "<article>/<figure>"` in a decision of
-`src/content/portfolio/<language>/<project>.json`, one for each project, so its page stays short on a phone. Offer pages show the `preview` of their closest article.
+`src/content/portfolio/<language>/<project>.json`, one for each project, so its page stays short on a phone. Offer pages show the `preview` of their closest article
+and keep their own figures in `src/content/service-figures.mjs`, see below.
 Numbers in a figure follow the same source rules as numbers in the article.
+
+## Figures on offer pages
+
+`src/content/service-figures.mjs` holds two to four figures for every page under `/software/`: a filled-in example, a
+comparison, a rule for unusual cases. Each names its chapter and the paragraph it follows. The rules are the same as in
+articles, and three more apply:
+
+- an example is labelled as an example and never suggests a real client,
+- a figure replaces general description, so shorten the paragraph next to it,
+- a figure borrowed from an article gives its `source` instead of data.
+
+The build writes these figures into the Markdown mirrors as tables or lists.
 
 ## Length and depth
 

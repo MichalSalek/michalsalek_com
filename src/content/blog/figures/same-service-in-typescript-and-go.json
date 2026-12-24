@@ -1,0 +1,429 @@
+{
+  "numbers": {
+    "type": "numbers",
+    "title": {
+      "pl": "W liczbach",
+      "en": "In numbers"
+    },
+    "items": [
+      {
+        "value": {
+          "pl": "3,9×",
+          "en": "3.9×"
+        },
+        "label": {
+          "pl": "więcej zamówień na sekundę obsługuje wersja w Go",
+          "en": "as many orders a second are handled by the Go version"
+        }
+      },
+      {
+        "value": "658",
+        "label": {
+          "pl": "zamówień przyszło podczas podmiany usług i każde opłacono raz",
+          "en": "orders arrived while the services were being swapped, and each was paid for exactly once"
+        }
+      },
+      {
+        "value": {
+          "pl": "16 000",
+          "en": "16,000"
+        },
+        "label": {
+          "pl": "wiadomości, w większości zepsutych, obie wersje oceniły tak samo",
+          "en": "messages, most of them damaged, were judged the same way by both versions"
+        }
+      },
+      {
+        "value": "53 ms",
+        "label": {
+          "pl": "wynosił środkowy czas odpowiedzi szybszej usługi, zanim zmieniłem projekt",
+          "en": "was the median response time of the faster service before I changed the design"
+        }
+      }
+    ]
+  },
+  "swap": {
+    "type": "sequences",
+    "title": {
+      "pl": "Jedno zamówienie, dowolna wersja usługi",
+      "en": "One order, either version of the service"
+    },
+    "rows": [
+      {
+        "steps": [
+          {
+            "text": {
+              "pl": "Klient składa zamówienie",
+              "en": "A customer places an order"
+            }
+          },
+          {
+            "text": {
+              "pl": "Odbiera je usługa w TypeScripcie albo w Go",
+              "en": "The TypeScript or the Go service takes it"
+            }
+          },
+          {
+            "text": {
+              "pl": "Ta sama baza rezerwuje towar",
+              "en": "The same database reserves the stock"
+            }
+          },
+          {
+            "text": {
+              "pl": "Do płatności trafia ta sama odpowiedź",
+              "en": "The payment service gets the same answer"
+            },
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  },
+  "results": {
+    "type": "bars",
+    "title": {
+      "pl": "Koszt tej samej pracy w dwóch wersjach",
+      "en": "The cost of the same work in two versions"
+    },
+    "caption": {
+      "pl": "Mediana z pięciu przebiegów, 23 grudnia 2026.",
+      "en": "Median of five runs, 23 December 2026."
+    },
+    "groups": [
+      {
+        "label": {
+          "pl": "Zamówienia na sekundę, jeden procesor",
+          "en": "Orders a second, one CPU"
+        },
+        "bars": [
+          {
+            "label": "TypeScript",
+            "value": 393,
+            "text": "393"
+          },
+          {
+            "label": "Go",
+            "value": 1538,
+            "text": {
+              "pl": "1538",
+              "en": "1,538"
+            },
+            "tone": "accent"
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Czas procesora na jedno zamówienie",
+          "en": "CPU time per order"
+        },
+        "bars": [
+          {
+            "label": "TypeScript",
+            "value": 2.06,
+            "text": {
+              "pl": "2,06 ms",
+              "en": "2.06 ms"
+            }
+          },
+          {
+            "label": "Go",
+            "value": 0.64,
+            "text": {
+              "pl": "0,64 ms",
+              "en": "0.64 ms"
+            },
+            "tone": "accent"
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Największe zużycie pamięci",
+          "en": "Peak memory"
+        },
+        "bars": [
+          {
+            "label": "TypeScript",
+            "value": 117,
+            "text": "117 MiB"
+          },
+          {
+            "label": "Go",
+            "value": 24,
+            "text": "24 MiB",
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  "empty-table": {
+    "type": "sequences",
+    "title": {
+      "pl": "Dlaczego szybsza usługa odpowiadała później",
+      "en": "Why the faster service was slower to answer"
+    },
+    "rows": [
+      {
+        "label": "TypeScript",
+        "steps": [
+          {
+            "text": {
+              "pl": "Usługa zagląda do tabeli zdarzeń",
+              "en": "The service looks at the event table"
+            }
+          },
+          {
+            "text": {
+              "pl": "Przy tylu zaległościach prawie zawsze coś w niej jest",
+              "en": "With so much still to do, something is almost always there"
+            }
+          },
+          {
+            "text": {
+              "pl": "Wysyła zdarzenie bez czekania",
+              "en": "It sends the event without waiting"
+            },
+            "tone": "done"
+          }
+        ]
+      },
+      {
+        "label": "Go",
+        "steps": [
+          {
+            "text": {
+              "pl": "Usługa zagląda do tabeli zdarzeń",
+              "en": "The service looks at the event table"
+            }
+          },
+          {
+            "text": {
+              "pl": "Tabela jest pusta, bo wszystko już wysłane",
+              "en": "The table is empty, because everything has been sent"
+            }
+          },
+          {
+            "text": {
+              "pl": "Nowe zdarzenie czeka do 100 ms na kolejne sprawdzenie",
+              "en": "A new event waits up to 100 ms for the next check"
+            },
+            "tone": "stop"
+          }
+        ]
+      }
+    ]
+  },
+  "relay": {
+    "type": "bars",
+    "title": {
+      "pl": "Przed zmianą projektu i po niej",
+      "en": "Before and after the design change"
+    },
+    "caption": {
+      "pl": "200 zamówień na sekundę, wartości środkowe.",
+      "en": "200 orders a second, medians."
+    },
+    "groups": [
+      {
+        "label": {
+          "pl": "Czas odpowiedzi",
+          "en": "Response time"
+        },
+        "max": 53,
+        "bars": [
+          {
+            "label": {
+              "pl": "TypeScript, przed",
+              "en": "TypeScript, before"
+            },
+            "value": 17,
+            "text": "17 ms"
+          },
+          {
+            "label": {
+              "pl": "TypeScript, po",
+              "en": "TypeScript, after"
+            },
+            "value": 16,
+            "text": "16 ms"
+          },
+          {
+            "label": {
+              "pl": "Go, przed",
+              "en": "Go, before"
+            },
+            "value": 53,
+            "text": "53 ms"
+          },
+          {
+            "label": {
+              "pl": "Go, po",
+              "en": "Go, after"
+            },
+            "value": 4,
+            "text": "4 ms",
+            "tone": "accent"
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Czas procesora na zamówienie",
+          "en": "CPU time per order"
+        },
+        "max": 3,
+        "bars": [
+          {
+            "label": {
+              "pl": "TypeScript, przed",
+              "en": "TypeScript, before"
+            },
+            "value": 2.83,
+            "text": {
+              "pl": "2,83 ms",
+              "en": "2.83 ms"
+            }
+          },
+          {
+            "label": {
+              "pl": "TypeScript, po",
+              "en": "TypeScript, after"
+            },
+            "value": 3,
+            "text": {
+              "pl": "3,00 ms",
+              "en": "3.00 ms"
+            }
+          },
+          {
+            "label": {
+              "pl": "Go, przed",
+              "en": "Go, before"
+            },
+            "value": 1.16,
+            "text": {
+              "pl": "1,16 ms",
+              "en": "1.16 ms"
+            }
+          },
+          {
+            "label": {
+              "pl": "Go, po",
+              "en": "Go, after"
+            },
+            "value": 2.24,
+            "text": {
+              "pl": "2,24 ms",
+              "en": "2.24 ms"
+            },
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  "deadlocks": {
+    "type": "bars",
+    "title": {
+      "pl": "Zakleszczenia w jednym uruchomieniu testu",
+      "en": "Deadlocks in one run of the test"
+    },
+    "groups": [
+      {
+        "bars": [
+          {
+            "label": {
+              "pl": "Przed poprawką, najmniej",
+              "en": "Before the fix, fewest"
+            },
+            "value": 9,
+            "text": "9"
+          },
+          {
+            "label": {
+              "pl": "Przed poprawką, najwięcej",
+              "en": "Before the fix, most"
+            },
+            "value": 66,
+            "text": "66"
+          },
+          {
+            "label": {
+              "pl": "Po poprawce",
+              "en": "After the fix"
+            },
+            "value": 0,
+            "text": "0",
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  "cluster": {
+    "type": "sequences",
+    "title": {
+      "pl": "Podmiana w działającej platformie",
+      "en": "The swap on a running platform"
+    },
+    "rows": [
+      {
+        "label": {
+          "pl": "Z TypeScriptu na Go",
+          "en": "From TypeScript to Go"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "Działa wersja w TypeScripcie",
+              "en": "The TypeScript version is running"
+            }
+          },
+          {
+            "text": {
+              "pl": "W trakcie wymiany przychodzi 315 zamówień",
+              "en": "315 orders arrive during the exchange"
+            }
+          },
+          {
+            "text": {
+              "pl": "Wszystkie potwierdzone i opłacone raz",
+              "en": "All confirmed and paid for once"
+            },
+            "tone": "done"
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Z powrotem na TypeScript",
+          "en": "Back to TypeScript"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "Działa wersja w Go",
+              "en": "The Go version is running"
+            }
+          },
+          {
+            "text": {
+              "pl": "W trakcie powrotu przychodzą 343 zamówienia",
+              "en": "343 orders arrive on the way back"
+            }
+          },
+          {
+            "text": {
+              "pl": "Wszystkie potwierdzone i opłacone raz",
+              "en": "All confirmed and paid for once"
+            },
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  }
+}

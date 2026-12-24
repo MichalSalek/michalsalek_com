@@ -15,9 +15,9 @@ import {ContextDiagram} from './editorial/ContextDiagram.molecule';
 import {sitemapGroups} from '@/src/content/site.mjs';
 import {useLocale} from '@/src/i18n/context';
 
-export default function SitePage({path, title, cards, artwork, sections, messages, navigation, intro, portfolioCards, project, blogEntries, article, evidence, editorial}: SitePageProps) {
+export default function SitePage({path, title, cards, artwork, sections, messages, navigation, intro, portfolioCards, project, blogEntries, article, evidence, chapterFigures, editorial}: SitePageProps) {
     const {locale} = useLocale();
-    if (editorial) return <EditorialArticle document={editorial} title={title} artwork={artwork} evidence={evidence}/>;
+    if (editorial) return <EditorialArticle document={editorial} title={title} artwork={artwork} evidence={evidence} figures={chapterFigures}/>;
     if (project) return <ProjectPage project={project} title={title}/>;
     if (article) return <BlogArticlePage article={article} title={title}/>;
     if (path === '/blog/') return <BlogIndexPage entries={blogEntries} title={title}/>;

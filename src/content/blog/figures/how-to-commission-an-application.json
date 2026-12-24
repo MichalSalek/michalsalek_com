@@ -1,0 +1,254 @@
+{
+  "numbers": {
+    "type": "numbers",
+    "title": {
+      "pl": "W liczbach",
+      "en": "In numbers"
+    },
+    "items": [
+      {
+        "value": {
+          "pl": "4 h",
+          "en": "4 h"
+        },
+        "label": {
+          "pl": "dziennie zajmuje przepisanie 40 zgłoszeń po 6 minut",
+          "en": "a day goes on retyping 40 requests at 6 minutes each"
+        }
+      },
+      {
+        "value": "1",
+        "label": {
+          "pl": "proces wystarczy na pierwszą wersję aplikacji",
+          "en": "process is enough for the first version of an application"
+        }
+      },
+      {
+        "value": "5",
+        "label": {
+          "pl": "pytań warto zadać wykonawcy przed podpisaniem umowy",
+          "en": "questions are worth asking a contractor before you sign"
+        }
+      },
+      {
+        "value": "3",
+        "label": {
+          "pl": "zlecenia z Twojej pracy wystarczą za przykłady na pierwszą rozmowę",
+          "en": "real jobs are enough as examples for the first conversation"
+        }
+      }
+    ]
+  },
+  "cost-of-now": {
+    "type": "bars",
+    "title": {
+      "pl": "Ile kosztuje dzisiejszy sposób pracy",
+      "en": "What the current way of working costs"
+    },
+    "caption": {
+      "pl": "Przykład: biuro przepisuje do programu 40 zgłoszeń dziennie, 21 dni w miesiącu.",
+      "en": "Example: the office retypes 40 requests a day into a program, 21 days a month."
+    },
+    "groups": [
+      {
+        "bars": [
+          {
+            "label": {
+              "pl": "Przepisywanie po 6 minut",
+              "en": "Retyping, 6 minutes each"
+            },
+            "value": 84,
+            "text": {
+              "pl": "84 h miesięcznie",
+              "en": "84 h a month"
+            },
+            "tone": "accent"
+          },
+          {
+            "label": {
+              "pl": "Sprawdzanie gotowych zgłoszeń po 1 minucie",
+              "en": "Checking ready requests, 1 minute each"
+            },
+            "value": 14,
+            "text": {
+              "pl": "14 h miesięcznie",
+              "en": "14 h a month"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "journey": {
+    "type": "sequences",
+    "title": {
+      "pl": "Droga od pomysłu do działającej aplikacji",
+      "en": "From idea to working application"
+    },
+    "rows": [
+      {
+        "steps": [
+          {
+            "text": {
+              "pl": "Opisujesz jeden proces",
+              "en": "You describe one process"
+            }
+          },
+          {
+            "text": {
+              "pl": "Ustalamy zakres i sposób sprawdzenia",
+              "en": "We agree the scope and how to check it"
+            }
+          },
+          {
+            "text": {
+              "pl": "Pierwsza wersja działa na Twoich danych",
+              "en": "The first version runs on your data"
+            }
+          },
+          {
+            "text": {
+              "pl": "Zespół zaczyna z niej korzystać",
+              "en": "Your team starts using it"
+            },
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  },
+  "paid-twice": {
+    "type": "sequences",
+    "title": {
+      "pl": "Jedna wpłata, dwie aplikacje",
+      "en": "One payment, two applications"
+    },
+    "rows": [
+      {
+        "label": {
+          "pl": "Bez obsługi powtórek",
+          "en": "Without handling repeats"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "Klient płaci",
+              "en": "The customer pays"
+            }
+          },
+          {
+            "text": {
+              "pl": "Informacja o wpłacie przychodzi dwa razy",
+              "en": "A notification of the payment arrives twice"
+            },
+            "tone": "stop"
+          },
+          {
+            "text": {
+              "pl": "Wpłata zapisuje się dwa razy",
+              "en": "The payment is recorded twice"
+            },
+            "tone": "stop"
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Z obsługą powtórek",
+          "en": "With repeats handled"
+        },
+        "steps": [
+          {
+            "text": {
+              "pl": "Klient płaci",
+              "en": "The customer pays"
+            }
+          },
+          {
+            "text": {
+              "pl": "Informacja o wpłacie przychodzi dwa razy",
+              "en": "A notification of the payment arrives twice"
+            }
+          },
+          {
+            "text": {
+              "pl": "Aplikacja zapisuje jedną wpłatę",
+              "en": "The application records one payment"
+            },
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  },
+  "after-launch": {
+    "type": "timeline",
+    "title": {
+      "pl": "Pierwszy miesiąc po uruchomieniu",
+      "en": "The first month after launch"
+    },
+    "caption": {
+      "pl": "Przykładowy plan.",
+      "en": "An example plan."
+    },
+    "events": [
+      {
+        "time": {
+          "pl": "Dzień 1",
+          "en": "Day 1"
+        },
+        "title": {
+          "pl": "Kilka osób zaczyna pracę",
+          "en": "A few people start using it"
+        },
+        "detail": {
+          "pl": "Na wypadek problemów można nadal pracować po staremu.",
+          "en": "In case of problems, people can still work the old way."
+        }
+      },
+      {
+        "time": {
+          "pl": "Tydzień 1",
+          "en": "Week 1"
+        },
+        "title": {
+          "pl": "Zespół codziennie zapisuje uwagi",
+          "en": "The team writes down comments daily"
+        },
+        "detail": {
+          "pl": "Błędy poprawia się od razu, a nowe pomysły trafiają na osobną listę.",
+          "en": "Faults are fixed straight away and new ideas go on a separate list."
+        }
+      },
+      {
+        "time": {
+          "pl": "Tydzień 2",
+          "en": "Week 2"
+        },
+        "title": {
+          "pl": "Korzysta cały zespół",
+          "en": "The whole team uses it"
+        },
+        "detail": {
+          "pl": "Dotychczasowe dane są już przeniesione i sprawdzone.",
+          "en": "The existing data has been moved and checked."
+        }
+      },
+      {
+        "time": {
+          "pl": "Tydzień 4",
+          "en": "Week 4"
+        },
+        "tone": "done",
+        "title": {
+          "pl": "Decyzja o kolejnym etapie",
+          "en": "A decision on the next stage"
+        },
+        "detail": {
+          "pl": "Przeglądasz listę pomysłów i wybierasz, co dalej.",
+          "en": "You go through the list of ideas and choose what comes next."
+        }
+      }
+    ]
+  }
+}

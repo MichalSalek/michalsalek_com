@@ -1,5 +1,69 @@
 [
   {
+    "slug": "how-to-commission-an-application",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "featured": false,
+    "contactTopic": "application",
+    "projects": [],
+    "services": [
+      "/software/custom-software/",
+      "/software/automation/",
+      "/software/integrations/"
+    ],
+    "preview": "paid-twice",
+    "highlight": {
+      "pl": {
+        "value": "5 pytań",
+        "label": "warto zadać wykonawcy, zanim podpiszesz umowę na aplikację"
+      },
+      "en": {
+        "value": "5",
+        "label": "questions are worth asking before you sign a contract for an application"
+      }
+    },
+    "pl": {
+      "title": "Jak zlecić aplikację: co przygotować i o co pytać",
+      "description": "Opis procesu na jednej stronie, zakres pierwszej wersji, porównanie dwóch ofert i pytania do wykonawcy. Przykładowe tabele możesz dostosować do swojej firmy."
+    },
+    "en": {
+      "title": "How to commission an application: what to prepare and ask",
+      "description": "A one-page description of your process, the scope of a first version, two offers compared and questions for the contractor, with tables you can fill in."
+    }
+  },
+  {
+    "slug": "same-service-in-typescript-and-go",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "featured": false,
+    "contactTopic": "backend",
+    "projects": [],
+    "services": [
+      "/software/backend/",
+      "/software/architecture/",
+      "/software/fullstack/"
+    ],
+    "preview": "results",
+    "highlight": {
+      "pl": {
+        "value": "3,9×",
+        "label": "więcej zamówień na sekundę obsługuje ta sama usługa napisana w Go"
+      },
+      "en": {
+        "value": "3.9×",
+        "label": "as many orders a second are handled by the same service written in Go"
+      }
+    },
+    "pl": {
+      "title": "Ta sama usługa w TypeScripcie i w Go: pomiary i pułapki",
+      "description": "Dwie wersje jednej usługi, wspólne testy i podmiana w trakcie składania zamówień. Sprawdzam, ile daje zmiana języka i co psuje się przy przepisywaniu."
+    },
+    "en": {
+      "title": "The same service in TypeScript and Go: measurements and pitfalls",
+      "description": "Two versions of one service, shared tests and a swap while orders keep coming. What a change of language gives you and what breaks in a rewrite."
+    }
+  },
+  {
     "slug": "ai-shopping-assistant-without-invented-prices",
     "publishedAt": "2026-12-23",
     "updatedAt": "2026-12-24",
@@ -76,6 +140,7 @@
     ],
     "services": [
       "/software/ai-automation/",
+      "/software/automation/",
       "/software/architecture/"
     ],
     "preview": "waiting",

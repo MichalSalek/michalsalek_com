@@ -1,10 +1,11 @@
+import {Fragment} from 'react';
 import Container from '@mui/material/Container';
 import type { EditorialChapter, EditorialDocument, EditorialReference } from '@/src/content/editorial.mjs';
 import { blogMessages, blogPath, postsForService } from '@/src/content/blog.mjs';
 import { portfolioMessages, projectsForService } from '@/src/content/portfolio.mjs';
 import { keepShortWords } from '@/src/content/typography.mjs';
 import type { VisualAsset } from '@/src/content/visuals.mjs';
-import type { SharedFigure } from '@/src/content/load-page';
+import type { ChapterFigure, SharedFigure } from '@/src/content/load-page';
 import { ArticleFigureAtom } from '../blog/ArticleFigure.atom';
 import {explanationPlans, type DiagramSpec} from '@/src/content/explanation-plans.mjs';
 import { useLocale } from '@/src/i18n/context';
@@ -37,7 +38,7 @@ function References({entries, format}: {entries: Entry[]; format: EditorialRefer
     return <dl className={`${styles.references} ${styles[`reference_${format}`]}`}>{entries.map((entry, index) => <div key={`${entry.term}-${index}`}><dt><RichTextAtom text={entry.term}/></dt><dd><RichTextAtom text={entry.detail}/></dd></div>)}</dl>;
 }
 
-function Chapter({chapter, cover, diagrams}: {chapter: EditorialChapter; cover: VisualAsset | null; diagrams: DiagramSpec[]}) {
+function Chapter({chapter, cover, diagrams, figures}: {chapter: EditorialChapter; cover: VisualAsset | null; diagrams: DiagramSpec[]; figures: ChapterFigure[]}) {
     const exhibit = chapter.exhibit && <EditorialExhibitMolecule exhibit={chapter.exhibit}/>;
     const canHaveRail = chapter.layout === 'aside' || chapter.layout === 'split';
     const railCover: VisualAsset | null = canHaveRail ? cover : null;
@@ -51,10 +52,10 @@ function Chapter({chapter, cover, diagrams}: {chapter: EditorialChapter; cover: 
         {chapter.exhibitPosition === 'before' && exhibit}
         <div className={`${styles.chapterContent} ${hasRail ? styles.hasRail : ''}`}>
             <div className={styles.prose}>
-                {chapter.paragraphs.map(paragraph => <div className={`${styles.paragraphGroup} ${paragraph.media.length > 0 && paragraph.media.every(media => media.variant === 'inline') ? styles.withInlineMedia : ''}`} key={paragraph.key}>
+                {chapter.paragraphs.map((paragraph, position) => <Fragment key={paragraph.key}><div className={`${styles.paragraphGroup} ${paragraph.media.length > 0 && paragraph.media.every(media => media.variant === 'inline') ? styles.withInlineMedia : ''}`}>
                     <p><RichTextAtom text={paragraph.text}/></p>
                     {paragraph.media.map((media, index) => <Artwork key={`${media.asset.src}-${index}`} asset={media.asset} inline={media.variant === 'inline'}/>)}
-                </div>)}
+                </div>{figures.filter(figure => figure.after === position).map(figure => <ArticleFigureAtom figure={figure} key={figure.source}/>)}</Fragment>)}
                 {hasRail && items}
             </div>
             {railCover ? <div className={styles.chapterRail}><Artwork asset={railCover} cover/>{chapter.exhibitPosition === 'aside' && exhibit}</div> : chapter.exhibitPosition === 'aside' && exhibit}
@@ -66,7 +67,7 @@ function Chapter({chapter, cover, diagrams}: {chapter: EditorialChapter; cover: 
     </section>;
 }
 
-export function EditorialArticle({document, title, artwork, evidence}: {document: EditorialDocument; title: string; artwork: VisualAsset | null; evidence: SharedFigure | null}) {
+export function EditorialArticle({document, title, artwork, evidence, figures}: {document: EditorialDocument; title: string; artwork: VisualAsset | null; evidence: SharedFigure | null; figures: ChapterFigure[]}) {
     const {locale, path, messages} = useLocale();
     const labels = portfolioMessages[locale];
     const projects = projectsForService(locale, path);
@@ -97,7 +98,7 @@ export function EditorialArticle({document, title, artwork, evidence}: {document
             {document.toc === 'inline' && navigation}
             <div className={`${styles.articleBody} ${document.toc === 'rail' ? styles.withRail : ''}`}>
                 {document.toc === 'rail' && navigation}
-                <div className={styles.chapters}>{document.chapters.map(chapter => <Chapter key={chapter.id} chapter={chapter} cover={document.cover === chapter.id ? artwork : null} diagrams={(explanationPlans[path] ?? []).filter(plan => plan.chapter === chapter.id)}/>)}</div>
+                <div className={styles.chapters}>{document.chapters.map(chapter => <Chapter key={chapter.id} chapter={chapter} cover={document.cover === chapter.id ? artwork : null} diagrams={(explanationPlans[path] ?? []).filter(plan => plan.chapter === chapter.id)} figures={figures.filter(figure => figure.chapter === chapter.id)}/>)}</div>
             </div>
             <footer className={styles.footer}>
                 {projects.length > 0 && <aside className={styles.projectExamples} aria-labelledby="project-examples-title" data-project-examples>

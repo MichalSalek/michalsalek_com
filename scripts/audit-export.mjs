@@ -11,6 +11,9 @@ import {articleSource} from '../src/content/markdown.mjs';
 import {availability, owner} from '../src/content/owner.mjs';
 import {editorialPlans} from '../src/content/editorial.mjs';
 import {explanationPlans, overviewExplanationPlans} from '../src/content/explanation-plans.mjs';
+import {figureBySource, serviceFigureSource} from '../src/content/figure-sources.mjs';
+import {figureText} from '../src/content/figures.mjs';
+import {serviceFigures} from '../src/content/service-figures.mjs';
 
 const visible = value => value.replace(/\[([^\]]+)\]\((?:https:\/\/|\/)[^)]+\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\s+/g, ' ').trim();
 
@@ -101,7 +104,13 @@ for (const locale of site.locales) {
         const plan = editorialPlans[path];
         const diagrams = explanationPlans[path] ?? overviewExplanationPlans[path] ?? [];
         assert.equal(all('[data-context-diagram]').length, diagrams.length, `${label}: complete diagram placement`);
-        if (plan) assert(diagrams.length > 0, `${label}: an article needs a contextual diagram`);
+        const examples = serviceFigures[path] ?? [];
+        if (plan) assert(diagrams.length + examples.length > 0, `${label}: an article needs a contextual diagram`);
+        for (const item of examples) {
+            const source = serviceFigureSource(path, item), scope = document.querySelector(`[data-editorial-chapter="${item.chapter}"]`);
+            assert.equal(scope.querySelectorAll(`[data-article-figure="${source}"] figure`).length, 1, `${label}: figure ${source} in its chapter`);
+            assert(mirror.includes(figureText(locale, await figureBySource(source))), `${label}: figure ${source} in Markdown`);
+        }
         for (const diagram of diagrams) {
             const scope = diagram.chapter === 'overview' ? main : document.querySelector(`[data-editorial-chapter="${diagram.chapter}"]`);
             const matching = [...scope.querySelectorAll('[data-context-diagram]')].filter(element => element.querySelector('figcaption :is(h2, h3)').textContent === diagram.title[locale]);

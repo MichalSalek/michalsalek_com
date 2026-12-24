@@ -7,8 +7,8 @@
         "subtitle": "First, we establish what the system must do and under which conditions.",
         "paragraphs": [
           "When designing or extending an application, we start with its users, processes and constraints. We establish which data it handles, who can access it and which tools it must work with. In an existing system, we also examine dependencies that could make a change difficult.",
-          "We consider performance across the complete flow: browser interactions, server requests, and data reads and writes. We agree on the most important scenarios and how to check them. Measurements help establish whether the problem is a large response, a database query or lengthy processing.",
-          "The outputs are decisions needed for delivery: responsibility boundaries, data flows, access requirements and acceptance criteria. We develop the architecture as part of building or extending an [application or system](/software/custom-software/), accounting for deployment and ongoing maintenance."
+          "We consider performance across the whole flow, from a click in the browser to reading and writing data. We agree the most important scenarios and start with a measurement, because it shows which change is worth making.",
+          "The result is a set of decisions needed for delivery: responsibility boundaries, data flows, access requirements and acceptance criteria. We develop the architecture as part of building or extending an [application or system](/software/custom-software/), accounting for deployment and ongoing maintenance."
         ]
       },
       {
@@ -17,7 +17,7 @@
         "paragraphs": [
           "A module groups related rules and data, such as order handling or payments. We define its responsibilities and how other parts can use it. We share reusable elements where they genuinely follow the same rules.",
           "For example, in a booking system, a time slot may need immediate confirmation while a notification can be sent later. Separating those tasks allows the notification to be retried without creating the booking again. Error handling and the status shown to the user also need to be defined.",
-          "Domain-Driven Design helps organise complex business rules. CQRS separates commands that change data from queries that read it. We use these approaches when they solve a specific problem; a simple application does not need the full set. We consider scaling a module independently when its workload justifies it, taking maintenance costs into account."
+          "Domain-Driven Design helps organise complex business rules, and CQRS separates commands that change data from queries that read it. We use them when they solve a specific problem, because every such solution has to be maintained afterwards."
         ]
       },
       {
@@ -25,8 +25,8 @@
         "subtitle": "Documentation supports maintenance and project handover.",
         "paragraphs": [
           "We document important decisions, dependencies and how to run the application. Handover documentation covers the agreed scope: environment configuration, deployment, tests and handling common failures. This helps the next person check how the system works and prepare a change.",
-          "When an operation history is needed, we establish which changes to record, their timestamps and their connection to the relevant process. This record helps explain a claim or a status change. Keeping a history does not automatically require an architecture that reconstructs the entire state from events.",
-          "We test key rules and flows, then use the agreed monitoring after deployment. Our [fullstack](/software/fullstack/) page explains the tools in more detail. Technology should support the requirements, while documentation should also explain the limitations of the chosen solution."
+          "When an operation history is needed, we establish which changes to record and what to connect them with. Such a record makes it possible to reconstruct a case a month later. It does not automatically require an architecture that rebuilds the entire state from events.",
+          "We test key rules and flows, then use the agreed monitoring after deployment. Our [full-stack](/software/fullstack/) page explains the tools in more detail. Technology should support the requirements, while documentation should also explain the limitations of the chosen solution."
         ]
       }
     ]
@@ -39,7 +39,7 @@
         "subtitle": "We design and implement the way people use web applications.",
         "paragraphs": [
           "We build interfaces for new applications and extend existing ones. We start with user actions: finding information, completing a form, approving a change or checking a status. We establish the views, data and permissions needed, then connect interaction design with implementation.",
-          "For each important action, we define waiting, success, empty and error states. Messages should explain the outcome and the available next step. We confirm a save after receiving a reliable result, and show when a longer operation is still in progress.",
+          "For each important action we design every state, including those after a failed attempt. The message says what happened and what can be done next, and a save is confirmed only after the server has answered.",
           "We agree on the devices and browsers to check. Clear labels, visible focus, keyboard operation and errors linked to their fields help people use forms. We define these requirements before acceptance rather than judging an interface solely by its appearance."
         ]
       },
@@ -48,8 +48,8 @@
         "subtitle": "How data is preserved depends on the operation.",
         "paragraphs": [
           "For example, an employee could lose the connection just before saving a completed job form. The interface can retain the entered values, clearly show that the save is unconfirmed and allow a retry. Once the connection returns, it needs to establish whether the previous attempt reached the server.",
-          "Draft storage requires decisions about where data is kept, for how long and when it is removed. Not every form should leave its contents on a shared device. We choose how to preserve work according to the information involved, access rules and actual application use.",
-          "Selected operations can be queued for later execution. This requires backend support, protection against repeating the same effect and rules for resolving changes made in the meantime. For other operations, retaining the form and asking the user to approve the current data again is more appropriate."
+          "Draft storage requires decisions about where data is kept, for how long and when it is removed. We choose the method according to the kind of information and who uses the device.",
+          "Selected operations can be queued and carried out later. This requires backend support, protection against repeating the same effect and rules for changes made in the meantime."
         ]
       },
       {
@@ -58,7 +58,7 @@
         "paragraphs": [
           "We control the amount of code and data downloaded by the browser. We split larger views, retrieve the information needed and coordinate data refreshes with the backend. Reducing unnecessary requests helps, but response times also depend on the network, server and database.",
           "Dividing the interface into modules makes related features easier to develop. We use shared components where behaviour needs to remain consistent. Screen descriptions and process rules should reflect the terminology used in the business, including when people with different permissions use the system.",
-          "We check key journeys in the browser, covering saves, errors, permissions and the agreed screen sizes. At handover, we document how to run and deploy the application. The interface can be part of a [custom application](/software/custom-software/); our [fullstack](/software/fullstack/) page explains the choice of tools."
+          "The interface can be part of a [custom application](/software/custom-software/); our [full-stack](/software/fullstack/) page explains the choice of tools. At handover we document how to run and deploy the application, and before that we check the key journeys in a real browser."
         ]
       }
     ]
@@ -71,7 +71,7 @@
         "subtitle": "Its scope follows the processes, data and permissions.",
         "paragraphs": [
           "We design and develop backends for new and existing applications. This covers operation logic, data storage and the API through which an interface or another system requests work. The scope can include accounts, roles, payments, background jobs and connections to external services.",
-          "Before implementation, we establish who can perform each operation, which information is required and when a change counts as complete. We also consider denied access, missing data and external service failures. These agreements become rules and acceptance criteria.",
+          "Before implementation, we answer four questions about each important operation. The answers become rules in the code and acceptance criteria.",
           "The backend and interface use an agreed API contract: data formats, available operations and error responses. Server-side validation and permission checks apply independently of any checks already performed by a form. This helps the application evolve without conflicting rules in different places."
         ]
       },
@@ -80,7 +80,7 @@
         "subtitle": "Retries and interrupted processes are part of the design.",
         "paragraphs": [
           "For example, a shop might receive the same payment notification several times. The backend should recognise the duplicate and avoid applying the same effect again. We define operation identifiers, allowed status transitions and how to reconcile the state with the payment provider.",
-          "We use transactions for data changes that must happen together. Longer tasks can run outside the user request, with a defined status and retry rules. After a failure, the system needs to distinguish between an operation that did not happen and one whose outcome still needs confirmation.",
+          "We use transactions for changes that must happen together and run longer tasks outside the user’s request. After a failure, we must distinguish an operation that did not happen from one whose outcome is still unknown.",
           "For [integrations between systems](/software/integrations/), we also establish which source determines the correct value and how incomplete information is handled. Error records and change history should help explain a problem without exposing unnecessary data in logs."
         ]
       },
@@ -179,18 +179,18 @@
         "subtitle": "Reading documents, sorting enquiries and finding information within your business.",
         "paragraphs": [
           "At Atomic Concept, we design and implement solutions that use AI for a defined task. You can commission a new application with AI features or extend software you already use. The work includes the interface, data connections, testing and deployment needed to put the solution into use.",
-          "AI can help interpret free text, read documents with different layouts or prepare replies using approved materials. We start with what the user needs to receive and how they will check the result. Access to a model alone does not cover the whole task.",
-          "If the steps can be described by an explicit rule, we can use [workflow automation](/software/automation/). If you also need user accounts, permissions or job management, AI features can form part of a larger [business application](/software/custom-software/). We shape the scope around how your team works."
+          "AI helps where every case looks slightly different. We start with what the user needs to receive and how they will check the result.",
+          "When the steps can be described by a rule, we use [workflow automation](/software/automation/), because it is simpler and more predictable. If you also need user accounts, permissions or job management, AI can form part of a larger [business application](/software/custom-software/)."
         ]
       },
       {
         "title": "From an email to an approved record",
         "subtitle": "An example workflow with a person checking the result.",
         "paragraphs": [
-          "Suppose a business receives enquiries containing a job description and an attached document. The application retrieves the message and AI suggests a category and extracts the agreed information. An employee sees the result alongside the source material, corrects it and approves the record for the customer management system.",
-          "If the document is missing a deadline or contains conflicting details, an employee clarifies the enquiry before saving the record. We separately agree whether the application should prepare a draft reply, who may send it and which changes always require approval.",
-          "We define which documents the application may use and which information may be sent to the AI provider. Processing location, data storage and access arrangements are agreed for the project. Searches of company materials should respect the permissions of the person using them.",
-          "We also account for the AI service being unavailable, an incorrectly formatted response and the same message being processed again. We agree when to retry, when to notify an employee and how to prevent two records being created for one enquiry."
+          "A business receives an enquiry with a job description and an attachment. AI suggests what to enter in the system, and an employee sees the suggestion next to the message, corrects it and approves it.",
+          "If something is missing or the details conflict, the case waits for clarification. We separately agree whether the application should prepare a draft reply, who may send it and which changes always require approval.",
+          "We define which documents the application may use and which information may be sent to the AI provider. Processing location, data storage and access arrangements are agreed for the project. Searches of company materials should respect the permissions of the person searching.",
+          "We agree the rules for AI service interruptions and unusual data before deployment, together with the people who will work with the application."
         ]
       },
       {
@@ -213,7 +213,7 @@
         "subtitle": "Exchanging data between systems without entering the same information again.",
         "paragraphs": [
           "An integration passes data between tools that remain in use. A form can create an enquiry in a customer management system, a shop can send orders for fulfilment and a completed task can update a report. At Atomic Concept, we design the connection, implement it and check the full agreed data flow.",
-          "We first assess the available ways to exchange information: built-in connections, APIs, which let programs communicate, or file imports and exports. The options also depend on product versions, licences and access. We check these before proposing a built-in feature or a custom integration.",
+          "We first check how the programs can exchange data. This also depends on their versions, licences and access. Only then do we propose a built-in feature or a custom integration.",
           "We can add one missing connection to an existing application or gradually extend a larger process. We agree whether data should arrive after each event or whether periodic updates are enough. The information can also feed [reports](/software/reporting/) or become part of [workflow automation](/software/automation/)."
         ]
       },
@@ -221,9 +221,9 @@
         "title": "Matching records and handling retries",
         "subtitle": "An example order integration that accounts for missing data and connection failures.",
         "paragraphs": [
-          "Suppose an online shop needs to send paid orders to a fulfilment management tool. The integration receives a payment notification, checks the order number and required details, then creates a fulfilment job. It saves the returned job number against the order so an employee can match the records in both tools.",
-          "We agree which system is the source for payment details, addresses and fulfilment status. We map fields and labels, such as different names for the same status. We also define what happens if an address is incomplete, a product has no matching entry or someone changes the data in both systems.",
-          "An external tool may be temporarily unavailable or send the same information again. We design duplicate checks and retry rules so receiving the same event again does not create another job. We agree how failed operations are flagged and resumed once the cause has been resolved.",
+          "Suppose an online shop sends paid orders to a warehouse program. The integration checks the order number and the required details, then creates a job. The job number goes back to the shop, so an employee can easily find the same record in both programs.",
+          "For each field we agree which program decides when the data differs. We also match the names of statuses and define what to do with an incomplete address or a product with no counterpart.",
+          "An external program may be temporarily unavailable or send the same information again. The integration retries and checks whether the job already exists. Failed operations are flagged, so they can be resumed once the cause has been resolved.",
           "We arrange access to the connected tools with the people responsible for them on your side. We define the permissions needed, which data is shared and where supporting information is stored. We separately agree who may view the operation history and who receives error notifications."
         ]
       },
@@ -232,7 +232,7 @@
         "subtitle": "A checked data flow and agreed responsibility for keeping it running.",
         "paragraphs": [
           "Before launching the integration, we check successful data transfer, missing fields, a repeated event and a failed connection. We compare the results in both systems and verify recovery after an error. We agree acceptance criteria, update frequency and how to identify data that has not yet been transferred.",
-          "Operating costs may include product licences, charges for using their interfaces and the integration's infrastructure. Maintenance is agreed separately: who monitors errors, responds to changes in a provider's interface and checks the connection after a tool is updated. The integration needs that review when its dependencies change.",
+          "After a program or its API changes, the connection has to be checked. We therefore agree maintenance separately: who monitors errors, who responds to changes on the vendor’s side and who pays for each service.",
           "We hand over the agreed access, a description of the connection and instructions for handling failed operations. For more engineering background, read about [server operations and data processing](/software/backend/).",
           "In your [message to us](/contact/?about=Integrations%20with%20existing%20systems), name the tools, the data to exchange and how you currently transfer or reconcile it by hand. Indicate who is responsible for access and how quickly information needs to reach the other system. We use this to establish which connections to check and what scope makes sense."
         ]
@@ -247,8 +247,8 @@
         "subtitle": "Customers and employees can use one system with different permissions.",
         "paragraphs": [
           "We build applications for businesses that need to store records, manage jobs and share information with the right people. The scope may include a customer portal, bookings, an employee panel or payments. We begin by discussing the tasks and checking whether an existing product can support them.",
-          "For example, a service business might need to accept requests with photographs. Customers see their own cases, employees receive assigned jobs and change their status, and a manager has an overview. We agree who can change a date, approve completed work and view documents. We adapt the scope to the actual workflow.",
-          "We can also extend existing software by adding a feature, connecting another tool or addressing confirmed performance problems. If your main need is to present your offer and receive customer enquiries, [business websites](/software/websites/) may be the appropriate scope."
+          "Take a service business that accepts requests with photographs. The customer, the employee and the manager use the same application, but each of them sees and can change something different. We agree this division according to how your team works.",
+          "We can also extend existing software by adding a feature, connecting another tool or addressing confirmed performance problems. If you only need to present your offer, [business websites](/software/websites/) are enough."
         ]
       },
       {
@@ -256,7 +256,7 @@
         "subtitle": "We check agreed tasks together with permissions and error handling.",
         "paragraphs": [
           "The project covers the parts that need to work together: screens, stored data, sign-in and the agreed payments and external service connections. We define required information and permitted changes. Data validation and access controls also need to work within the system, independently of what a form displays.",
-          "We check operation on phones, clear messages and failed actions. What happens when a connection drops, someone clicks a button twice or a payment is delayed? For the agreed features, we define the expected behaviour and how users can recover their work. Our article on [user interfaces](/software/frontend/) explains screen design in more detail.",
+          "We check the application on phones and look at failed operations. For each important feature we agree what the user will see and how they recover their work. Our article on [user interfaces](/software/frontend/) says more about the screens themselves.",
           "Where it helps the task, an application can include AI, such as an initial reading of a request or a search of permitted materials. We agree what data the model can access, how responses are evaluated and where a person needs to approve the result. That feature needs integration, testing and error handling just like the rest of the system."
         ]
       },
@@ -264,7 +264,7 @@
         "title": "From scope to handover",
         "subtitle": "Acceptance covers the workflow, data and readiness for launch.",
         "paragraphs": [
-          "Before work starts, we agree the users, core tasks, data sources and boundaries of the first version. We record acceptance criteria through concrete examples: who takes an action, what the system stores and what result the user sees. When existing data needs to be moved, we separately agree its preparation, a trial import and verification.",
+          "Before work starts, we agree the users, core tasks, data sources and boundaries of the first version. We write acceptance criteria as concrete examples. When existing data needs to be moved, we separately agree its preparation, a trial import and verification.",
           "We test the application against agreed scenarios, including invalid data and attempts to access information without permission. We agree the deployment setup, service accounts, administrative access and required monitoring. Data storage and backup arrangements are chosen for the project and confirmed before launch.",
           "We hand over the agreed code and documentation needed to run and develop the application. We define responsibility for updates, bug reports and changes after launch; maintenance can be a separately agreed scope. To start, [get in touch](/contact/?about=Custom%20applications%20and%20business%20systems) and tell us who will use the application, which task is difficult today and which tools it needs to work with."
         ]
@@ -279,7 +279,7 @@
         "subtitle": "A website helps customers understand a service and send an enquiry.",
         "paragraphs": [
           "We build websites for businesses that want to explain their services, show selected work and make contact straightforward. We start by agreeing who your services are for, what customers ask and what a visitor should be able to do. This determines the pages, content and enquiry process.",
-          "For example, an installation business might need separate service descriptions, its coverage area, photographs of completed work and a form. Someone interested in an installation selects the service, checks the requirements and sends a description of their request. We agree what information the form needs and who should receive the message.",
+          "Take an installation business. Someone interested in an installation wants to find a few answers quickly and send a description of their request, so we arrange the website around customers’ questions. We also agree what information the form needs and who should receive the message.",
           "Before development, we agree the page list, the scope of content preparation and the form functions. You review photographs, project descriptions and company information for accuracy. Additional languages, moving content from an old site or connecting a form to another tool are included in the scope where needed."
         ]
       },
@@ -296,7 +296,7 @@
         "title": "Launch and handover",
         "subtitle": "We agree how the website will be managed before it goes live.",
         "paragraphs": [
-          "On the preview version, we check the agreed pages, content, links and forms. You can follow the customer journey from choosing a service to receiving a test enquiry. Before launch, we confirm company details, message recipients and materials, as well as redirects for important old URLs when replacing a site.",
+          "On the preview version you can follow the whole customer journey, from choosing a service to receiving a test enquiry. We publish once every item on the list has been checked.",
           "We can use your existing domain, email and hosting or agree on a different publishing setup. We agree whose accounts will hold the services, what access is needed and who will update the content. Handover includes the agreed files and operating instructions; future changes, updates and monitoring require an agreed scope of support.",
           "If you need customer accounts or job management, see [applications and systems](/software/custom-software/). We can also [connect a form to your existing customer service system](/software/integrations/). To start, [get in touch](/contact/?about=Business%20websites) with your current website address, main services and the change you want to make. This gives us a basis for proposing the scope."
         ]
@@ -309,7 +309,7 @@
         "title": "Automating repeated tasks",
         "subtitle": "Tasks, reminders and approvals carried out according to agreed rules.",
         "paragraphs": [
-          "We automate workflows in which a specific event starts a sequence of actions. A new enquiry can create a task, an approaching deadline can trigger a reminder and completed work can update a job status. At Atomic Concept, we map the workflow, implement it, check it and hand it over for use.",
+          "We automate steps that repeat after a specific event. At Atomic Concept, we map the workflow, implement it, check it and hand it over for use.",
           "We start with one task your team carries out regularly. We establish what starts it, which information it needs and how to tell when it is complete. The analysis produces a proposed scope describing the steps, conditions, responsible people and method of checking that it works.",
           "Automation does not have to use AI. A fixed rule is enough to assign an enquiry according to the selected service, for example. [AI](/software/ai-automation/) can be added when a free-text description needs interpreting. We also check the built-in features of your existing tools before proposing an additional solution."
         ]
@@ -318,9 +318,9 @@
         "title": "From a request to a completed task",
         "subtitle": "An example workflow with explicit conditions and exception handling.",
         "paragraphs": [
-          "Suppose a business receives service requests through a form. Submitting the form triggers a check of the required fields, assigns a reference number and creates a task for the person responsible for that service. The customer receives an acknowledgement and the employee sees the details needed to begin handling the request.",
-          "If the work requires a manager's approval, the workflow pauses at that stage. It takes the next agreed step only after a decision. No response within a defined period can trigger a reminder. We agree who may approve, reject or reopen a request.",
-          "We also define when the workflow should stop: missing information, a resubmitted request or an unavailable system. We agree when to retry and how to recognise that a task has already been created. An employee should be able to check why the workflow stopped and resume work once the issue is resolved.",
+          "Suppose a business receives service requests through a form. From the moment the form is sent until the task is assigned, nobody has to retype anything.",
+          "The workflow can also wait for a decision. We agree who may approve, reject or reopen a case and when a reminder goes out.",
+          "We also describe situations in which nothing should happen automatically. An employee sees why the workflow stopped and can resume it once the cause is resolved.",
           "Access to requests and actions follows the roles in your team. We also define which information is shared between tools and who receives error notifications. If you only need data exchange, [system integrations](/software/integrations/) may be the appropriate starting point."
         ]
       },
@@ -343,7 +343,7 @@
         "subtitle": "We start with a question, an audience and the information they need.",
         "paragraphs": [
           "We prepare reports for business owners and people who regularly combine data from a shop, payments, a customer service system or spreadsheets. The result can be a recurring email, a spreadsheet or a browser dashboard. The format follows who uses the information and which decision it needs to support.",
-          "For example, a shop owner might want to check each morning which paid orders are still awaiting dispatch. The report would match payment and fulfilment status by order number, showing the waiting time and last update. Returns, partial payments and cancelled orders each need agreed treatment.",
+          "For example, a shop owner wants to know each morning which paid orders have still not gone out. The report connects payment with fulfilment by order number. We separately agree how to treat returns, partial payments and cancelled orders.",
           "We shape the scope around the questions you need answered. Your starting point may be one report for one person. We agree its columns, filters and delivery method before extending the scope to further sources or views."
         ]
       },
@@ -351,9 +351,9 @@
         "title": "Sources and metric definitions",
         "subtitle": "Each measure has an agreed definition, reporting period and update frequency.",
         "paragraphs": [
-          "We check where data can be retrieved and how to identify records about the same case. We agree what amounts, dates and statuses mean, including whether sales include returns and tax. Where a connection between tools is missing, we can build an [integration](/software/integrations/) while keeping your existing software in use.",
-          "The report shows the period it covers and its update status. We agree how to flag missing records, delayed sources and failed data retrieval. Missing payment information should not automatically become a zero amount. We also define whether recipients see the last successful result with a warning or whether the report is withheld until the error is resolved.",
-          "Access follows the recipient's role. An owner may see the full summary, while an employee sees only assigned cases. For dashboards, we agree sign-in and permissions; for distributed reports, we agree the recipients. Before connecting sources, we define the required read permissions, where data will be stored and deletion arrangements appropriate to the project."
+          "We check where data can be retrieved from and how to identify records about the same case. We also agree what each number means, because “sales” can be counted in several ways. Where a connection between tools is missing, we can build an [integration](/software/integrations/).",
+          "The report always shows the period it covers and the time of its last update. We agree separate rules for missing and delayed data, so that nobody mistakes incomplete data for a finished result.",
+          "Each recipient sees what they need for their work. Before connecting sources, we define the read permissions, where data will be stored and deletion arrangements appropriate to the project."
         ]
       },
       {
@@ -416,7 +416,7 @@
         "title": "From code change to deployment",
         "subtitle": "Review, tests and verification of the running release.",
         "paragraphs": [
-          "Before implementation, we agree the behaviour and how to verify it. Changes go through type checking, code review and tests appropriate to the risk: unit, integration or end-to-end. We also check permissions, invalid input, form behaviour and the effect of a failed request.",
+          "Before implementation, we agree the behaviour and how to verify it. Changes go through type checking and code review, and we choose tests to match the risk. We also check permissions, invalid input and the effect of a failed request.",
           "The release process includes environment configuration, migration checks, deployment and verification of the running version. We agree a rollback approach and how to observe errors after release. Logs should connect a problem with the operation, environment and application version.",
           "When coding agents are involved, tasks, context and change boundaries are defined in advance. Generated code goes through the same review and tests as any other change. Contract work can cover an independent task, module development or ongoing technical support for a product. To define the scope, describe the current system, the change you need and any important technical constraints."
         ]

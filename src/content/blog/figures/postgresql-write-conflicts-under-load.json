@@ -229,14 +229,14 @@
   "results": {
     "type": "bars",
     "title": {
-      "pl": "Przed zmianą i po niej",
-      "en": "Before and after the change"
+      "pl": "Wyniki testu przed poprawką i po niej",
+      "en": "Test results before and after the fix"
     },
     "groups": [
       {
         "label": {
           "pl": "Wiadomości zakończone konfliktem, gdy w dwie sekundy wchodzi 300 symulowanych osób",
-          "en": "Messages with a conflict, 300 simulated people within two seconds"
+          "en": "Messages that ended in a conflict when 300 simulated people arrived within two seconds"
         },
         "bars": [
           {
@@ -261,7 +261,7 @@
       {
         "label": {
           "pl": "Czas, w którym w tym samym teście zmieściło się 95% wiadomości",
-          "en": "Time within which 95% of messages were sent, the same test"
+          "en": "Time in which 95% of messages were sent in the same test"
         },
         "bars": [
           {
@@ -291,8 +291,8 @@
       },
       {
         "label": {
-          "pl": "Najwyższy ruch, przy którym limity były zachowane",
-          "en": "Highest traffic within the limits"
+          "pl": "Najwyższy ruch, przy którym test mieścił się w ustalonych limitach",
+          "en": "Highest traffic at which the test stayed within the agreed limits"
         },
         "bars": [
           {

@@ -53,6 +53,15 @@ const types = {
         html: (locale, figure) => `<div class="table-scroll" tabindex="0"><table class="fig-records" data-stacks><thead><tr><th scope="col">${say(locale, figure.moment)}</th>${figure.columns.map(column => `<th scope="col"><code>${say(locale, column)}</code></th>`).join('')}${figure.note ? `<th scope="col">${say(locale, figure.note)}</th>` : ''}</tr></thead><tbody>${figure.rows.map(row => `<tr><th scope="row">${say(locale, row.label)}</th>${row.cells.map((cell, index) => `<td${row.changed?.includes(index) ? ' data-changed' : ''} data-column="${say(locale, figure.columns[index])}"><code>${say(locale, cell)}</code></td>`).join('')}${row.note ? `<td data-column="${say(locale, figure.note)}">${say(locale, row.note)}</td>` : ''}</tr>`).join('')}</tbody></table></div>`,
         text: (locale, figure) => [[figure.moment, ...figure.columns, ...(figure.note ? [figure.note] : [])], ...figure.rows.map(row => [row.label, ...row.cells, ...(row.note ? [row.note] : [])])].flatMap((cells, index) => [`| ${cells.map(cell => pick(locale, cell)).join(' | ')} |`, ...(index === 0 ? [`|${'---|'.repeat(cells.length)}`] : [])]),
     },
+    // A comparison or a list of cases. On a phone it stays a table only while its columns are narrow.
+    table: {
+        html: (locale, figure) => {
+            const width = figure.columns.reduce((sum, column, index) => sum + Math.max(...[column, ...figure.rows.map(row => row[index])].map(cell => String(pick(locale, cell)).length)), 0);
+            const label = index => ` data-column="${say(locale, figure.columns[index])}"`;
+            return `<div class="table-scroll" tabindex="0"><table class="fig-table"${width > 44 ? ' data-stacks' : ''}><thead><tr>${figure.columns.map(column => `<th scope="col">${say(locale, column)}</th>`).join('')}</tr></thead><tbody>${figure.rows.map(row => `<tr>${row.map((cell, index) => index === 0 ? `<th scope="row">${say(locale, cell)}</th>` : `<td${label(index)}>${say(locale, cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        },
+        text: (locale, figure) => [figure.columns, ...figure.rows].flatMap((cells, index) => [`| ${cells.map(cell => pick(locale, cell)).join(' | ')} |`, ...(index === 0 ? [`|${'---|'.repeat(cells.length)}`] : [])]),
+    },
     // A quoted conversation; `side` 1 is the assistant.
     dialog: {
         html: (locale, figure) => `<ol class="fig-dialog">${figure.messages.map(item => `<li data-side="${item.side}"${tone(item.tone)}><b>${say(locale, item.who)}</b><p>${say(locale, item.text)}</p></li>`).join('')}</ol>`,

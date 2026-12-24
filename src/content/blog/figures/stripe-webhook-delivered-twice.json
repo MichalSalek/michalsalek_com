@@ -113,8 +113,8 @@
         "lane": 1,
         "tone": "done",
         "text": {
-          "pl": "Odpowiada 200",
-          "en": "Answers 200"
+          "pl": "Odpowiada kodem 200",
+          "en": "Responds with 200"
         }
       }
     ]
@@ -527,8 +527,8 @@
   "lost-mail": {
     "type": "sequences",
     "title": {
-      "pl": "Trzy kolejności i awaria w połowie",
-      "en": "Three sequences and a crash halfway through"
+      "pl": "Zapis, e-mail i awaria w połowie",
+      "en": "A write, an email and a crash halfway through"
     },
     "rows": [
       {
