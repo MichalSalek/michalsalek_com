@@ -39,7 +39,7 @@ for (const locale of site.locales) {
         const lines = [`# ${title}`, '', `HTML: ${pageUrl(locale, path)}`, `Language: ${locale}`, ''];
         const post = findBlogPost(path);
         // An article keeps its own Markdown, with code blocks and tables; other pages are read from the exported HTML.
-        if (post) lines.push(`Author: ${site.owner}`, `Published: ${post.publishedAt}`, `Updated: ${post.updatedAt}`, '', post[locale].description, '', articleSource(locale, await readFile(`src/content/blog/${locale}/${post.slug}.md`, 'utf8'), site.origin), '');
+        if (post) lines.push(`Author: ${site.owner}`, `Published: ${post.publishedAt}`, `Updated: ${post.updatedAt}`, '', post[locale].description, '', articleSource(locale, await readFile(`src/content/blog/${locale}/${post.slug}.md`, 'utf8'), site.origin, JSON.parse(await readFile(`src/content/blog/figures/${post.slug}.json`, 'utf8'))), '');
         else for (const element of document.querySelectorAll('main h2, main h3, main p, main li, main dt, main dd, main figcaption, main [data-context-diagram], main figure[data-asset-kind="screenshot"] img')) {
             const diagram = element.closest('[data-context-diagram]');
             if (diagram) {

@@ -2,7 +2,7 @@
   {
     "slug": "ai-shopping-assistant-without-invented-prices",
     "publishedAt": "2026-12-23",
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "cover": "demo-shop-assistant",
     "contactTopic": "ai-assistant",
     "projects": [
@@ -20,7 +20,7 @@
   {
     "slug": "how-much-an-ai-assistant-costs-to-run",
     "publishedAt": "2026-12-23",
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "cover": "demo-shop-assistant",
     "contactTopic": "ai",
     "projects": [
@@ -28,17 +28,17 @@
     ],
     "pl": {
       "title": "Ile kosztuje działanie asystenta AI: jak policzyć to samemu",
-      "description": "Wzór na miesięczny koszt modelu językowego, przykład dla 1000 rozmów z cenami sześciu modeli i lista rzeczy, których ta kwota nie obejmuje."
+      "description": "Wzór i kalkulator miesięcznego kosztu modelu językowego, porównanie sześciu modeli oraz powód, dla którego rozmowa po polsku kosztuje więcej niż po angielsku."
     },
     "en": {
       "title": "What an AI assistant costs to run and how to work it out",
-      "description": "A formula for the monthly cost of a language model, an example for 1,000 conversations with the prices of six models, and what that amount leaves out."
+      "description": "A formula and a calculator for the monthly cost of a language model, a comparison of six models, and what raises the bill besides the number of conversations."
     }
   },
   {
     "slug": "postgresql-write-conflicts-under-load",
     "publishedAt": "2026-12-23",
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "cover": "demo-nailfolio",
     "contactTopic": "backend",
     "projects": [
@@ -56,7 +56,7 @@
   {
     "slug": "stripe-webhook-delivered-twice",
     "publishedAt": "2026-12-23",
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "cover": "demo-nailfolio",
     "contactTopic": "integrations",
     "projects": [
@@ -74,7 +74,7 @@
   {
     "slug": "when-an-ai-provider-stops-answering",
     "publishedAt": "2026-12-23",
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "cover": "demo-shop-assistant",
     "contactTopic": "ai",
     "projects": [
@@ -82,11 +82,11 @@
     ],
     "pl": {
       "title": "Co zrobić, gdy dostawca modelu AI przestaje odpowiadać",
-      "description": "Co powinien zobaczyć klient, kiedy wystarczy jeden dostawca, które błędy ponawiać i jak wliczać do budżetu nieudane próby."
+      "description": "Co powinien zobaczyć klient, jak działa dzienny limit tokenów, kiedy wystarczy jeden dostawca i jak wliczać do budżetu nieudane próby."
     },
     "en": {
       "title": "What to do when an AI model provider stops answering",
-      "description": "What the customer should see, when one provider is enough, which errors to retry and how to include failed attempts in the budget."
+      "description": "What the customer should see, how a daily token limit works, when one provider is enough and how to include failed attempts in the budget."
     }
   }
 ]

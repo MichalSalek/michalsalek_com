@@ -1,0 +1,13 @@
+import type {Locale} from './site.mjs';
+export type Localized = string | Record<Locale, string>;
+export type CostInputs = {conversations: number; messages: number; calls: number; inputTokens: number; outputTokens: number};
+export type PricedModel = {name: string; input: number; output: number};
+export type CalculatorFigure = {type: 'calculator'; title: Localized; caption?: Localized; defaults: CostInputs; models: PricedModel[]};
+export type Figure = CalculatorFigure | {type: string; title: Localized; caption?: Localized; asset?: string; [field: string]: unknown};
+export type Figures = Record<string, Figure>;
+export type FigureMedia = {id: string; src: string; srcSet?: string; width: number; height: number; alt: string; mobile?: {src: string; width: number; height: number}};
+export function monthlyCost(inputs: CostInputs, model: PricedModel): number;
+export function money(locale: Locale, value: number): string;
+export function renderFigure(locale: Locale, id: string, figure: Figure, media?: FigureMedia): string;
+export function figureText(locale: Locale, figure: Figure): string;
+export function figureProblems(figures: Figures, sources: Partial<Record<Locale, string>>): string[];

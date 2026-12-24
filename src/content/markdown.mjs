@@ -1,23 +1,44 @@
 import {Marked} from 'marked';
+import {figureText, renderFigure} from './figures.mjs';
 import {pageHref} from './site.mjs';
 import {keepShortWords} from './typography.mjs';
 
-const blocks = new Set(['space', 'heading', 'paragraph', 'list', 'list_item', 'code', 'blockquote', 'table', 'hr', 'text', 'strong', 'em', 'codespan', 'link', 'br', 'escape', 'checkbox']);
+const allowed = new Set(['space', 'heading', 'paragraph', 'list', 'list_item', 'code', 'blockquote', 'table', 'hr', 'text', 'strong', 'em', 'codespan', 'link', 'br', 'escape', 'checkbox', 'figure']);
+const figureLine = /^\[\[figure:([a-z0-9-]+)\]\](?:\n+|$)/;
+const calculatorMark = id => `<!--calculator:${id}-->`;
 const plain = value => value.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (_, name) => ({amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'"})[name]);
 export const headingId = value => value.toLowerCase().replaceAll('ł', 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /**
  * Turns an article into static HTML at build time, so no Markdown code reaches the browser.
  * Headings start at level two, internal links follow the page language, raw HTML and images are refused.
+ * A line `[[figure:name]]` places a figure from the article's data. A calculator is interactive, so it ends one
+ * block of HTML and the page renders it itself.
  */
-export function renderArticle(locale, markdown) {
+export function renderArticle(locale, markdown, figures = {}, media = {}) {
     const headings = [];
+    const calculators = {};
     const parser = new Marked({
         walkTokens(token) {
-            if (!blocks.has(token.type)) throw new Error(`Unsupported Markdown in an article: ${token.type} ${String(token.raw).slice(0, 60)}`);
+            if (!allowed.has(token.type)) throw new Error(`Unsupported Markdown in an article: ${token.type} ${String(token.raw).slice(0, 60)}`);
             if (token.type === 'heading' && ![2, 3].includes(token.depth)) throw new Error(`An article uses headings of level 2 and 3: ${token.text}`);
             if (token.type === 'text' && !token.tokens) token.text = keepShortWords(locale, token.text);
         },
+        extensions: [{
+            name: 'figure', level: 'block',
+            start: source => source.match(/^\[\[figure:/m)?.index,
+            tokenizer(source) {
+                const match = figureLine.exec(source);
+                return match ? {type: 'figure', raw: match[0], id: match[1]} : undefined;
+            },
+            renderer({id}) {
+                const figure = figures[id];
+                if (!figure) throw new Error(`Unknown figure in an article: ${id}`);
+                if (figure.type !== 'calculator') return renderFigure(locale, id, figure, media[id]);
+                calculators[id] = figure;
+                return calculatorMark(id);
+            },
+        }],
         renderer: {
             heading({tokens, depth}) {
                 const html = this.parser.parseInline(tokens), title = plain(html), id = headingId(title);
@@ -37,10 +58,14 @@ export function renderArticle(locale, markdown) {
         },
     });
     const html = parser.parse(markdown).replaceAll('<pre>', '<pre tabindex="0">');
-    return {html, headings: headings.filter(heading => heading.depth === 2).map(({id, title}) => ({id, title})), words: plain(html).split(/\s+/).filter(Boolean).length};
+    const blocks = html.split(/(<!--calculator:[a-z0-9-]+-->)/).filter(part => part.trim()).map(part => {
+        const id = part.match(/^<!--calculator:([a-z0-9-]+)-->$/)?.[1];
+        return id ? {calculator: calculators[id]} : {html: part};
+    });
+    return {html, blocks, headings: headings.filter(heading => heading.depth === 2).map(({id, title}) => ({id, title})), words: plain(html).split(/\s+/).filter(Boolean).length};
 }
 
-/** The article for Markdown mirrors: the same text with links that work outside the site. */
-export function articleSource(locale, markdown, origin) {
-    return markdown.trim().replace(/\]\((\/[^)]*)\)/g, (_, href) => `](${origin}${pageHref(locale, href)})`);
+/** The article for Markdown mirrors: figures as text and links that work outside the site. */
+export function articleSource(locale, markdown, origin, figures = {}) {
+    return markdown.trim().replace(/^\[\[figure:([a-z0-9-]+)\]\]$/gm, (_, id) => figureText(locale, figures[id])).replace(/\]\((\/[^)]*)\)/g, (_, href) => `](${origin}${pageHref(locale, href)})`);
 }

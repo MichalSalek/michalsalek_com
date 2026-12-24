@@ -1,0 +1,157 @@
+{
+  "tokens": {
+    "type": "tokens",
+    "title": {
+      "pl": "To samo pytanie w kawałkach, które liczy dostawca",
+      "en": "The same question in the pieces that a provider counts"
+    },
+    "caption": {
+      "pl": "Tak dzieli tekst o200k, narzędzie używane w modelach OpenAI.",
+      "en": "This is how text is split by o200k, a tool used in OpenAI models."
+    },
+    "sentences": [
+      {
+        "label": {
+          "pl": "Po polsku",
+          "en": "In Polish"
+        },
+        "pieces": [
+          "Czy",
+          " mog",
+          "ę",
+          " zw",
+          "ró",
+          "cić",
+          " zap",
+          "arz",
+          "acz",
+          ",",
+          " jeśli",
+          " mi",
+          " się",
+          " nie",
+          " spod",
+          "oba",
+          "?"
+        ]
+      },
+      {
+        "label": {
+          "pl": "Po angielsku",
+          "en": "In English"
+        },
+        "pieces": [
+          "Can",
+          " I",
+          " return",
+          " the",
+          " dr",
+          "ipper",
+          " if",
+          " I",
+          " don't",
+          " like",
+          " it",
+          "?"
+        ]
+      }
+    ]
+  },
+  "calculator": {
+    "type": "calculator",
+    "title": {
+      "pl": "Policz koszt dla swojej liczby rozmów",
+      "en": "Work out the cost for your number of conversations"
+    },
+    "caption": {
+      "pl": "Koszt policzony według cenników dostawców z 23 grudnia 2026.",
+      "en": "Cost worked out from the providers’ price lists of 23 December 2026."
+    },
+    "defaults": {
+      "conversations": 1000,
+      "messages": 6,
+      "calls": 2,
+      "inputTokens": 1700,
+      "outputTokens": 300
+    },
+    "models": [
+      {
+        "name": "Claude Haiku 5.5",
+        "input": 0.1,
+        "output": 0.5
+      },
+      {
+        "name": "gpt-6-luna",
+        "input": 0.1,
+        "output": 0.5
+      },
+      {
+        "name": "Gemini 3.5 Flash-Lite",
+        "input": 0.3,
+        "output": 2.5
+      },
+      {
+        "name": "Claude Sonnet 5.6",
+        "input": 2,
+        "output": 10
+      },
+      {
+        "name": "Claude Opus 5.6",
+        "input": 4,
+        "output": 20
+      },
+      {
+        "name": "gpt-6.3-astra",
+        "input": 8,
+        "output": 40
+      }
+    ]
+  },
+  "growing-conversation": {
+    "type": "columns",
+    "title": {
+      "pl": "Każda kolejna wiadomość kosztuje więcej",
+      "en": "Each new message costs more"
+    },
+    "caption": {
+      "pl": "Przykład: 825 tokenów stałej instrukcji i 250 tokenów na każdą wymianę zdań.",
+      "en": "Example: 825 tokens of fixed instructions and 250 tokens for each exchange."
+    },
+    "axis": {
+      "pl": "Tokeny wejściowe przy co drugiej wiadomości klienta",
+      "en": "Input tokens for every second customer message"
+    },
+    "items": [
+      {
+        "label": "2",
+        "value": 1325,
+        "text": "1325"
+      },
+      {
+        "label": "4",
+        "value": 1825,
+        "text": "1825"
+      },
+      {
+        "label": "6",
+        "value": 2325,
+        "text": "2325"
+      },
+      {
+        "label": "8",
+        "value": 2825,
+        "text": "2825"
+      },
+      {
+        "label": "10",
+        "value": 3325,
+        "text": "3325"
+      },
+      {
+        "label": "12",
+        "value": 3825,
+        "text": "3825"
+      }
+    ]
+  }
+}

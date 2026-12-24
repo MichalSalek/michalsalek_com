@@ -1,0 +1,176 @@
+{
+  "one-question": {
+    "type": "lanes",
+    "title": {
+      "pl": "Droga jednego pytania",
+      "en": "The path of one question"
+    },
+    "caption": {
+      "pl": "Klient pisze: „coś do porannej kawy, do 40 euro”.",
+      "en": "A customer writes: “something for my morning coffee, up to €40”."
+    },
+    "lanes": [
+      {
+        "pl": "Model",
+        "en": "Model"
+      },
+      {
+        "pl": "Kod sklepu",
+        "en": "Shop code"
+      }
+    ],
+    "events": [
+      {
+        "lane": 0,
+        "text": {
+          "pl": "Wybiera wyszukiwanie: kawa, najwyżej 40 euro",
+          "en": "Chooses a search: coffee, at most 40 euros"
+        }
+      },
+      {
+        "lane": 1,
+        "text": {
+          "pl": "Sprawdza podane kryteria",
+          "en": "Checks the criteria"
+        }
+      },
+      {
+        "lane": 1,
+        "text": {
+          "pl": "Odrzuca droższe produkty, a resztę układa według podobieństwa",
+          "en": "Drops dearer products and ranks the rest by similarity"
+        }
+      },
+      {
+        "lane": 1,
+        "text": {
+          "pl": "Opisuje wyniki i wstawia ceny z katalogu",
+          "en": "Describes the results and fills in catalogue prices"
+        }
+      },
+      {
+        "lane": 0,
+        "text": {
+          "pl": "Może dopisać krótką radę",
+          "en": "May add short advice"
+        }
+      },
+      {
+        "lane": 1,
+        "tone": "done",
+        "text": {
+          "pl": "Sprawdza radę i dopiero wtedy ją pokazuje",
+          "en": "Checks the advice and only then shows it"
+        }
+      }
+    ]
+  },
+  "chat": {
+    "type": "screenshot",
+    "asset": "demo-shop-assistant",
+    "title": {
+      "pl": "To samo pytanie w działającym demo",
+      "en": "The same question in the live demo"
+    },
+    "caption": {
+      "pl": "Kartę produktu i cenę wstawił sklep, nie model.",
+      "en": "The product card and the price come from the shop, not from the model."
+    }
+  },
+  "similarity": {
+    "type": "bars",
+    "title": {
+      "pl": "Produkty najbliższe zapytaniu „coś do porannej kawy”",
+      "en": "Products closest to “something for morning coffee”"
+    },
+    "caption": {
+      "pl": "Im wyższa liczba, tym bliższe znaczenie. Pomiar obejmuje produkty z katalogu demo do 40 euro.",
+      "en": "The higher the number, the closer the meaning. Measured for products up to 40 euros in the demo catalogue."
+    },
+    "groups": [
+      {
+        "max": 0.5,
+        "bars": [
+          {
+            "label": {
+              "pl": "Szklana karafka",
+              "en": "Glass carafe"
+            },
+            "value": 0.45,
+            "text": {
+              "pl": "0,45",
+              "en": "0.45"
+            }
+          },
+          {
+            "label": {
+              "pl": "Młynek do kawy",
+              "en": "Coffee grinder"
+            },
+            "value": 0.431,
+            "text": {
+              "pl": "0,43",
+              "en": "0.43"
+            }
+          },
+          {
+            "label": {
+              "pl": "Zaparzacz do kawy",
+              "en": "Coffee dripper"
+            },
+            "value": 0.412,
+            "text": {
+              "pl": "0,41",
+              "en": "0.41"
+            }
+          },
+          {
+            "label": {
+              "pl": "Kubek termiczny",
+              "en": "Travel mug"
+            },
+            "value": 0.387,
+            "text": {
+              "pl": "0,39",
+              "en": "0.39"
+            }
+          },
+          {
+            "label": {
+              "pl": "Kubek na szczoteczki do zębów",
+              "en": "Toothbrush cup"
+            },
+            "value": 0.378,
+            "text": {
+              "pl": "0,38",
+              "en": "0.38"
+            },
+            "tone": "accent"
+          },
+          {
+            "label": {
+              "pl": "Kubki ceramiczne",
+              "en": "Ceramic mugs"
+            },
+            "value": 0.378,
+            "text": {
+              "pl": "0,38",
+              "en": "0.38"
+            }
+          },
+          {
+            "label": {
+              "pl": "Zaparzacz do herbaty",
+              "en": "Tea infuser"
+            },
+            "value": 0.344,
+            "text": {
+              "pl": "0,34",
+              "en": "0.34"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

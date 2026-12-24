@@ -152,5 +152,6 @@ test('all project pages have complete content and corresponding locale structure
 
 test('Polish one-letter words stay with the next word', () => {
     assert.equal(keepShortWords('pl', 'Praca w domu i w biurze (z psem)'), 'Praca w\u00a0domu i\u00a0w\u00a0biurze (z\u00a0psem)');
+    assert.equal(keepShortWords('pl', '1 000 000 tokenów, 29 400 i 2026 1234'), '1\u00a0000\u00a0000 tokenów, 29\u00a0400 i\u00a02026 1234');
     assert.equal(keepShortWords('en', 'I work in a studio'), 'I work in a studio');
 });

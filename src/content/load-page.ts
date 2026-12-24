@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 import type { VisualAsset } from './visuals.mjs';
 import {portfolioProjects, portfolioPath, findPortfolioProject, sourceLink, type PortfolioContent, type PortfolioProject, type ProjectKind, type ProjectLink} from './portfolio.mjs';
 import {blogPath, blogPosts, findBlogPost, postsForProject} from './blog.mjs';
-import {renderArticle} from './markdown.mjs';
+import type {FigureMedia, Figures} from './figures.mjs';
+import {renderArticle, type ArticleBlock} from './markdown.mjs';
 import {getPageMetadata} from './page-metadata.mjs';
 import {keepShortWords} from './typography.mjs';
 import {compileEditorial, type EditorialDocument} from './editorial.mjs';
@@ -22,7 +23,7 @@ export type ProjectPage = Omit<PortfolioContent, 'decisions'> & {
 };
 export type BlogEntry = {path: PagePath; title: string; description: string; publishedAt: string};
 export type BlogArticle = BlogEntry & {
-    slug: string; updatedAt: string; html: string; minutes: number; headings: {id: string; title: string}[];
+    slug: string; updatedAt: string; blocks: ArticleBlock[]; minutes: number; headings: {id: string; title: string}[];
     projects: {path: PagePath; title: string}[]; next: {path: PagePath; title: string} | null;
 };
 export type SitePageProps = {
@@ -49,7 +50,7 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
     const articles = locale === 'pl' ? (await import('./pl-articles.json')).default : (await import('./en-articles.json')).default;
     const serviceArticle = articles[path.slice(1, -1) as keyof typeof articles];
     const cards = path === '/' ? dictionary.cards.software : path === '/sound/' ? dictionary.cards.sound : [];
-    const manifest = JSON.parse(await readFile('public/service-visuals/manifest.json', 'utf8')) as Record<Locale, Partial<Record<PagePath, {card: VisualAsset | null; hero: VisualAsset | null; share?: VisualAsset | null; article?: ArticleMedia[]}>>>;
+    const manifest = JSON.parse(await readFile('public/service-visuals/manifest.json', 'utf8')) as Record<Locale, Partial<Record<PagePath, {card: VisualAsset | null; hero: VisualAsset | null; share?: VisualAsset | null; article?: ArticleMedia[]; figures?: Record<string, FigureMedia>}>>>;
     const artwork = manifest[locale][path]?.hero ?? null;
     const portfolioArtwork = (item: PortfolioProject) => {
         const media = manifest[locale][portfolioPath(item)]?.hero;
@@ -83,10 +84,11 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
     const post = findBlogPost(path);
     let article: BlogArticle | null = null;
     if (post) {
-        const {html, headings, words} = renderArticle(locale, await readFile(`src/content/blog/${locale}/${post.slug}.md`, 'utf8'));
+        const figures = JSON.parse(await readFile(`src/content/blog/figures/${post.slug}.json`, 'utf8')) as Figures;
+        const {blocks, headings, words} = renderArticle(locale, await readFile(`src/content/blog/${locale}/${post.slug}.md`, 'utf8'), figures, manifest[locale][path]?.figures);
         const following = blogPosts[(blogPosts.indexOf(post) + 1) % blogPosts.length];
         article = {
-            ...entry(post), slug: post.slug, updatedAt: post.updatedAt, html, headings, minutes: Math.max(1, Math.round(words / 200)),
+            ...entry(post), slug: post.slug, updatedAt: post.updatedAt, blocks, headings, minutes: Math.max(1, Math.round(words / 200)),
             projects: post.projects.map(id => pageLink(portfolioPath(portfolioProjects.find(item => item.id === id)!))),
             next: following === post ? null : {path: blogPath(following), title: tidy(following[locale].title)},
         };

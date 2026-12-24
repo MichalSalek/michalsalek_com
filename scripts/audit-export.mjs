@@ -153,7 +153,10 @@ for (const locale of site.locales) {
             assert.equal(posting?.headline, post[locale].title, `${label}: article schema`);
             assert.deepEqual([posting.datePublished, posting.dateModified], [post.publishedAt, post.updatedAt], `${label}: article dates`);
             assert(attr('meta[property="og:image"]', 'content').startsWith(`${site.origin}/service-visuals/`), `${label}: article preview image`);
-            assert(mirror.includes(articleSource(locale, source, site.origin)), `${label}: complete article in Markdown`);
+            const figures = JSON.parse(await readFile(`src/content/blog/figures/${post.slug}.json`, 'utf8'));
+            assert(mirror.includes(articleSource(locale, source, site.origin, figures)), `${label}: complete article in Markdown`);
+            assert.equal(all('[data-blog-article] figure').length, Object.keys(figures).length, `${label}: every figure on the page`);
+            for (const image of all('[data-blog-article] figure img')) assert(image.getAttribute('src').startsWith('/service-visuals/') && image.alt.trim(), `${label}: published screen with a description`);
             const titles = [...source.matchAll(/^## (.+)$/gm)].map(match => match[1].trim());
             assert.deepEqual(all('[data-blog-article] h2').map(heading => visible(heading.textContent)), titles.map(visible), `${label}: article sections`);
             assert.equal(all('[data-blog-article] nav a').length, titles.length, `${label}: article contents`);

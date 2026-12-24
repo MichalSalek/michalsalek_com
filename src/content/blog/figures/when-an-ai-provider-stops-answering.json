@@ -1,0 +1,111 @@
+{
+  "daily-limit": {
+    "type": "timeline",
+    "title": {
+      "pl": "Piętnaście minut z wyczerpanym limitem",
+      "en": "Fifteen minutes with a used-up limit"
+    },
+    "caption": {
+      "pl": "Zapis z testów demo, 16 listopada 2026, czas UTC. Limit wynosił 200 000 tokenów na dobę.",
+      "en": "From the tests of the demo, 16 November 2026, UTC. The limit was 200,000 tokens a day."
+    },
+    "events": [
+      {
+        "time": "04:41:36",
+        "tone": "stop",
+        "title": {
+          "pl": "Odmowa",
+          "en": "Refusal"
+        },
+        "detail": {
+          "pl": "Zużyto już 199 453 tokeny, a na zapytanie trzeba 2390. „Spróbuj za 797 sekund”.",
+          "en": "199,453 tokens had been used, and the request needed 2,390. “Try again in 797 seconds”."
+        }
+      },
+      {
+        "time": "04:55:33",
+        "tone": "done",
+        "title": {
+          "pl": "Odpowiedź",
+          "en": "An answer"
+        },
+        "detail": {
+          "pl": "Po odczekaniu przechodzi jedno zapytanie i zużywa 1974 tokeny.",
+          "en": "After the wait, one request goes through and uses 1,974 tokens."
+        }
+      },
+      {
+        "time": {
+          "pl": "Zaraz potem",
+          "en": "Right after"
+        },
+        "tone": "stop",
+        "title": {
+          "pl": "Znowu odmowa",
+          "en": "Another refusal"
+        },
+        "detail": {
+          "pl": "Zużyto już 199 204 tokeny, a na zapytanie trzeba 2011. „Spróbuj za 525 sekund”.",
+          "en": "199,204 tokens had been used, and the request needed 2,011. “Try again in 525 seconds”."
+        }
+      }
+    ]
+  },
+  "decision": {
+    "type": "tree",
+    "title": {
+      "pl": "Co zrobić z nieudanym zapytaniem",
+      "en": "What to do with a failed request"
+    },
+    "caption": {
+      "pl": "Przed każdą próbą program sprawdza jeszcze, czy nie skończył się budżet.",
+      "en": "Before every attempt, the program also checks whether the budget has run out."
+    },
+    "questions": [
+      {
+        "question": {
+          "pl": "Brak połączenia, przekroczony czas albo zły klucz?",
+          "en": "No connection, a timeout or a wrong key?"
+        },
+        "answer": {
+          "pl": "Pomiń dostawcę do końca partii i zapytaj następnego.",
+          "en": "Skip the provider for the rest of the batch and ask the next one."
+        }
+      },
+      {
+        "question": {
+          "pl": "Limit na minutę?",
+          "en": "A per-minute limit?"
+        },
+        "answer": {
+          "pl": "Przy włączonym ponawianiu poczekaj i zapytaj jeszcze raz, w ramach łącznego limitu czekania. Bez niego pomiń dostawcę.",
+          "en": "With retries switched on, wait and ask again within the total waiting limit. Without them, skip the provider."
+        }
+      },
+      {
+        "question": {
+          "pl": "Limit dzienny albo nieznany?",
+          "en": "A daily or unknown limit?"
+        },
+        "answer": {
+          "pl": "Pomiń dostawcę do końca partii i zapytaj następnego.",
+          "en": "Skip the provider for the rest of the batch and ask the next one."
+        }
+      },
+      {
+        "question": {
+          "pl": "Błąd serwera albo odpowiedź nie do użycia?",
+          "en": "A server error or an unusable answer?"
+        },
+        "answer": {
+          "pl": "Zapytaj następnego. Ten dostawca zostaje na liście.",
+          "en": "Ask the next one. This provider stays on the list."
+        }
+      }
+    ],
+    "otherwise": {
+      "pl": "Zwróć odpowiedź i zapisz, który dostawca jej udzielił.",
+      "en": "Return the answer and record which provider gave it."
+    }
+  }
+}

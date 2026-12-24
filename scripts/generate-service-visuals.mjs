@@ -76,6 +76,12 @@ for(const locale of site.locales){manifest[locale]={};const pages=new Set([...Ob
  manifest[locale]['/portfolio/']={card:null,hero:null,share:{...await derivative(cover,'share',{locale,title:portfolioIndex[locale].title}),alt:portfolioIndex[locale].title},article:[]};
  for(const [path,asset,title] of [['/blog/',blogPosts[0].cover,blogIndex[locale].title],...blogPosts.map(post=>[blogPath(post),post.cover,post[locale].title])])
   manifest[locale][path]={card:null,hero:null,share:{...await derivative(asset,'share',{locale,title,section:blogMessages[locale].name}),alt:title},article:[]};
+ // Screens shown inside articles; other figures are drawn from their data.
+ for(const post of blogPosts){
+  const figures=JSON.parse(await readFile(new URL(`../src/content/blog/figures/${post.slug}.json`,import.meta.url),'utf8'));const media={};
+  for(const [id,figure] of Object.entries(figures))if(figure.type==='screenshot')media[id]={...await derivative(figure.asset,'wide',undefined,locale),alt:catalog.find(entry=>entry.id===figure.asset).alt[locale]};
+  manifest[locale][blogPath(post)].figures=media;
+ }
 }
 await writeFile(new URL('manifest.json',output),JSON.stringify(manifest,null,2)+'\n');
 for(const file of await readdir(output))if(!keep.has(file))await unlink(new URL(file,output));

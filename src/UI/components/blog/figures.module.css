@@ -1,0 +1,80 @@
+/* Figures of blog articles. The markup comes from src/content/figures.mjs, so its class names are global. */
+.article :global(.fig) { padding: var(--space-3); margin: var(--space-4) 0; border: 1px solid var(--site-border); font-size: .9375rem; line-height: 1.5; }
+/* :where() keeps the resets weaker than every rule below them. */
+.article :global(.fig) :where(p, ul, ol) { margin: 0; padding: 0; }
+.article :global(.fig) :where(ul, ol) { list-style: none; }
+.article :global(.fig) :where(li + li) { margin-top: 0; }
+.article :global(.fig) :where(strong, b) { color: var(--site-ink); font-weight: 600; }
+.article :global(.fig) figcaption { margin-bottom: var(--space-3); }
+.article :global(.fig) figcaption strong { font-size: 1.0625rem; line-height: 1.35; }
+.article :global(.fig) figcaption p { margin-top: var(--space-1); }
+.article :global(.fig-heading) { color: var(--site-ink); font-weight: 600; }
+.article :global(.fig-groups) { display: grid; gap: var(--space-3); }
+
+.article :global(.fig-bars) { display: grid; gap: 12px; }
+.article :global(.fig-heading) + :global(.fig-bars) { margin-top: 12px; }
+.article :global(.fig-bars) > li { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) minmax(5.5rem, auto); align-items: center; gap: var(--space-2); }
+.article :global(.fig-track) { display: block; height: 20px; background: var(--site-tint); }
+.article :global(.fig-track) > span { display: block; height: 100%; min-width: 2px; background: var(--site-muted); }
+.article :global(.fig-bars) > li[data-tone='accent'] :global(.fig-track) > span { background: var(--site-accent); }
+.article :global(.fig-value) { color: var(--site-ink); font-variant-numeric: tabular-nums; }
+
+.article :global(.fig-columns) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: 100%; gap: var(--space-2); height: 240px; }
+.article :global(.fig-columns) > li { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; text-align: center; }
+/* The value above and the label below take 3.5rem of the height, so the columns share the rest. */
+.article :global(.fig-column) { height: calc((100% - 3.5rem) * var(--share)); background: var(--site-accent); }
+.article :global(.fig-axis) { padding-top: 12px; text-align: center; }
+
+.article :global(.fig-lanes) { table-layout: fixed; margin: 0; font-size: inherit; line-height: inherit; border-collapse: separate; border-spacing: 0 6px; }
+.article :global(.fig-lanes) :is(th, td) { padding: 0; border: 0; }
+.article :global(.fig-lanes) th { padding: 0 var(--space-1) 6px; }
+.article :global(.fig-lanes) td:not(:empty) { padding: 10px 12px; border-left: 3px solid var(--site-muted); background: var(--site-tint); }
+.article :global(.fig-lanes) td[data-tone='stop'] { border-left-color: var(--site-accent); color: var(--site-accent); font-weight: 600; }
+.article :global(.fig-lanes) td[data-tone='wait'] { border-left-style: dashed; background: none; }
+.article :global(.fig-lanes) td[data-tone='done'] { border-left-color: var(--site-ink); color: var(--site-ink); font-weight: 600; }
+
+.article :global(.fig-tree) > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-3); }
+.article :global(.fig-question) { padding: 12px; background: var(--site-tint); color: var(--site-ink); font-weight: 600; }
+.article :global(.fig-answer) { padding: 12px; border-left: 3px solid var(--site-accent); }
+.article :global(.fig-no) { grid-column: 1; padding: 8px 12px; border-left: 3px solid var(--site-border); }
+.article :global(.fig-tree) > li:last-child { grid-template-columns: minmax(0, 1fr); }
+.article :global(.fig-tree) > li:last-child :global(.fig-answer) { border-left-color: var(--site-ink); color: var(--site-ink); font-weight: 600; }
+
+.article :global(.fig-failures) { display: grid; gap: var(--space-2); counter-reset: step; }
+.article :global(.fig-failures) > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3); counter-increment: step; }
+.article :global(.fig-failures) > li > div:first-child { padding-left: 2rem; }
+.article :global(.fig-failures) > li > div:first-child > strong::before { content: counter(step) '.'; float: left; margin-left: -2rem; }
+.article :global(.fig-failure) { padding: 12px; border-left: 3px solid var(--site-accent); background: var(--site-tint); }
+
+.article :global(.fig-timeline) > li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-2); padding-bottom: var(--space-2); }
+.article :global(.fig-timeline) > li > div { padding-left: var(--space-2); border-left: 3px solid var(--site-border); }
+.article :global(.fig-timeline) > li[data-tone='stop'] > div { border-left-color: var(--site-accent); }
+.article :global(.fig-timeline) > li[data-tone='done'] > div { border-left-color: var(--site-ink); }
+.article :global(.fig-timeline) > li:last-child { padding-bottom: 0; }
+.article :global(.fig-time) { color: var(--site-ink); font-variant-numeric: tabular-nums; }
+
+.article :global(.fig-pages) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.article :global(.fig-pages) > li { padding: 12px; background: var(--site-tint); }
+.article :global(.fig-pages) > li[data-tone='stop'] { outline: 2px solid var(--site-accent); }
+.article :global(.fig-pages) ul { display: grid; gap: 6px; margin-top: var(--space-1); }
+.article :global(.fig-pages) ul > li { padding: 6px 8px; border-left: 3px solid transparent; background: var(--site-surface); }
+.article :global(.fig) li[data-tone='first'] { border-left: 3px solid var(--site-ink); }
+.article :global(.fig) li[data-tone='second'] { border-left: 3px solid var(--site-accent); }
+.article :global(.fig-legend) { display: grid; gap: var(--space-1); margin-top: var(--space-2); }
+.article :global(.fig-legend) > li { padding-left: 10px; }
+
+.article :global(.fig-tokens) { display: flex; flex-wrap: wrap; gap: 4px; margin-top: var(--space-1); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.article :global(.fig-tokens) > span { padding: 4px 6px; background: var(--site-tint); color: var(--site-ink); }
+/* A wider gap marks the end of a word; it sits on the piece before, so a wrapped line starts flush. */
+.article :global(.fig-tokens) > span:has(+ [data-word]) { margin-right: 10px; }
+.article :global(.fig-screen) img { display: block; width: 100%; height: auto; border: 1px solid var(--site-border); }
+
+@media (max-width: 599px) {
+  .article :global(.fig) { padding: var(--space-2); }
+  .article :global(.fig-bars) > li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--space-1); }
+  .article :global(.fig-bars) :global(.fig-track) { grid-column: 1 / -1; grid-row: 2; }
+  .article :global(.fig-columns) { gap: 3px; height: 200px; font-size: .75rem; }
+  .article :global(.fig-lanes) td:not(:empty) { padding: 8px; overflow-wrap: break-word; hyphens: auto; }
+  .article :global(.fig-tree) > li, .article :global(.fig-failures) > li, .article :global(.fig-pages) { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .article :global(.fig-timeline) > li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}

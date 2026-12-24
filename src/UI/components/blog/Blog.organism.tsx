@@ -7,7 +7,9 @@ import {keepShortWords} from '@/src/content/typography.mjs';
 import {useLocale} from '@/src/i18n/context';
 import {AppLinkAtom} from '../AppLink.atom';
 import {ContactSection} from '../ContactSection.organism';
+import {CostCalculator} from './CostCalculator.molecule';
 import styles from './blog.module.css';
+import figures from './figures.module.css';
 
 function PublishedAt({date}: {date: string}) {
     const {locale} = useLocale();
@@ -31,7 +33,7 @@ export function BlogIndexPage({entries, title}: {entries: BlogEntry[]; title: st
     </Container>;
 }
 
-/** The article body is static HTML made from Markdown at build time; the page adds its frame and navigation. */
+/** The article body is static HTML made from Markdown at build time; only a calculator is a live component. */
 export function BlogArticlePage({article, title}: {article: BlogArticle; title: string}) {
     const {locale} = useLocale();
     const labels = blogMessages[locale];
@@ -46,7 +48,11 @@ export function BlogArticlePage({article, title}: {article: BlogArticle; title: 
                 <p>{labels.contents}</p>
                 <ul>{article.headings.map(heading => <li key={heading.id}><a href={`#${heading.id}`}>{heading.title}</a></li>)}</ul>
             </nav>
-            <div className={styles.body} dangerouslySetInnerHTML={{__html: article.html}}/>
+            <div className={styles.body}>
+                {article.blocks.map((block, index) => block.calculator
+                    ? <CostCalculator figure={block.calculator} key={index}/>
+                    : <div className={figures.article} dangerouslySetInnerHTML={{__html: block.html ?? ''}} key={index}/>)}
+            </div>
         </article>
         <footer className={styles.footer}>
             {article.projects.length > 0 && <div><p>{labels.project}</p><ul>{article.projects.map(link => <li key={link.path}><AppLinkAtom href={link.path}>{link.title}</AppLinkAtom></li>)}</ul></div>}

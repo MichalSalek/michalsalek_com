@@ -1,6 +1,20 @@
+> **W skrócie:** dostawca modelu prędzej czy później odmówi odpowiedzi, najczęściej dlatego, że skończył się limit zużycia. Reszta aplikacji powinna wtedy działać dalej, a klient ma wiedzieć, kiedy spróbować ponownie. Drugi dostawca pomaga, ale tylko wtedy, gdy jego model naprawdę radzi sobie z tym samym zadaniem.
+
 Pierwsza wersja funkcji z AI wygląda zwykle tak: jeden model, jedno zapytanie i jeden klucz dostępu do usługi dostawcy. Działa, dopóki dostawca nie odmówi odpowiedzi, na przykład dlatego, że skończył się limit. Wtedy użytkownik widzi pusty ekran, a program próbuje w kółko tego samego.
 
-Na taki limit trafiłem przy testach asystenta w moim [demo sklepu](/portfolio/ai-shopping-assistant/). Dostawca przyznawał 200 000 tokenów dziennie (token to kawałek tekstu, zwykle krótszy niż słowo). Licznik pokazywał 199 453, gdy przyszło kolejne zapytanie, które wymagało 2390 tokenów. Odpowiedź brzmiała: spróbuj za 797 sekund. Ponawianie co sekundę nic by tu nie dało.
+## Jak wygląda wyczerpany limit
+
+Na taki limit trafiłem przy testach asystenta w moim [demo sklepu](/portfolio/ai-shopping-assistant/). Dostawca liczy tokeny, czyli kawałki tekstu, zwykle krótsze niż słowo.
+
+[[figure:daily-limit]]
+
+Ponawianie co sekundę nic by tu nie dało, a dostawca sam podał, ile trzeba czekać.
+
+### Skąd się wzięło 797 sekund
+
+Z tych dwóch odmów da się odczytać, jak działa taki limit. Za pierwszym razem brakowało 1843 tokenów, za drugim 1215. Obie liczby podzielone przez czas czekania dają ten sam wynik: około 2,3 tokena na sekundę. To dokładnie 200 000 tokenów rozłożone równo na całą dobę.
+
+Limit nie odnawia się więc o północy, tylko stopniowo, mniej więcej po 139 tokenów na minutę. Po jego wyczerpaniu jedno zapytanie na około 2000 tokenów mieści się raz na kilkanaście minut, a pełna pula wraca dopiero po dobie bez ruchu. Komunikat „spróbuj za chwilę” byłby w takiej sytuacji nieprawdziwy.
 
 ## Co powinien zobaczyć klient
 
@@ -10,30 +24,44 @@ Gdy model nie odpowiada, reszta aplikacji nadal może działać. Warto to zaplan
 - zachować to, co klient napisał,
 - nie wyłączać funkcji, które działają bez modelu.
 
-W demo sklepu po wyczerpaniu limitu można dalej przeglądać katalog i korzystać z koszyka, a czat pokazuje odliczanie i zachowuje rozmowę.
+W demo sklepu po wyczerpaniu limitu można dalej przeglądać katalog i korzystać z koszyka, a czat pokazuje odliczanie i zachowuje rozmowę. Odliczanie przetrwa też odświeżenie strony, żeby klient nie wysyłał pytania, które i tak zostanie odrzucone. Wyniki wyszukiwania, które sklep zdążył znaleźć, zostają na ekranie, nawet jeśli zabrakło już limitu na radę modelu.
 
 ## Kiedy wystarczy jeden dostawca
 
 Jeśli funkcja z AI jest dodatkiem, z którego korzysta kilka osób dziennie, wystarczy jeden dostawca, rozsądny limit czasu oczekiwania i czytelny komunikat. Drugi dostawca to druga umowa, drugi klucz i drugi zestaw testów.
 
-Dodaj go wtedy, gdy przerwa rzeczywiście kosztuje, bo zatrzymuje pracę zespołu albo obsługę klientów. Dalsza część artykułu opisuje, jak taki układ zbudować, i jest przeznaczona głównie dla programistów.
+Dodaj go wtedy, gdy przerwa rzeczywiście kosztuje, bo zatrzymuje pracę zespołu albo obsługę klientów.
+
+### Zapasowy model, który odwrócił role
+
+Moje demo miało kiedyś zapasowy, mniejszy model. Technicznie wszystko działało: gdy główny odmówił w połowie rozmowy, zapasowy przejął ją i dodał produkt do koszyka dokładnie raz.
+
+Potem w zwykłej rozmowie na pytanie „w czym możesz mi pomóc” zapasowy model odpowiedział: „Możesz mi pomóc w szukaniu produktów”. Pomylił, kto jest klientem, a kto sprzedawcą. Główny model kilka sekund wcześniej też nie odpowiedział na to pytanie, tylko wyszukał produkty, ale ról nie pomylił.
+
+Od tamtej pory demo ma jeden model, a przy wyczerpanym limicie pokazuje odliczanie. Zapasowy model trzeba sprawdzić na tych samych rozmowach co główny. To, że odpowiada, jeszcze nie znaczy, że go zastąpi.
 
 ## Różne błędy wymagają różnych reakcji
 
-Najczęstsza pomyłka to traktowanie każdego błędu tak samo. Tymczasem błędny klucz po minucie nadal będzie błędny, a limit minutowy sam się odnowi. W bibliotece [llm-models-chain](https://github.com/MichalSalek/llm-models-chain), którą napisałem do tego celu, reakcja zależy od rodzaju błędu:
+Od tego miejsca artykuł jest przeznaczony głównie dla programistów.
 
-| Co się stało | Co robi program |
-|---|---|
-| Brak połączenia albo przekroczony czas | pomija dostawcę do końca partii, pyta następnego |
-| Błąd 401 lub 403, zły klucz | pomija dostawcę do końca partii, pyta następnego |
-| Limit na minutę | po włączeniu ponawiania czeka i pyta jeszcze raz, w ramach łącznego limitu czekania na partię |
-| Limit dzienny albo nieznany | pomija dostawcę do końca partii, pyta następnego |
-| Błąd serwera, ucięta lub pusta odpowiedź | pyta następnego, ale nie skreśla dostawcy |
-| Przekroczony budżet | zatrzymuje się i zgłasza błąd |
+Najczęstsza pomyłka to traktowanie każdego błędu tak samo. Tymczasem błędny klucz po minucie nadal będzie błędny, a limit minutowy sam się odnowi. W bibliotece [llm-models-chain](https://github.com/MichalSalek/llm-models-chain), którą napisałem do przetwarzania większych partii zapytań, reakcja zależy od rodzaju błędu. Partia to grupa zapytań przetwarzanych razem, na przykład tysiąc dokumentów.
 
-Partia to grupa zapytań przetwarzanych razem, na przykład tysiąc dokumentów. Jeśli pierwszy dostawca nie działa, a program sprawdza to od nowa przy każdym dokumencie i za każdym razem czeka dwie minuty, samo czekanie zajmie ponad dobę.
+[[figure:decision]]
 
-## Kolejność dostawców wpływa na jakość odpowiedzi i ochronę danych
+Jeśli pierwszy dostawca nie działa, a program sprawdza to od nowa przy każdym dokumencie i za każdym razem czeka dwie minuty, samo czekanie zajmie ponad dobę. Dlatego niedziałający dostawca wypada z listy do końca partii.
+
+### Jeden kod błędu, dwa znaczenia
+
+Limit minutowy i dzienny wracają z tym samym kodem, 429. Różni je dopiero treść komunikatu, w której pojawia się „per minute” albo „per day”, czasem tylko skrót: TPM (tokeny na minutę) lub TPD (tokeny na dobę). Biblioteka szuka tych słów:
+
+```ts
+const kind = /per[ _-]?minute|\b(?:tpm|rpm|itpm|otpm)\b/i.test(text) ? 'minute'
+  : /per[ _-]?day|\b(?:tpd|rpd)\b/i.test(text) ? 'daily' : 'unknown';
+```
+
+Gdy nie znajdzie żadnego, zakłada gorszy wariant i nie czeka. Czekanie minuty na limit, który odnawia się przez dobę, byłoby stratą czasu.
+
+## Kolejność dostawców, budżet i dane osobowe
 
 Kolejność zapisuje się w konfiguracji. W tym przykładzie program najpierw pyta model u zewnętrznego dostawcy, a gdy ten zawiedzie, model na własnym serwerze. Budżet wynosi 5 dolarów i obejmuje tylko dostawców z podaną ceną, a ceny w przykładzie są umowne. Ostatnia opcja włącza ponawianie po limicie minutowym.
 
@@ -54,7 +82,7 @@ const chain = new LlmChain({
 });
 ```
 
-Mniejszy model może odpowiedzieć gorzej, więc zapasowy nie zawsze jest dobrym zastępcą. Czasem lepiej pokazać komunikat „spróbuj później” niż podać słabą odpowiedź. A jeżeli dokumenty zawierają dane osobowe, zapasowym dostawcą nie może zostać firma, z którą nie masz odpowiedniej umowy. Dlatego dla każdego zadania można zawęzić listę, na przykład tylko do modelu na własnym serwerze.
+Jeżeli dokumenty zawierają dane osobowe, zapasowym dostawcą nie może zostać firma, z którą nie masz odpowiedniej umowy. Dlatego dla każdego zadania można zawęzić listę, na przykład tylko do modelu na własnym serwerze.
 
 Przy każdym wyniku biblioteka podaje, który dostawca odpowiedział. Bez tej informacji łatwo przeoczyć, że od tygodnia wszystko obsługuje model zapasowy.
 
@@ -62,4 +90,18 @@ Przy każdym wyniku biblioteka podaje, który dostawca odpowiedział. Bez tej in
 
 Odpowiedź ucięta w połowie albo zapisana w złym formacie jest dla programu bezużyteczna, ale dostawca i tak ją policzy. Jeśli licznik kosztów obejmuje tylko udane odpowiedzi, przy serii błędów pokaże zero, a rachunek będzie rósł. Dlatego zużycie trzeba dodać do licznika, zanim program oceni odpowiedź.
 
-Taki licznik jest przybliżeniem. Widzi tylko te próby, dla których dostawca podał zużycie. Program sprawdza wydatki przed każdym zapytaniem, więc ostatnie z nich może przekroczyć próg, a kilka równoległych zapytań przekroczy go bardziej. Twardy limit ustaw dodatkowo u dostawcy. Jak oszacować samą kwotę, opisałem w artykule o [kosztach działania asystenta AI](/blog/how-much-an-ai-assistant-costs-to-run/).
+Taki licznik jest przybliżeniem. Widzi tylko te próby, dla których dostawca podał zużycie. Program sprawdza wydatki przed każdym zapytaniem, więc ostatnie z nich może przekroczyć próg, a kilka równoległych zapytań przekroczy go bardziej. Twardy limit ustaw dodatkowo u dostawcy.
+
+### Tokeny policzone dwa razy
+
+Pierwsza wersja mojej biblioteki sama źle liczyła. Niektórzy dostawcy podają łączną liczbę tokenów i liczbę wyjściowych, a wejściowych już nie. Program brał łączną jako wejście, a potem dodawał jeszcze wyjście. Przy 1000 tokenów łącznie, w tym 300 wyjściowych, wychodziło 1300. Poprawka to jedno odejmowanie, ale bez testu z takim dostawcą budżet kończyłby się za wcześnie i nikt by nie wiedział dlaczego.
+
+Jak oszacować samą kwotę, opisałem w artykule o [kosztach działania asystenta AI](/blog/how-much-an-ai-assistant-costs-to-run/).
+
+## Co sprawdzić u siebie
+
+- Co zobaczy klient, jeśli dostawca odmówi właśnie teraz?
+- Czy program odróżnia limit, który minie za minutę, od takiego, na który trzeba czekać znacznie dłużej?
+- Które funkcje działają bez modelu?
+- Czy zapasowy model przeszedł te same rozmowy co główny?
+- Czy widać, który model odpowiadał w tym tygodniu?

@@ -1,0 +1,317 @@
+{
+  "conflicts": {
+    "type": "bars",
+    "title": {
+      "pl": "Udział wiadomości zakończonych konfliktem zapisu",
+      "en": "Share of messages that ended in a write conflict"
+    },
+    "caption": {
+      "pl": "Ten sam test, 300 symulowanych osób w dwie sekundy. Zmienia się tylko opóźnienie bazy.",
+      "en": "The same test, 300 simulated people within two seconds. Only the database latency changes."
+    },
+    "groups": [
+      {
+        "bars": [
+          {
+            "label": {
+              "pl": "Opóźnienie 2 ms",
+              "en": "Latency of 2 ms"
+            },
+            "value": 2,
+            "text": "2%"
+          },
+          {
+            "label": {
+              "pl": "Opóźnienie 12 ms, jak na produkcji",
+              "en": "Latency of 12 ms, as in production"
+            },
+            "value": 24,
+            "text": "24%",
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  "index-page": {
+    "type": "pages",
+    "title": {
+      "pl": "Dwie rozmowy, jedna strona indeksu",
+      "en": "Two conversations, one index page"
+    },
+    "caption": {
+      "pl": "Indeks jest podzielony na strony, a na każdej leżą wpisy z wielu rozmów.",
+      "en": "An index is divided into pages, and each holds entries from many conversations."
+    },
+    "pages": [
+      {
+        "label": {
+          "pl": "Strona 1",
+          "en": "Page 1"
+        },
+        "entries": [
+          {
+            "text": {
+              "pl": "Rozmowa 4",
+              "en": "Conversation 4"
+            }
+          },
+          {
+            "text": {
+              "pl": "Rozmowa 9",
+              "en": "Conversation 9"
+            }
+          },
+          {
+            "text": {
+              "pl": "Rozmowa 15",
+              "en": "Conversation 15"
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Strona 2",
+          "en": "Page 2"
+        },
+        "tone": "stop",
+        "entries": [
+          {
+            "text": {
+              "pl": "Rozmowa 21",
+              "en": "Conversation 21"
+            },
+            "mark": "first"
+          },
+          {
+            "text": {
+              "pl": "Rozmowa 28",
+              "en": "Conversation 28"
+            }
+          },
+          {
+            "text": {
+              "pl": "Rozmowa 35",
+              "en": "Conversation 35"
+            },
+            "mark": "second"
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Strona 3",
+          "en": "Page 3"
+        },
+        "entries": [
+          {
+            "text": {
+              "pl": "Rozmowa 42",
+              "en": "Conversation 42"
+            }
+          },
+          {
+            "text": {
+              "pl": "Rozmowa 47",
+              "en": "Conversation 47"
+            }
+          },
+          {
+            "text": {
+              "pl": "Rozmowa 53",
+              "en": "Conversation 53"
+            }
+          }
+        ]
+      }
+    ],
+    "legend": [
+      {
+        "mark": "first",
+        "text": {
+          "pl": "Rozmowa 21: transakcja liczy wiadomości, a baza zapamiętuje odczyt całej strony 2.",
+          "en": "Conversation 21: a transaction counts messages, and the database remembers that it read the whole of page 2."
+        }
+      },
+      {
+        "mark": "second",
+        "text": {
+          "pl": "Rozmowa 35: druga transakcja dopisuje wiadomość na tej samej stronie i powstaje konflikt.",
+          "en": "Conversation 35: another transaction adds a message on the same page, and a conflict arises."
+        }
+      }
+    ]
+  },
+  "same-conversation": {
+    "type": "lanes",
+    "title": {
+      "pl": "Dwie osoby piszą w tej samej rozmowie",
+      "en": "Two people write in the same conversation"
+    },
+    "caption": {
+      "pl": "Po zmianie druga transakcja czeka na swoją kolej i potem zapisuje wiadomość.",
+      "en": "After the change, the second transaction waits its turn and then saves the message."
+    },
+    "lanes": [
+      {
+        "pl": "Transakcja klientki",
+        "en": "Client’s transaction"
+      },
+      {
+        "pl": "Transakcja stylistki",
+        "en": "Artist’s transaction"
+      }
+    ],
+    "events": [
+      {
+        "lane": 0,
+        "text": {
+          "pl": "Blokuje wiersz nadawcy",
+          "en": "Locks the sender’s row"
+        }
+      },
+      {
+        "lane": 0,
+        "text": {
+          "pl": "Blokuje wiersz rozmowy",
+          "en": "Locks the conversation’s row"
+        }
+      },
+      {
+        "lane": 1,
+        "text": {
+          "pl": "Blokuje wiersz nadawcy",
+          "en": "Locks the sender’s row"
+        }
+      },
+      {
+        "lane": 1,
+        "tone": "wait",
+        "text": {
+          "pl": "Czeka na wiersz rozmowy",
+          "en": "Waits for the conversation’s row"
+        }
+      },
+      {
+        "lane": 0,
+        "tone": "done",
+        "text": {
+          "pl": "Zapisuje wiadomość",
+          "en": "Saves the message"
+        }
+      },
+      {
+        "lane": 1,
+        "text": {
+          "pl": "Blokuje wiersz rozmowy i czyta jej aktualny stan",
+          "en": "Locks the conversation’s row and reads its current state"
+        }
+      },
+      {
+        "lane": 1,
+        "tone": "done",
+        "text": {
+          "pl": "Zapisuje wiadomość",
+          "en": "Saves the message"
+        }
+      }
+    ]
+  },
+  "results": {
+    "type": "bars",
+    "title": {
+      "pl": "Przed zmianą i po niej",
+      "en": "Before and after the change"
+    },
+    "groups": [
+      {
+        "label": {
+          "pl": "Wiadomości z konfliktem, 300 symulowanych osób w dwie sekundy",
+          "en": "Messages with a conflict, 300 simulated people within two seconds"
+        },
+        "bars": [
+          {
+            "label": {
+              "pl": "Przed",
+              "en": "Before"
+            },
+            "value": 24,
+            "text": "24%"
+          },
+          {
+            "label": {
+              "pl": "Po",
+              "en": "After"
+            },
+            "value": 0,
+            "text": "0%",
+            "tone": "accent"
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Czas, w którym zmieściło się 95% wysłanych wiadomości, ten sam test",
+          "en": "Time within which 95% of messages were sent, the same test"
+        },
+        "bars": [
+          {
+            "label": {
+              "pl": "Przed",
+              "en": "Before"
+            },
+            "value": 2.3,
+            "text": {
+              "pl": "2,3 s",
+              "en": "2.3 s"
+            }
+          },
+          {
+            "label": {
+              "pl": "Po",
+              "en": "After"
+            },
+            "value": 1,
+            "text": {
+              "pl": "1,0 s",
+              "en": "1.0 s"
+            },
+            "tone": "accent"
+          }
+        ]
+      },
+      {
+        "label": {
+          "pl": "Najwyższy ruch, przy którym limity były zachowane",
+          "en": "Highest traffic within the limits"
+        },
+        "bars": [
+          {
+            "label": {
+              "pl": "Przed",
+              "en": "Before"
+            },
+            "value": 33,
+            "text": {
+              "pl": "33 żądania/s",
+              "en": "33 requests/s"
+            }
+          },
+          {
+            "label": {
+              "pl": "Po",
+              "en": "After"
+            },
+            "value": 68,
+            "text": {
+              "pl": "68 żądań/s",
+              "en": "68 requests/s"
+            },
+            "tone": "accent"
+          }
+        ]
+      }
+    ]
+  }
+}

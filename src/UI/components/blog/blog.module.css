@@ -21,7 +21,7 @@
 .body :is(h2, h3) { color: var(--site-ink); font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
 .body h2 { margin: var(--space-5) 0 var(--space-2); font-size: clamp(1.5rem, 2.6vw, 1.875rem); line-height: 1.2; }
 .body h3 { margin: var(--space-4) 0 var(--space-1); font-size: 1.1875rem; line-height: 1.35; }
-.body > :first-child { margin-top: 0; }
+.body > div > :first-child { margin-top: 0; }
 .body :is(p, ul, ol, blockquote) { margin: 0 0 var(--space-2); text-wrap: pretty; }
 .body li + li { margin-top: var(--space-1); }
 .body blockquote { padding: var(--space-2); background: var(--site-tint); }

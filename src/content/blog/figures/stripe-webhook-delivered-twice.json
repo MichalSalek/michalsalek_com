@@ -1,0 +1,187 @@
+{
+  "race": {
+    "type": "lanes",
+    "title": {
+      "pl": "Samo sprawdzenie przepuszcza powtórkę",
+      "en": "A check alone lets the repeat through"
+    },
+    "caption": {
+      "pl": "Dwa doręczenia tego samego zdarzenia trafiają do aplikacji prawie jednocześnie.",
+      "en": "Two deliveries of the same event reach the application almost at once."
+    },
+    "lanes": [
+      {
+        "pl": "Pierwszy proces",
+        "en": "First process"
+      },
+      {
+        "pl": "Drugi proces",
+        "en": "Second process"
+      }
+    ],
+    "events": [
+      {
+        "lane": 0,
+        "text": {
+          "pl": "Sprawdza tabelę: zdarzenia nie ma",
+          "en": "Checks the table: no such event"
+        }
+      },
+      {
+        "lane": 1,
+        "text": {
+          "pl": "Sprawdza tabelę: zdarzenia nie ma",
+          "en": "Checks the table: no such event"
+        }
+      },
+      {
+        "lane": 0,
+        "text": {
+          "pl": "Zmienia subskrypcję",
+          "en": "Changes the subscription"
+        }
+      },
+      {
+        "lane": 1,
+        "tone": "stop",
+        "text": {
+          "pl": "Zmienia subskrypcję drugi raz",
+          "en": "Changes the subscription again"
+        }
+      },
+      {
+        "lane": 0,
+        "text": {
+          "pl": "Zapisuje identyfikator",
+          "en": "Saves the ID"
+        }
+      }
+    ]
+  },
+  "claim": {
+    "type": "lanes",
+    "title": {
+      "pl": "Tylko jeden proces może oznaczyć zdarzenie",
+      "en": "Only one process can mark the event"
+    },
+    "caption": {
+      "pl": "Drugie doręczenie przychodzi, gdy pierwsze jest jeszcze obsługiwane.",
+      "en": "The second delivery arrives while the first is still being handled."
+    },
+    "lanes": [
+      {
+        "pl": "Pierwszy proces",
+        "en": "First process"
+      },
+      {
+        "pl": "Drugi proces",
+        "en": "Second process"
+      }
+    ],
+    "events": [
+      {
+        "lane": 0,
+        "text": {
+          "pl": "Oznacza zdarzenie: zmieniony 1 wiersz",
+          "en": "Marks the event: 1 row changed"
+        }
+      },
+      {
+        "lane": 1,
+        "tone": "wait",
+        "text": {
+          "pl": "Próbuje je oznaczyć i czeka",
+          "en": "Tries to mark it and waits"
+        }
+      },
+      {
+        "lane": 0,
+        "tone": "done",
+        "text": {
+          "pl": "Zmienia subskrypcję i zatwierdza transakcję",
+          "en": "Changes the subscription and commits the transaction"
+        }
+      },
+      {
+        "lane": 1,
+        "text": {
+          "pl": "Zmienionych 0 wierszy, więc się wycofuje",
+          "en": "0 rows changed, so it backs out"
+        }
+      },
+      {
+        "lane": 1,
+        "tone": "done",
+        "text": {
+          "pl": "Odpowiada 200",
+          "en": "Answers 200"
+        }
+      }
+    ]
+  },
+  "crash-map": {
+    "type": "failures",
+    "title": {
+      "pl": "Co się stanie po awarii na każdym etapie",
+      "en": "What happens after a crash at each stage"
+    },
+    "steps": [
+      {
+        "title": {
+          "pl": "Zmiana subskrypcji",
+          "en": "Changing the subscription"
+        },
+        "detail": {
+          "pl": "Jedna transakcja oznacza zdarzenie, zmienia subskrypcję i dodaje e-mail do wysłania.",
+          "en": "One transaction marks the event, changes the subscription and adds the email to send."
+        },
+        "failure": {
+          "pl": "Nic się nie zapisało. Stripe nie dostał potwierdzenia, więc wyśle zdarzenie jeszcze raz.",
+          "en": "Nothing was saved. Stripe got no confirmation, so it sends the event again."
+        }
+      },
+      {
+        "title": {
+          "pl": "Transakcja zatwierdzona",
+          "en": "The transaction is committed"
+        },
+        "detail": {
+          "pl": "W bazie czeka wiersz z niewysłanym e-mailem.",
+          "en": "A row with the unsent email waits in the database."
+        },
+        "failure": {
+          "pl": "Zadanie w tle znajduje ten wiersz i wysyła wiadomość.",
+          "en": "A background job finds the row and sends the message."
+        }
+      },
+      {
+        "title": {
+          "pl": "Wywołanie dostawcy poczty",
+          "en": "Calling the mail provider"
+        },
+        "detail": {
+          "pl": "Aplikacja przekazuje wiadomość i czeka na odpowiedź.",
+          "en": "The application hands over the message and waits for an answer."
+        },
+        "failure": {
+          "pl": "Nie wiadomo, czy wiadomość wyszła. Dalszy krok zależy od tego, czy dostawca rozpoznaje powtórki.",
+          "en": "It is not known whether the message went out. The next step depends on whether the provider recognises repeats."
+        }
+      },
+      {
+        "title": {
+          "pl": "Dostawca przyjął wiadomość",
+          "en": "The provider accepted the message"
+        },
+        "detail": {
+          "pl": "Zostało tylko zapisać to w bazie.",
+          "en": "All that is left is to record it in the database."
+        },
+        "failure": {
+          "pl": "Jeśli dostawca rozpoznaje powtórki, ponowna wysyłka nie utworzy drugiej wiadomości.",
+          "en": "If the provider recognises repeats, sending again creates no second message."
+        }
+      }
+    ]
+  }
+}
