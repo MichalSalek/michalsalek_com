@@ -55,14 +55,13 @@ come before the first project.
 
 ## Previous visual reference
 
-The owner's original design at commit `b5ed0e1` is the visual reference. Keep its
-indigo cards, square geometry, typography, spacing, subtle photo credits, bordered
-Read More control with arrow, contrast-based card hover, article link panels and
-two-column contact form. Keep the original header treatment and button shadows.
-Do not replace these with a new visual system during content or tooling changes.
+The original design at commit `b5ed0e1` is history; colours and surfaces follow the
+current visual direction above. Kept from it: square geometry, spacing, subtle photo
+credits, the bordered Read More control with arrow, article link panels and the
+two-column contact form. Do not start another visual system during content or tooling changes.
 
 The October 2026 refresh adds static English/Polish routes, accessible navigation
-and reliable contact handling. These changes must respect the original appearance.
+and reliable contact handling.
 
 - Preserve the delayed three-pulse subject highlight after a service CTA, the
   page transition and the contact acknowledgement flow. Start the cue only
@@ -138,8 +137,8 @@ and reliable contact handling. These changes must respect the original appearanc
 - Related-service and contact groups start after a deliberate section gap.
   Verify their whole visible text and CTA states on every affected route and locale,
   using readable lower-section captures and measured composed contrast.
-- Verify desktop, mobile, hover, contact and article layouts against the original
-  export after changing shared components. Content improvements are not approval
+- Verify desktop, mobile, hover, contact and article layouts against the previous
+  release after changing shared components. Content improvements are not approval
   to redesign established components.
 - The delivery process is a semantic, open list within the existing homepage
   introduction: horizontal on desktop and vertical on mobile, without numbered
@@ -151,7 +150,7 @@ and reliable contact handling. These changes must respect the original appearanc
   the message in both forms. After an unconfirmed submission the button returns
   to editing. After acceptance it clears the form. Contact links scroll to the
   section heading.
-- The indigo footer has four navigation groups and explicit light text, with
+- The dark footer has four navigation groups and explicit light text, with
   four/two/one columns at 900/600px. Its content is at most 1536px wide. Preserve
   readable 44px links and visible hover/focus states.
 - Application views come from the running product or its real components with

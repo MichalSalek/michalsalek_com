@@ -54,7 +54,7 @@ Changing names alone does not create a new composition.
 Technical details stay later in the reading order. A glossary, compact notes or
 inline terms may fit. The company voice applies equally to prose and figures.
 
-Primary page links use the shared `ActionLinkAtom`. Reused indigo information
+Primary page links use the shared `ActionLinkAtom`. Reused dark information
 panels own their foreground; article heading styles must not override them.
 Related content has a clear section gap. Service-to-project links derive from
 the existing portfolio service mapping, without a second hand-maintained list.
