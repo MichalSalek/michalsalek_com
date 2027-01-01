@@ -8,7 +8,7 @@ import {routes, site} from './site.mjs';
  * and tools that prepare an article call the same functions, so there is no second list of rules to maintain.
  */
 export const postFields = ['featured', 'contactTopic', 'projects', 'services', 'preview', 'highlight'];
-const day = /^\d{4}-\d{2}-\d{2}$/;
+const isDay = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
 const dashes = /[—–·]/;
 const withoutCode = source => source.replace(/```[\s\S]*?```/g, '');
 const codeOf = source => [...source.matchAll(/```(?!text)[a-z]+\n([\s\S]*?)```/g)].map(match => match[1]);
@@ -25,7 +25,7 @@ const list = value => Array.isArray(value) && value.every(item => typeof item ==
 export function postProblems(post, contactTopics) {
     const problems = [];
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug ?? '')) problems.push('slug: small letters, digits and single hyphens');
-    if (!day.test(post.publishedAt) || !day.test(post.updatedAt) || post.updatedAt < post.publishedAt) problems.push('dates: YYYY-MM-DD, updated no earlier than published');
+    if (!isDay(post.publishedAt) || !isDay(post.updatedAt) || post.updatedAt < post.publishedAt) problems.push('dates: YYYY-MM-DD, updated no earlier than published');
     const unknown = Object.keys(post).filter(key => !['slug', 'publishedAt', 'updatedAt', ...postFields, ...site.locales].includes(key));
     if (unknown.length) problems.push(`unknown fields: ${unknown.join(', ')}`);
     if (typeof post.featured !== 'boolean') problems.push('featured: true or false');

@@ -13,12 +13,3 @@ export const appStyles = {
                     ].join(',')
     }
 } as const
-
-export const appBreakpoints = {
-    md: '600px',
-    lg: '900px',
-    xl: '1200px',
-
-} as const
-type Breakpoint = keyof typeof appBreakpoints
-export const getBreakpointMediaQuery = (breakpoint: Breakpoint) => `@media (min-width:${appBreakpoints[breakpoint]})`

@@ -14,7 +14,7 @@ W teście między aplikacją a bazą stanął serwer proxy, który dodaje takie 
 
 [[figure:test-path]]
 
-Bez tego pomiaru uznałbym problem za rozwiązany. W pierwszym teście ustawiłem mniejsze opóźnienie, około 4 ms na zapytanie, i z błędem kończyła się co czwarta wiadomość. Zwiększyłem liczbę prób zapisu z dwóch do pięciu i zostały 2%. Przy opóźnieniu z produkcji błędy wróciły.
+Bez tego pomiaru uznałbym problem za rozwiązany. W pierwszym teście ustawiłem mniejsze opóźnienie, około 4 ms na zapytanie, i z błędem kończyła się co czwarta wiadomość. Zwiększyłem liczbę prób zapisu z dwóch do pięciu i błędem kończyło się już tylko 2% wiadomości. Przy opóźnieniu z produkcji błędy wróciły.
 
 [[figure:conflicts]]
 
@@ -38,11 +38,11 @@ Aplikacja ponawiała przerwaną transakcję, w sumie do pięciu prób. Przy 300 
 
 [[figure:attempts]]
 
-Ponawianie dobrze działa wtedy, gdy konflikt jest rzadkim przypadkiem. Jeśli po pięciu próbach nadal nie przechodzi co czwarta wiadomość, trzeba usunąć jego przyczynę.
+Ponawianie dobrze działa wtedy, gdy konflikt jest rzadkim przypadkiem. Jeśli po pięciu próbach nadal nie przechodzi co czwarta wiadomość, trzeba usunąć przyczynę konfliktów.
 
 ## Co zmieniłem: blokada dwóch wierszy
 
-Wspólne są tu tylko dwie rzeczy: nadawca, bo aplikacja liczy jego wiadomości z ostatniej godziny, i rozmowa, bo jej stan może się zmienić. Transakcja zakłada więc blokady na dwa wiersze, zawsze w tej samej kolejności:
+Dwie wiadomości mogą na siebie wpływać tylko przez dwie rzeczy: nadawcę, bo aplikacja liczy jego wiadomości z ostatniej godziny, i rozmowę, bo jej stan może się zmienić. Transakcja zakłada więc blokady na dwa wiersze, zawsze w tej samej kolejności:
 
 1. wiersz nadawcy, żeby jego wiadomości zapisywały się po kolei, a licznik uwzględniał każdą poprzednią,
 2. wiersz rozmowy, żeby nikt nie zmienił jej stanu w połowie wysyłania.
@@ -110,9 +110,9 @@ Przy dwudziestu połączeniach aplikacja wytrzymywała 128 żądań na sekundę,
 
 ### Pułapka: transakcja czeka krócej niż zapytanie
 
-Przy zajętej puli zwykłe zapytanie czekało na wolne połączenie, a transakcja po dwóch sekundach kończyła się błędem 500. Tak działa domyślne ustawienie `maxWait` w Prisma. W efekcie odczyty przechodziły, a zapisy, którym wystarczyłaby chwila dłużej, były odrzucane. Teraz transakcje i zwykłe zapytania czekają tak samo długo.
+Przy zajętej puli zwykłe zapytanie czekało na wolne połączenie, a transakcja po dwóch sekundach kończyła się błędem 500. Tak działa domyślne ustawienie `maxWait` w Prisma. W efekcie odczyty przechodziły, a zapisy, którym wystarczyłoby dać chwilę więcej, były odrzucane. Teraz transakcje i zwykłe zapytania czekają tak samo długo.
 
-## Wynik
+## Co dały zmiany
 
 Ustaliłem trzy limity: 95% żądań ma się zmieścić w sekundzie, błędów może być najwyżej 1%, a niewykonanych akcji z planu testu najwyżej 5%.
 

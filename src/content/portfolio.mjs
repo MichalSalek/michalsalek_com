@@ -62,7 +62,7 @@ export const portfolioProjects = [
         en: {
             short: 'Shopify try-on app',
             title: 'Virtual shoe try-on for Shopify',
-            product: 'Merchants prepare shoes for virtual try-on in a dashboard. Shoppers try them on from the product page and add them to the cart.',
+            product: 'Merchants use a dashboard to prepare shoes for virtual try-on. Shoppers try them on from the product page and add them to the cart.',
             scope: 'Architecture, merchant dashboard, server, theme extension, releases and maintenance.',
             description: 'A Shopify app: merchant dashboard, product preparation in background jobs, plan limits under concurrent requests and cart integration.',
         },

@@ -115,7 +115,7 @@
       "title": "Software architecture",
       "description": "Application architecture covering requirements, module boundaries, data flows and acceptance criteria. Documentation and development of existing systems.",
       "intro": [
-        "We design the structure of new applications and clarify dependencies in existing systems. We define module boundaries, data flows and release practices. Decisions follow the project requirements and account for ongoing maintenance."
+        "We design the structure of new applications and untangle dependencies in existing systems. We define module boundaries, data flows and release practices. Decisions follow the project requirements and account for ongoing maintenance."
       ]
     },
     "/software/backend/": {
@@ -133,7 +133,7 @@
       ]
     },
     "/sound/": {
-      "title": "Sound online services",
+      "title": "Online sound services",
       "description": "Online audio services by Atomic Concept. Mixing, mastering, backing tracks and original music for your recordings and video.",
       "intro": ["Send us tracks for mixing and mastering, or commission music for vocals or video."]
     },
@@ -180,7 +180,7 @@
       "title": "Business websites",
       "description": "Business websites with service content, enquiry forms, language versions and mobile layouts. Preparation, testing, launch and handover by Atomic Concept.",
       "intro": [
-        "We create business websites with a clear offer, language versions and an easy way to get in touch. The scope covers content structure, design, implementation, testing and publication. We can build a new website or improve an existing one."
+        "We create business websites with a clear description of your services, language versions and an easy way to get in touch. The scope covers content structure, design, implementation, testing and publication. We can build a new website or improve an existing one."
       ]
     },
     "/software/automation/": {
@@ -235,15 +235,15 @@
         "path": "/software/websites/",
         "title": "Business websites",
         "paragraphs": [
-          "Need a clear website that explains your offer and makes it easy for customers to contact you?",
-          "We build a fast site around your business, with mobile layouts, language versions and the technical foundations for discovery."
+          "Need a clear website that explains your services and makes it easy for customers to contact you?",
+          "We build a fast site around your business, with mobile layouts, language versions and the technical basics that help people find it online."
         ]
       },
       {
         "path": "/software/custom-software/",
         "title": "Applications and systems",
         "paragraphs": [
-          "Want customers to check an order, make a booking or work with your team through a portal?",
+          "Want customers to check the status of an order, take bookings online or bring some order to your team's work?",
           "We build around your rules, from the interface and permissions to data, payments and deployment."
         ]
       },
@@ -268,7 +268,7 @@
         "title": "Sound services",
         "paragraphs": [
           "Mixing and mastering, backing tracks and music for video and other projects.",
-          "A separate part of the Atomic Concept offer. Explore studio services and music production."
+          "Sound is a separate part of what Atomic Concept does. Explore studio services and music production."
         ]
       }
     ],
@@ -277,7 +277,7 @@
         "path": "/sound/studio/",
         "title": "Mixing and mastering services",
         "paragraphs": [
-          "Want to improve your music? Looking for a particular sound?"
+          "Want to improve your recording? Looking for a particular sound?"
         ]
       },
       {

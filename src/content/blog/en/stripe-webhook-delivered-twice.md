@@ -42,17 +42,17 @@ Marking the event and changing the subscription happen in one transaction. If so
 
 [[figure:together]]
 
-### Questions to Stripe stay outside the transaction
+### Requests to Stripe stay outside the transaction
 
 Some events require asking Stripe for more, for example which plan a price belongs to. That request goes out before the transaction opens. Otherwise a slow answer from outside would hold a database connection and a row lock while other requests waited in line.
 
 [[figure:lock-time]]
 
-## What to answer Stripe
+## How to respond to Stripe
 
-The answer decides whether the event comes back.
+The response decides whether the event comes back.
 
-| What happened | Answer | What next |
+| What happened | Response | What next |
 |---|---|---|
 | The event was handled | 200 | nothing |
 | The event was handled earlier, or another process is dealing with it now | 200 | Stripe stops sending it |

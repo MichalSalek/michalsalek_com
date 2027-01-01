@@ -60,6 +60,7 @@ case "$action" in
         ;;
     rollback)
         [[ -L public_html && "$(readlink public_html)" == "releases/$release" && -L previous ]] || exit 6
+        [[ -s previous/index.html ]] || { echo 'The previous release is no longer available.' >&2; exit 7; }
         swap_link "$(readlink previous)" public_html
         ;;
     verify)

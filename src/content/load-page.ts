@@ -9,7 +9,7 @@ import {renderFigure, type FigureMedia, type Figures} from './figures.mjs';
 import {serviceFigures} from './service-figures.mjs';
 import {renderArticle, type ArticleBlock} from './markdown.mjs';
 import {getPageMetadata} from './page-metadata.mjs';
-import {keepShortWords} from './typography.mjs';
+import {keepShortWords, keepShortWordsIn} from './typography.mjs';
 import {compileEditorial, type EditorialDocument} from './editorial.mjs';
 
 export type ArticleMedia = {section: number; after: number; variant: 'wide' | 'inline'; asset: VisualAsset};
@@ -106,17 +106,17 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
     }
     const sections = (serviceArticle?.sections ?? []).map((section, index) => ({...section, media: (manifest[locale][path]?.article ?? []).filter(item => item.section === index)}));
     const related = (relatedServices[path] ?? routes.filter(route => route.startsWith(path.startsWith('/sound/') ? '/sound/' : '/software/') && route !== path).slice(0, 2)).map(pageLink);
-    const editorial = compileEditorial({locale, path, sections, intro: metadata.intro ?? [], related});
+    const editorial = keepShortWordsIn(locale, compileEditorial({locale, path, sections, intro: metadata.intro ?? [], related}));
     if (!editorial && (path.startsWith('/software/') || /^\/sound\/.+\/$/.test(path))) throw new Error(`Missing individual editorial composition: ${path}`);
     const [closest] = postsForService(path);
     const {intro: pageIntro, ...pageMetadata} = metadata;
     return {
-        locale, path, ...pageMetadata, ...(!editorial && pageIntro ? {intro: pageIntro} : {}), messages: dictionary.ui,
+        locale, path, ...pageMetadata, ...(!editorial && pageIntro ? {intro: keepShortWordsIn(locale, pageIntro)} : {}), messages: keepShortWordsIn(locale, dictionary.ui),
         cards: cards.map(card => {
             const artwork = manifest[locale][card.path as PagePath]?.card ?? null;
             if (path === '/' && !artwork) throw new Error(`Missing card artwork: ${locale} ${card.path}`);
-            return {...card, path: card.path as PagePath, artwork};
-        }), artwork, shareImage: manifest[locale][path]?.share ?? null, sections: editorial ? [] : sections,
+            return {...keepShortWordsIn(locale, card), path: card.path as PagePath, artwork};
+        }), artwork, shareImage: manifest[locale][path]?.share ?? null, sections: editorial ? [] : keepShortWordsIn(locale, sections),
         navigation: routes.map(pageLink),
         portfolioCards,
         project,

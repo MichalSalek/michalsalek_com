@@ -29,7 +29,8 @@ export default function ContactFormOrganism({variant, context, placement}: {vari
     const external = Boolean(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT);
     const feedback = status === 'sent' || status === 'failed';
     const locked = status === 'sending' || feedback;
-    const fieldSlots = {input: {readOnly: locked}};
+    // Until the page is interactive nothing would remember the typed text, so the fields do not accept it yet.
+    const fieldSlots = {input: {readOnly: locked || !hydrated}};
     const buttonLabel = status === 'sent' ? messages.clearForm
         : status === 'failed' ? messages.editDraft
         : external ? messages.send : messages.openEmail;
@@ -69,7 +70,7 @@ export default function ContactFormOrganism({variant, context, placement}: {vari
                 <TextField label={messages.name} name="name" autoComplete="name" fullWidth slotProps={fieldSlots} value={name} onChange={event => edit({name: event.target.value})}/>
                 {!external && <p id="email-hint">{messages.emailHint}</p>}
                 {status === 'failed' && <ActionLinkAtom href={mailto} onClick={() => trackContact('contact_email_open', eventContext)}>{messages.openEmail}</ActionLinkAtom>}
-                <Button disableElevation sx={{my: '2rem', minHeight: '3rem', alignItems: 'center'}} size="large" type="submit" variant="contained" color={status === 'sent' ? 'success' : status === 'failed' ? 'error' : 'primary'} disabled={!hydrated} aria-disabled={status === 'sending' || undefined} aria-label={status === 'sending' ? messages.sending : undefined} aria-describedby={!external ? 'email-hint' : undefined}>
+                <Button disableElevation sx={{my: '2rem', minHeight: '3rem', alignItems: 'center', textTransform: 'none', fontSize: '.875rem', fontWeight: 600}} size="large" type="submit" variant="contained" color={status === 'sent' ? 'success' : status === 'failed' ? 'error' : 'primary'} disabled={!hydrated} aria-disabled={status === 'sending' || undefined} aria-label={status === 'sending' ? messages.sending : undefined} aria-describedby={!external ? 'email-hint' : undefined}>
                     {status === 'sending' ? <CircularProgress thickness={20} size={24} color="inherit"/> : buttonLabel}
                 </Button>
             </div>

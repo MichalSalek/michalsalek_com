@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
-import {clearContactDraft, CONTACT_SUGGESTION_EVENT, emptyContactDraft, readContactDraft, saveContactDraft, withSuggestion, type ContactDraft} from '@/src/layers/application/contact-draft';
+import {addSuggestion, clearContactDraft, CONTACT_SUGGESTION_EVENT, emptyContactDraft, readContactDraft, saveContactDraft, type ContactDraft} from '@/src/layers/application/contact-draft';
+import {deliveryStatus} from '@/src/layers/application/contact-delivery';
 import type {ContactContext} from '@/src/layers/application/contact-context';
 
 export function useContactDraft(context: ContactContext, ready: boolean) {
@@ -12,14 +13,12 @@ export function useContactDraft(context: ContactContext, ready: boolean) {
         const next: ContactDraft = {...restored, ...(restored.subjectMode === 'auto' ? {topicId, subject: autoSubject, ...(legacySubject ? {subjectMode: 'manual' as const, subject: legacySubject} : {})} : {})};
         current.current = next;
         setDraft(next);
-        saveContactDraft(next);
+        if (deliveryStatus() !== 'sent') saveContactDraft(next);
     }, [topicId, autoSubject, sourcePath, legacySubject, ready]);
     useEffect(() => {
-        let previous: string | null = null;
         const suggest = (event: Event) => {
             const {detail} = event as CustomEvent<string>;
-            const next = {...current.current, text: withSuggestion(current.current.text, detail, previous)};
-            previous = detail;
+            const next = {...current.current, text: addSuggestion(current.current.text, detail)};
             current.current = next;
             saveContactDraft(next);
             setDraft(next);

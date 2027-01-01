@@ -12,7 +12,7 @@
     },
     {
       "title": "Osobny stan przygotowania, widoczności i publikacji",
-      "text": "Każdy z tych stanów wymaga od sprzedawcy innego działania, więc panel pokazuje je osobno. Przymierzalnię osadza na stronie produktu rozszerzenie motywu w Liquid. Przymierzalnia przekazuje dane do strony sklepu przez postMessage, co pozwala dodać produkt do koszyka. Po zeskanowaniu kodu QR z ekranu komputera można przymierzać buty na telefonie."
+      "text": "Każdy z tych stanów wymaga od sprzedawcy innego działania, więc panel pokazuje je osobno. Na stronie produktu przymierzalnię wyświetla rozszerzenie motywu napisane w Liquid. Przymierzalnia przekazuje dane do strony sklepu przez postMessage, co pozwala dodać produkt do koszyka. Po zeskanowaniu kodu QR z ekranu komputera można przymierzać buty na telefonie."
     }
   ],
   "status": "Aplikacja została wdrożona. Nazwa klienta i kod są poufne. Zrzut ekranu pokazuje katalog sprzedawcy z trzema przykładowymi produktami o różnym statusie przygotowania."

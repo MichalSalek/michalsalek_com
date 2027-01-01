@@ -39,7 +39,7 @@ export const FooterPartial = () => {
                 <nav aria-label={locale === 'pl' ? 'Informacje o firmie' : 'Company information'}>
                     <AppLinkAtom href="/">{messages.breadcrumbHome}</AppLinkAtom>
                     <AppLinkAtom href="/blog/">Blog</AppLinkAtom>
-                    <AppLinkAtom href={contactHref(locale, currentPath)}>{messages.contact}</AppLinkAtom>
+                    <AppLinkAtom href={contactHref(locale, currentPath)} contactPlacement="footer">{messages.contact}</AppLinkAtom>
                     <AppLinkAtom href="/sitemap/">{messages.sitemap}</AppLinkAtom>
                 </nav>
                 <p>Atomic Concept - Michał Sałek | VAT PL9442267029</p>

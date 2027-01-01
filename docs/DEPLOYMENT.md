@@ -52,7 +52,8 @@ export is preserved for recovery.
 npm run deploy:rollback
 ```
 
-This restores the previous document root and confirms that the homepage responds.
+This restores the previous document root and confirms that the homepage responds. It stops
+without a change when the previous release no longer exists.
 A release with `UNVERIFIED` has not completed its live gate. Rollback only acts
 when the named release is still current; an old operation cannot replace a newer
 release.

@@ -85,7 +85,7 @@ export function EditorialArticle({document, title, artwork, evidence, figures}: 
             <header className={`${styles.opening} ${styles[`opening_${document.opening}`]} ${!openingCover ? styles.openingNoCover : ''}`}>
                 <div className={styles.openingCopy}>
                     <div className={styles.openingTitle}>
-                        <h1>{title}</h1>
+                        <h1>{keepShortWords(locale, title)}</h1>
                     </div>
                     <div className={styles.openingNarrative}>
                         <div className={styles.intro}>{openingIntro.map((paragraph, index) => <p key={index}><RichTextAtom text={paragraph}/></p>)}</div>
@@ -103,7 +103,7 @@ export function EditorialArticle({document, title, artwork, evidence, figures}: 
             <footer className={styles.footer}>
                 {projects.length > 0 && <aside className={styles.projectExamples} aria-labelledby="project-examples-title" data-project-examples>
                     <h2 id="project-examples-title">{labels.selected}</h2>
-                    <ul>{projects.map(project => <li key={project.path}><ActionLinkAtom href={project.path}>{project.title}</ActionLinkAtom></li>)}</ul>
+                    <ul>{projects.map(project => <li key={project.path}><ActionLinkAtom href={project.path}>{keepShortWords(locale, project.title)}</ActionLinkAtom></li>)}</ul>
                 </aside>}
                 {posts.length > 0 && <aside className={styles.projectExamples} aria-labelledby="service-articles-title" data-service-articles>
                     <h2 id="service-articles-title">{blogMessages[locale].topic}</h2>

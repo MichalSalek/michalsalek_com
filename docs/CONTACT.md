@@ -34,7 +34,10 @@ prevents duplicate requests, including during client-side navigation. A successf
 HTTP response means the endpoint accepted the enquiry. It does not prove inbox
 delivery. Timeout and HTTP errors keep the draft; the complete email-client
 fallback remains available. The feedback button describes its action.
-After acceptance it clears the draft, and after failure it returns to editing.
+The stored draft is removed as soon as the enquiry is accepted, so a reload does not
+offer it for sending again; the visible text stays until the visitor clears it. After
+failure the button returns to editing. Fields are read-only until the page is
+interactive, because text typed earlier would be lost.
 Feedback sits below the editable
 message area. While sending or acknowledging the result, fields are read-only
 and the submit control keeps keyboard focus.

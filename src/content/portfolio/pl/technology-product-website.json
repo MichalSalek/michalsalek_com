@@ -12,7 +12,7 @@
     },
     {
       "title": "Kontrola przed publikacją",
-      "text": "Zmiany można sprawdzić na podglądzie i stagingu, zanim trafią na produkcję. Formularze chroni przed botami Cloudflare Turnstile."
+      "text": "Zmiany można sprawdzić na podglądzie i stagingu, zanim trafią na produkcję. Cloudflare Turnstile chroni formularze przed botami."
     }
   ],
   "status": "Serwis został opublikowany. Nazwy klienta i produktu są poufne, dlatego zamiast zrzutu ekranu jest rysunek."

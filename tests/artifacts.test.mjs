@@ -78,6 +78,15 @@ test('lighthouse wrapper passes a fixed profile and removes it afterwards', asyn
         const args = (await readFile(join(dir, 'args'), 'utf8')).trim().split('\n');
         assert.equal(args[0], 'http://localhost:3100/');
         assert.ok(args.includes(`--chrome-flags=${chromeProfileArgument(profile)}`));
-        assert.equal(chromeProfileArgument('/tmp/p', () => 'C:\\p').startsWith('--user-data-dir='), true);
+        const distribution = process.env.WSL_DISTRO_NAME;
+        try {
+            process.env.WSL_DISTRO_NAME = 'Test';
+            assert.equal(chromeProfileArgument('/tmp/p', () => 'C:\\p'), process.platform === 'linux' ? '--user-data-dir=C:\\p' : '--user-data-dir=/tmp/p');
+            delete process.env.WSL_DISTRO_NAME;
+            assert.equal(chromeProfileArgument('/tmp/p', () => 'C:\\p'), '--user-data-dir=/tmp/p');
+        } finally {
+            if (distribution === undefined) delete process.env.WSL_DISTRO_NAME;
+            else process.env.WSL_DISTRO_NAME = distribution;
+        }
     } finally { await rm(dir, {recursive: true, force: true}); }
 });

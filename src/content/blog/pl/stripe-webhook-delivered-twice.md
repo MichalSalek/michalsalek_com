@@ -62,13 +62,13 @@ W drugim wierszu kryje się pułapka. Gdy oba doręczenia przyjdą dokładnie w 
 
 ### Stripe próbuje dalej, gdy aplikacja już zrezygnowała
 
-Stripe próbuje dalej także wtedy, gdy aplikacja skończyła już własne próby. Udana obsługa zdejmuje więc też oznaczenie do sprawdzenia przez człowieka. Bez tego ktoś szukałby awarii, która dawno minęła.
+Gdy własne próby aplikacji się wyczerpią, zdarzenie zostaje oznaczone do sprawdzenia przez człowieka. Stripe może je jednak dostarczyć jeszcze raz, a jeśli wtedy obsługa się uda, aplikacja sama usuwa to oznaczenie. Bez tego ktoś szukałby awarii, która dawno minęła.
 
 [[figure:giving-up]]
 
 ## Gdzie ginie e-mail
 
-Po płatności trzeba jeszcze wysłać wiadomość. Obie oczywiste kolejności zawodzą, gdy program padnie między krokami. Bazy danych i serwera poczty nie da się objąć jedną transakcją, ale można zapisać w bazie, że wiadomość trzeba wysłać.
+Po płatności trzeba jeszcze wysłać wiadomość. Można najpierw zapisać zmianę w bazie albo najpierw wysłać e-mail, ale obie kolejności zawodzą, gdy program padnie między tymi krokami. Bazy danych i serwera poczty nie da się objąć jedną transakcją, ale można zapisać w bazie, że wiadomość trzeba wysłać.
 
 [[figure:lost-mail]]
 

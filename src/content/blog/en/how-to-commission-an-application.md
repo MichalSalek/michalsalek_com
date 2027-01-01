@@ -1,4 +1,4 @@
-> **In short:** you do not need a specification before talking to a contractor. A description of one process, three real jobs and a way to tell that the application works are enough. Compare offers by what they cover, and ask what happens when something fails.
+> **In short:** you do not need a specification before talking to a contractor. A description of one process, three jobs you have already done and a way to tell that the application works are enough. Compare quotes by what they cover, and ask what happens when something fails.
 
 [[figure:numbers]]
 
@@ -10,7 +10,7 @@ Pick one recurring task and work out how much time it takes. The figure does not
 
 [[figure:cost-of-now]]
 
-In this example there are 70 hours a month to win back. With such a number it is easier to judge an offer and decide where to start. If the figure comes to an hour a month, look for another process or a ready-made program.
+In this example there are 70 hours a month to win back. With a number like that it is easier to judge a quote and decide where to start. If the figure comes to an hour a month, look for another process or a ready-made program.
 
 ## Describe the process on one page
 
@@ -70,11 +70,11 @@ The first question looks like a detail, but such a fault means mistakes in your 
 
 I described what this looks like from the inside in the article on [repeated payments](/blog/stripe-webhook-delivered-twice/). There is a [separate article](/blog/postgresql-write-conflicts-under-load/) on how many people can use an application at once. In a test with 300 simulated people, one message in four failed until I changed how the application wrote to the database.
 
-## How to compare two offers
+## How to compare two quotes
 
-Offers often differ in scope, and a missing item is easy to overlook. Set both out under the same headings, and only then look at the price.
+Quotes often differ in scope, and a missing item is easy to overlook. Set both out under the same headings, and only then look at the price.
 
-| What it covers | Offer A | Offer B |
+| What it covers | Quote A | Quote B |
 |---|---|---|
 | Screens and basic functions | yes | yes |
 | Moving the current data | charged separately | yes, with a trial run on a copy |
@@ -83,9 +83,9 @@ Offers often differ in scope, and a missing item is easy to overlook. Set both o
 | Training the team | no | one meeting and a guide |
 | Fixes after launch | charged by the hour | within an agreed period and scope |
 
-In this example offer A may be cheaper on paper. The missing work will have to be done anyway, only later and often in a hurry. Ask for the gaps in the offer to be filled before you compare the amounts.
+In this example quote A may be cheaper on paper. The missing work will have to be done anyway, only later and often in a hurry. Ask for the gaps in the quote to be filled before you compare the amounts.
 
-## Whose name the domain, server and code go in
+## Whose name should the domain, server and code be in?
 
 Settle this before the first payment, because it is harder to change later.
 

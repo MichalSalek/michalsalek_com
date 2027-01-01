@@ -15,10 +15,7 @@ export const AppBarOrganism = () => {
     const {locale, path, messages} = useLocale();
     const router = useRouter();
     const language = locale === 'en' ? 'pl' : 'en';
-    const hashAt = router.asPath.indexOf('#');
-    const queryAt = router.asPath.indexOf('?');
-    const suffixAt = queryAt >= 0 ? queryAt : hashAt;
-    const suffix = suffixAt >= 0 ? router.asPath.slice(suffixAt) : '';
+    const suffix = router.asPath.match(/[?#].*$/)?.[0] ?? '';
     return <AppBar component="header" elevation={0} sx={{backgroundColor: 'var(--site-surface)', color: 'var(--site-ink)', borderBottom: '1px solid var(--site-border)'}}>
         <Container maxWidth="xl" disableGutters>
         <Toolbar component="nav" aria-label={locale === 'pl' ? 'Nawigacja główna' : 'Main navigation'} sx={{padding: '0 !important'}}>

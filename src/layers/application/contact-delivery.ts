@@ -1,4 +1,5 @@
 import {sendEmail, type SendEmailDTO} from './email.ts';
+import {clearContactDraft} from './contact-draft.ts';
 import {trackContact, type ContactEventContext} from './contact-analytics.ts';
 
 export type DeliveryStatus = 'idle' | 'sending' | 'sent' | 'failed';
@@ -15,6 +16,8 @@ export async function deliverContact(payload: SendEmailDTO, context: ContactEven
     publish('sending');
     try {
         await sendEmail(payload);
+        // The mounted form keeps the accepted text until it is acknowledged; a reload must not offer it for sending again.
+        clearContactDraft();
         trackContact('generate_lead', context);
         publish('sent');
     } catch {

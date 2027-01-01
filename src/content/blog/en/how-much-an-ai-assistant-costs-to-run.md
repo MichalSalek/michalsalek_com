@@ -71,7 +71,7 @@ The cost of the whole conversation grows even faster, because all its messages a
 
 A conversation with 12 messages is twice as long as one with 6 and almost three times as expensive on the input side.
 
-It helps to send only the latest part of the conversation together with a short record of what was agreed, such as the budget and the chosen products. My demo passes at most twelve recent messages to the model and keeps the list of products shown in the program.
+It helps to send only the latest part of the conversation together with a short record of what was agreed, such as the budget and the chosen products. My demo passes at most twelve recent messages to the model, and the program itself keeps the list of products already shown.
 
 ## What else raises the bill
 

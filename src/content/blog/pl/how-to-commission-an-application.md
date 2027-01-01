@@ -41,7 +41,7 @@ Pierwsza wersja ma obsłużyć jeden proces od początku do końca. Resztę lepi
 
 [[figure:journey]]
 
-## Zapisz, po czym poznasz, że działa
+## Zapisz, po czym poznasz, że aplikacja działa
 
 Wymaganie „ma być intuicyjna” trudno sprawdzić. Przykład z konkretną osobą i wynikiem sprawdzisz w minutę. Dobrze, żeby kilka takich zdań trafiło do umowy:
 
@@ -49,7 +49,7 @@ Wymaganie „ma być intuicyjna” trudno sprawdzić. Przykład z konkretną oso
 |---|---|
 | aplikacja działa szybko | lista zleceń otwiera się w telefonie w dwie sekundy |
 | dane są bezpieczne | były pracownik nie otworzy zlecenia, nawet jeśli ma do niego link |
-| zdjęcia się zapisują | po utracie zasięgu zdjęcie wysyła się samo, gdy sieć wróci |
+| zdjęcia się zapisują | zdjęcie zrobione bez zasięgu wysyła się samo, gdy wróci sieć |
 | zgłoszenia nie giną | każde zgłoszenie ma numer, który klient dostaje od razu |
 
 ## Pięć pytań, które warto zadać wykonawcy
@@ -64,11 +64,11 @@ Aplikację, w której wszystko idzie zgodnie z planem, pokaże każdy. Różnic�
 | Ile osób naraz może z niej korzystać? | wynik pomiaru albo plan, jak to zmierzyć |
 | Co dostanę, jeśli zakończymy współpracę? | kod, dane, dostępy i instrukcja uruchomienia |
 
-Pierwsze pytanie wygląda na drobiazg, ale taki błąd oznacza pomyłki w rozliczeniach.
+Pierwsze pytanie wygląda na drobiazg, ale dwukrotne zapisanie tej samej wpłaty oznacza pomyłki w rozliczeniach.
 
 [[figure:paid-twice]]
 
-Jak to wygląda od środka, opisałem w artykule o [powtórzonych płatnościach](/blog/stripe-webhook-delivered-twice/). Liczbie osób korzystających naraz poświęciłem [osobny tekst](/blog/postgresql-write-conflicts-under-load/). W teście z 300 symulowanymi osobami co czwarta wiadomość kończyła się błędem, dopóki nie zmieniłem sposobu zapisu w bazie.
+Jak to wygląda od środka, opisałem w artykule o [powtarzających się powiadomieniach o płatności](/blog/stripe-webhook-delivered-twice/). Liczbie osób korzystających naraz poświęciłem [osobny tekst](/blog/postgresql-write-conflicts-under-load/). W teście z 300 symulowanymi osobami co czwarta wiadomość kończyła się błędem, dopóki nie zmieniłem sposobu zapisu w bazie.
 
 ## Jak porównać dwie oferty
 

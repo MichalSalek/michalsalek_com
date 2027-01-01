@@ -24,6 +24,7 @@ async function events(page: Page): Promise<EventRow[]> {
 async function assertEventsArePrivate(page: Page) {
     const allRows = await events(page);
     const pageViews = allRows.filter(row => row[1] === 'page_view');
+    expect(pageViews.length).toBeGreaterThan(0);
     for (const [, , params] of pageViews) {
         expect(Object.keys(params).sort()).toEqual(['page_location', 'page_referrer']);
         expect(params.page_referrer).toBe('');
@@ -150,6 +151,27 @@ test('pending delivery survives navigation and a second submit cannot send or em
     const leads = telemetry.filter(row => row[1] === 'generate_lead');
     expect(leads).toHaveLength(1);
     expect(leads[0][2]).toMatchObject({page_path: '/software/backend/', form_variant: 'compact', placement: 'service'});
+});
+
+test('an accepted enquiry is not offered again after a reload', async ({page}) => {
+    await isolateNetwork(page);
+    await page.goto('/contact/');
+    await fill(page);
+    await page.locator('form.contact-form button[type="submit"]').click();
+    await expect(page.getByRole('button', {name: en.ui.clearForm, exact: true})).toBeVisible();
+    await expect(page.locator('[name="message"]')).toHaveValue(data.message);
+    await page.reload();
+    await expect(page.locator('form.contact-form button[type="submit"]')).toBeEnabled();
+    await expect(page.locator('[name="message"]')).toHaveValue('');
+});
+
+test('a missing page is not counted as a homepage visit', async ({page}) => {
+    await isolateNetwork(page);
+    await page.goto('/pl/does-not-exist/');
+    await expect(page.locator('[name="message"]')).toHaveCount(0);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
+    expect(await events(page)).toEqual([]);
+    await expect(page.locator('meta[property="og:url"]')).toHaveCount(0);
 });
 
 test('restored draft emits no contact_start until the visitor edits', async ({page}) => {

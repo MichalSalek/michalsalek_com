@@ -5,7 +5,7 @@ import sharp from 'sharp';
 import { owner, availability } from '../src/content/owner.mjs';
 import { portfolioProjects, openSourceProjects, portfolioMessages, sourceLink, portfolioIndex, portfolioPath, portfolioRoutes, findPortfolioProject, projectsForService } from '../src/content/portfolio.mjs';
 import { getPageMetadata } from '../src/content/page-metadata.mjs';
-import { keepShortWords } from '../src/content/typography.mjs';
+import { keepShortWords, keepShortWordsIn } from '../src/content/typography.mjs';
 import { routes, site, standardRoutes } from '../src/content/site.mjs';
 
 const nonempty = (value, label) => assert.equal(typeof value === 'string' && value.trim().length > 0, true, label);
@@ -156,4 +156,6 @@ test('Polish one-letter words stay with the next word', () => {
     assert.equal(keepShortWords('en', 'I work in a studio'), 'I work in a studio');
     assert.equal(keepShortWords('en', '12 ms, 24 December 2026, 5 months and 3 maybe'), '12\u00a0ms, 24\u00a0December 2026, 5 months and 3 maybe');
     assert.equal(keepShortWords('pl', 'do 40 euro, 2 sztuki, 3 dniówki'), 'do 40\u00a0euro, 2\u00a0sztuki, 3 dniówki');
+    assert.deepEqual(keepShortWordsIn('pl', {title: 'Praca w domu', items: [{text: 'i w biurze', media: {alt: 'Praca w domu'}}], count: 2, note: null}),
+        {title: 'Praca w\u00a0domu', items: [{text: 'i\u00a0w\u00a0biurze', media: {alt: 'Praca w domu'}}], count: 2, note: null});
 });

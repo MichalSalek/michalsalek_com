@@ -59,6 +59,9 @@ panels own their foreground; article heading styles must not override them.
 Related content has a clear section gap. Service-to-project links derive from
 the existing portfolio service mapping, without a second hand-maintained list.
 
+`load-page.ts` keeps Polish one-letter words with the next word in all page texts
+(`typography.mjs`); write ordinary spaces in the content files.
+
 ## Verification
 
 `npm run check` validates complete source coverage in both languages, builds the

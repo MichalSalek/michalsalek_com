@@ -98,7 +98,7 @@ for (const locale of site.locales) {
             }
         }
         assert(visible(mirror).includes(visible(document.querySelector('h1').textContent)), `${label}: Markdown mirror`);
-        for (const item of all('.enquiry-answers dt, .enquiry-answers dd')) assert(mirror.includes(item.textContent.trim()), `${label}: enquiry answers in the Markdown mirror`);
+        for (const item of all('.enquiry-answers dt, .enquiry-answers dd')) assert(visible(mirror).includes(visible(item.textContent)), `${label}: enquiry answers in the Markdown mirror`);
         for (const image of all('main figure[data-asset-kind="screenshot"] img')) assert(mirror.includes(`![${image.alt}](<`), `${label}: screenshot description in the Markdown mirror`);
         const project = findPortfolioProject(path);
         const plan = editorialPlans[path];
@@ -113,7 +113,7 @@ for (const locale of site.locales) {
         }
         for (const diagram of diagrams) {
             const scope = diagram.chapter === 'overview' ? main : document.querySelector(`[data-editorial-chapter="${diagram.chapter}"]`);
-            const matching = [...scope.querySelectorAll('[data-context-diagram]')].filter(element => element.querySelector('figcaption :is(h2, h3)').textContent === diagram.title[locale]);
+            const matching = [...scope.querySelectorAll('[data-context-diagram]')].filter(element => visible(element.querySelector('figcaption :is(h2, h3)').textContent) === diagram.title[locale]);
             assert.equal(matching.length, 1, `${label}: diagram at its intended chapter`);
             const [rendered] = matching;
             assert.equal(rendered.querySelectorAll(':scope > ol').length, diagram.layout === 'flow' ? 1 : 0, `${label}: sequence semantics`);

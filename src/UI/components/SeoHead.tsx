@@ -62,7 +62,7 @@ export function SeoHead({title, description, shareImage}: {title?: string; descr
         <meta property="og:type" content={dates ? 'article' : 'website'}/>
         {dates && <><meta property="article:published_time" content={dates.publishedAt}/><meta property="article:modified_time" content={dates.updatedAt}/></>}
         {path.startsWith('/blog/') && <link rel="alternate" type="application/rss+xml" title={`${site.name}: ${blogMessages[locale].name}`} href={`${pageUrl(locale, '/blog/')}feed.xml`}/>}
-        <meta property="og:url" content={canonical}/>
+        {title && <meta property="og:url" content={canonical}/>}
         <meta property="og:site_name" content={site.name}/>
         <meta property="og:locale" content={locale === 'pl' ? 'pl_PL' : 'en_GB'}/>
         <meta property="og:locale:alternate" content={locale === 'pl' ? 'en_GB' : 'pl_PL'}/>

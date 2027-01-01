@@ -27,6 +27,10 @@ test('release adoption, rollback and locking preserve the original site', async 
         assert.notEqual(run('rollback', 'first').status, 0, 'A stale operation must not replace a newer release');
         assert.equal(run('rollback', 'second').status, 0);
         assert.equal(await readlink(join(root, 'public_html')), 'releases/first');
+        await rm(join(root, 'previous'));
+        await symlink('releases/removed', join(root, 'previous'));
+        assert.equal(run('rollback', 'first').status, 7, 'A rollback must not point the site at a missing release');
+        assert.equal(await readlink(join(root, 'public_html')), 'releases/first');
         await mkdir(join(root, '.deploy-lock'));
         assert.notEqual(run('activate', 'second').status, 0);
         assert.equal(await readlink(join(root, 'public_html')), 'releases/first');

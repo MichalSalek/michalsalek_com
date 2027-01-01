@@ -28,7 +28,7 @@
     },
     "en": {
       "title": "How to commission an application: what to prepare and ask",
-      "description": "A one-page description of your process, the scope of a first version, two offers compared and questions for the contractor, with tables you can fill in."
+      "description": "A one-page description of your process, the scope of a first version, two quotes compared and questions for the contractor, with example tables to adapt."
     }
   },
   {
@@ -113,11 +113,11 @@
     "highlight": {
       "pl": {
         "value": "80×",
-        "label": "droższy jest najdroższy model od najtańszego"
+        "label": "więcej kosztuje najdroższy z sześciu porównanych modeli niż najtańszy"
       },
       "en": {
         "value": "80×",
-        "label": "is how much more the dearest model costs than the cheapest"
+        "label": "is the price gap between the dearest model and the cheapest"
       }
     },
     "pl": {

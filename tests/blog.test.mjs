@@ -35,6 +35,7 @@ test('the rules name what an author got wrong', async () => {
     const [post] = blogPosts, topics = Object.keys(contactTopics);
     const broken = {...post, slug: 'A_b', updatedAt: '2020-01-01', cover: 'x', featured: 'yes', contactTopic: 'x', projects: ['x'], services: ['/blog/'], preview: 1, highlight: {pl: {value: '123456789', label: ''}, en: post.highlight.en}, pl: {title: '', description: 'x — y'}};
     assert.deepEqual(postProblems(broken, topics).map(problem => problem.split(':')[0]), ['slug', 'dates', 'unknown fields', 'featured', 'contactTopic', 'projects', 'services', 'preview', 'pl title', 'pl description', 'pl highlight value', 'pl highlight label', 'pl']);
+    assert.match(postProblems({...post, publishedAt: '2026-02-30', updatedAt: '2026-12-24'}, topics).join(), /^dates/, 'A date must exist in the calendar');
     const names = ['one', 'two', 'three', 'four', 'five'], table = '| a | b |\n|---|---|\n| c | d |';
     const figures = Object.fromEntries(names.map((name, index) => [name, index === 0 ? {type: 'numbers', title: 'x', items: []} : {type: 'tokens', title: 'x', sentences: []}]));
     const text = `> Krótko.\n\n[[figure:one]]\n\n## A\n\n[[figure:two]]\n\n${table}\n\n## B\n\n[[figure:three]]\n\n${table}\n\n[[figure:four]]\n\n## C\n\n${table}\n\n[[figure:five]]\n\n[x](/contact/)`;

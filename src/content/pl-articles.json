@@ -26,7 +26,7 @@
         "paragraphs": [
           "Opisujemy ważne decyzje, zależności i sposób uruchomienia aplikacji. Dokumentacja przekazania obejmuje uzgodniony zakres: konfigurację środowisk, wdrożenie, testy oraz obsługę typowych awarii. Dzięki temu kolejna osoba może sprawdzić działanie systemu i przygotować zmianę.",
           "Gdy potrzebna jest historia operacji, ustalamy, jakie zmiany rejestrować i z czym je powiązać. Taki zapis pozwala po miesiącu odtworzyć przebieg sprawy. Nie potrzeba do tego od razu architektury, w której cały stan odtwarza się ze zdarzeń.",
-          "Kluczowe reguły i przepływy sprawdzamy testami, a po wdrożeniu korzystamy z uzgodnionego monitorowania. Dobór narzędzi opisujemy szerzej na stronie [fullstack](/software/fullstack/). Technologia ma wspierać wymagania, a dokumentacja wyjaśniać także ograniczenia przyjętego rozwiązania."
+          "Kluczowe reguły i przepływy sprawdzamy testami, a po wdrożeniu korzystamy z uzgodnionego monitorowania. Dobór narzędzi opisujemy szerzej na stronie o [rozwoju full-stack](/software/fullstack/). Technologię dobieramy do wymagań, a w dokumentacji opisujemy także ograniczenia przyjętego rozwiązania."
         ]
       }
     ]
@@ -47,7 +47,7 @@
         "title": "Poprawność operacji wymaga obsługi wyjątków",
         "subtitle": "Ponowienie żądania i przerwanie procesu też są częścią projektu.",
         "paragraphs": [
-          "Przykładowo sklep może otrzymać to samo powiadomienie o opłaceniu zamówienia kilka razy. Backend powinien rozpoznać powtórzenie i uniknąć ponownej realizacji tego samego skutku. Ustalamy identyfikatory operacji, dozwolone zmiany statusu i sposób uzgodnienia stanu z dostawcą płatności.",
+          "Przykładowo sklep może otrzymać to samo powiadomienie o opłaceniu zamówienia kilka razy. Backend powinien rozpoznać powtórzenie i nie realizować tego samego zamówienia drugi raz. Ustalamy identyfikatory operacji, dozwolone zmiany statusu i sposób uzgodnienia stanu z dostawcą płatności.",
           "Zmiany, które muszą zajść razem, łączymy w transakcję, a dłuższe zadania wykonujemy poza żądaniem użytkownika. Po awarii trzeba odróżnić operację, która się nie wykonała, od takiej, której wyniku jeszcze nie znamy.",
           "W [integracjach między systemami](/software/integrations/) ustalamy również, które źródło rozstrzyga o poprawnej wartości i jak obsługiwać niepełne informacje. Rejestrowane błędy oraz historia zmian mają pomóc w wyjaśnieniu problemu bez ujawniania zbędnych danych w logach."
         ]
@@ -90,7 +90,7 @@
         "paragraphs": [
           "Kontrolujemy ilość kodu i danych pobieranych przez przeglądarkę. Dzielimy większe widoki, pobieramy potrzebne fragmenty informacji i uzgadniamy odświeżanie danych z backendem. Ograniczenie zbędnych żądań pomaga, ale czas działania zależy także od sieci, serwera i bazy danych.",
           "Podział interfejsu na moduły ułatwia rozwijanie powiązanych funkcji. Wspólne komponenty stosujemy tam, gdzie zachowanie ma pozostać spójne. Opisy ekranów i reguły procesu powinny odpowiadać terminologii używanej w firmie, także gdy w systemie pracują osoby o różnych uprawnieniach.",
-          "Taki interfejs może być częścią [aplikacji na zamówienie](/software/custom-software/); dobór narzędzi przedstawiamy na stronie [fullstack](/software/fullstack/). Przy przekazaniu opisujemy uruchomienie i wdrożenie, a najważniejsze ścieżki sprawdzamy wcześniej w prawdziwej przeglądarce."
+          "Taki interfejs może być częścią [aplikacji na zamówienie](/software/custom-software/); dobór narzędzi przedstawiamy na stronie o [rozwoju full-stack](/software/fullstack/). Przy przekazaniu opisujemy uruchomienie i wdrożenie, a najważniejsze ścieżki sprawdzamy wcześniej w prawdziwej przeglądarce."
         ]
       }
     ]
@@ -113,7 +113,7 @@
         "paragraphs": [
           "Przygotuj odnośniki do utworów, które są dla Ciebie punktem odniesienia. Wskaż konkretny element: brzmienie stopy i werbla, pozycję wokalu, ilość przestrzeni lub charakter basu. Dzięki temu rozmawiamy o słyszalnym efekcie, zamiast opierać cały opis na ogólnym określeniu gatunku.",
           "Przykładowo w ciężkim utworze można skupić się na relacji stopy z basem i czytelności wokalu przy gęstych gitarach. W spokojniejszym materiale ważniejsze mogą być naturalność instrumentów i ich dynamika. Kierunek dobieramy do Twojego nagrania oraz referencji.",
-          "Najczęściej pracujemy z metalem, hip-hopem, mocną elektroniką i drum and bassem. Stopa, werbel i bas to częste obszary tej pracy, ale jesteśmy otwarci również na inne gatunki. Jeśli materiał różni się od tych przykładów, przedstaw go do omówienia.",
+          "Najczęściej pracujemy z metalem, hip-hopem, mocną elektroniką i drum and bassem. Często skupiamy się wtedy na stopie, werblu i basie, ale chętnie pracujemy też z innymi gatunkami. Jeśli Twój materiał jest inny, po prostu go opisz.",
           "Zaplecze studia obejmuje odsłuchy ADAM AUDIO, urządzenia ARTURIA i KLARK TEKNIK w torze sygnałowym oraz sprzęt BEYERDYNAMIC. Korzystamy z połączeń symetrycznych i cyfrowej stacji roboczej. O kierunku zmian decyduje jednak odsłuch materiału i uzgodniony cel nagrania."
         ]
       },
@@ -145,7 +145,7 @@
         "subtitle": "Tempo, aranżacja i charakter wynikają z Twojego pomysłu.",
         "paragraphs": [
           "Możesz zamówić podkład z myślą o swoim wokalu, tekście albo określonej stylistyce. Zamiast ograniczać rozmowę do nazwy gatunku, warto wskazać tempo, energię, instrumenty i utwory, które odpowiadają Twojej wizji. Jeżeli masz szkic wokalu, ułatwi on zaplanowanie miejsca dla zwrotek i refrenów.",
-          "Przed rozpoczęciem ustalamy strukturę utworu i sposób pracy nad kolejnymi wersjami. Omówimy, które elementy są już określone, a które wymagają opracowania. Zakres może obejmować przygotowanie samego podkładu albo dalszą pracę nad wspólnym brzmieniem muzyki i dostarczonego nagrania.",
+          "Przed rozpoczęciem ustalamy strukturę utworu i sposób pracy nad kolejnymi wersjami. Omówimy, które elementy są już określone, a które wymagają opracowania. Możemy przygotować sam podkład albo popracować też nad tym, jak zabrzmi razem z Twoim nagraniem.",
           "Przy zamówieniu na wyłączność warunki ustalamy przed realizacją, w tym możliwość udostępniania tej samej muzyki innym osobom. Sposób wykorzystania nagrania, potrzebne wersje plików i zakres poprawek powinny być częścią ustaleń, aby gotowy utwór nadawał się do Twojego zastosowania."
         ]
       },
@@ -178,7 +178,7 @@
         "title": "Aplikacje z funkcjami AI",
         "subtitle": "Odczytywanie dokumentów, porządkowanie zapytań i wyszukiwanie informacji w firmie.",
         "paragraphs": [
-          "W Atomic Concept projektujemy i wdrażamy rozwiązania, w których AI pomaga wykonać określone zadanie. Możesz zamówić nową aplikację z funkcjami AI albo rozbudowę programu, którego już używasz. Zakres obejmuje potrzebny interfejs, połączenia z danymi, testy i uruchomienie rozwiązania do pracy.",
+          "W Atomic Concept projektujemy i wdrażamy rozwiązania, w których AI pomaga wykonać określone zadanie. Możesz zamówić nową aplikację z funkcjami AI albo rozbudowę programu, którego już używasz. W obu przypadkach przygotowujemy ekrany i połączenia z danymi, testujemy całość i ją uruchamiamy.",
           "AI przydaje się tam, gdzie każdy przypadek wygląda trochę inaczej. Zaczynamy od tego, co ma otrzymać użytkownik i jak sprawdzi poprawność wyniku.",
           "Gdy kolejne kroki da się opisać regułą, robimy [automatyzację procesu](/software/automation/), bo jest prostsza i bardziej przewidywalna. Gdy potrzebujesz też kont użytkowników, uprawnień lub obsługi zleceń, AI może być częścią większej [aplikacji firmowej](/software/custom-software/)."
         ]
@@ -198,8 +198,8 @@
         "subtitle": "Uzgodnione kryteria jakości oraz instrukcja dla osób korzystających z aplikacji.",
         "paragraphs": [
           "Przed wdrożeniem sprawdzamy aplikację z funkcjami AI na uzgodnionym zestawie przykładów, także niepełnych i nietypowych. Oceniamy poprawność danych, możliwość odnalezienia źródła odpowiedzi i działanie zatwierdzania. Wyniki pomagają ustalić, które zadania można wykonywać automatycznie, a które nadal wymagają kontroli.",
-          "Szacujemy koszty korzystania z modelu i infrastruktury przy przewidywanej liczbie dokumentów lub zapytań. Uzgadniamy sposób obserwowania błędów i zużycia usług, odpowiedzialność za utrzymanie oraz zakres ponownych testów po zmianie modelu, dokumentów lub połączonych systemów.",
-          "Przekazujemy aplikację wraz z uzgodnionymi dostępami i dokumentacją. Pokazujemy zespołowi obsługę wyników, poprawek i błędów. O zasadach rozwoju rozwiązania przeczytasz też w materiale o [planowaniu i utrzymaniu aplikacji](/software/architecture/).",
+          "Szacujemy koszty korzystania z modelu i infrastruktury przy przewidywanej liczbie dokumentów lub zapytań. Ustalamy też, jak śledzić błędy i zużycie usług, kto odpowiada za utrzymanie i co sprawdzić ponownie po zmianie modelu, dokumentów lub połączonych systemów.",
+          "Przekazujemy aplikację wraz z uzgodnionymi dostępami i dokumentacją. Pokazujemy zespołowi obsługę wyników, poprawek i błędów. O dalszym rozwoju przeczytasz też na stronie o [planowaniu i utrzymaniu aplikacji](/software/architecture/).",
           "W [wiadomości do nas](/contact/?about=AI%20w%20pracy%20Twojej%20firmy) opisz jedną czynność, obecne programy i oczekiwany rezultat. Wskaż rodzaje materiałów oraz decyzje wymagające zatwierdzenia. Na tej podstawie ustalimy, jakie przykłady i dostępy będą potrzebne do oceny zakresu."
         ]
       }
@@ -212,7 +212,7 @@
         "title": "Integracje programów używanych w firmie",
         "subtitle": "Wymiana danych między systemami bez ponownego wpisywania tych samych informacji.",
         "paragraphs": [
-          "Integracja pozwala przekazywać dane między programami, które nadal pozostają w użyciu. Formularz może tworzyć zapytanie w systemie obsługi klientów, sklep przekazywać zamówienia do realizacji, a zakończone zadanie aktualizować raport. W Atomic Concept projektujemy potrzebne połączenie, wdrażamy je i sprawdzamy cały uzgodniony przepływ.",
+          "Integracja pozwala przekazywać dane między programami, które nadal pozostają w użyciu. Formularz może tworzyć zapytanie w systemie obsługi klientów, sklep przekazywać zamówienia do realizacji, a zakończone zadanie aktualizować raport. W Atomic Concept projektujemy takie połączenie, wdrażamy je i sprawdzamy, czy dane docierają tam, gdzie powinny.",
           "Najpierw sprawdzamy, w jaki sposób programy mogą wymieniać dane. Zależy to także od ich wersji, licencji i dostępów. Dopiero potem proponujemy gotową funkcję albo przygotowanie indywidualnej integracji.",
           "Możemy dodać jedno brakujące połączenie do istniejącej aplikacji albo stopniowo rozbudować większy proces. Ustalamy, czy dane mają pojawiać się po każdym zdarzeniu, czy wystarczy okresowa aktualizacja. Zebrane informacje można też wykorzystać w [raportach](/software/reporting/) lub dołączyć do [automatyzacji pracy](/software/automation/)."
         ]
@@ -233,8 +233,8 @@
         "paragraphs": [
           "Przed uruchomieniem integracji sprawdzamy poprawne przekazanie danych, brakujące pola, powtórzone zdarzenie i przerwę w połączeniu. Porównujemy wynik w obu systemach oraz weryfikujemy wznowienie po błędzie. Uzgadniamy kryteria odbioru, częstotliwość aktualizacji i sposób rozpoznania, że część danych nie została jeszcze przekazana.",
           "Po zmianie programu albo jego API połączenie trzeba sprawdzić. Dlatego osobno uzgadniamy utrzymanie: kto obserwuje błędy, kto reaguje na zmiany u dostawcy i kto płaci za poszczególne usługi.",
-          "Przekazujemy uzgodnione dostępy, opis połączenia i instrukcję postępowania z nieudanymi operacjami. Więcej o zapleczu takich rozwiązań przeczytasz w materiale o [operacjach serwerowych i przetwarzaniu danych](/software/backend/).",
-          "W [wiadomości do nas](/contact/?about=Integracje%20z%20istniej%C4%85cymi%20systemami) podaj nazwy programów, dane do wymiany i obecny sposób ich ręcznego przenoszenia lub uzgadniania. Wskaż, kto odpowiada za dostępy oraz jak szybko informacje powinny pojawiać się po drugiej stronie. Na tej podstawie ustalimy, jakie połączenia trzeba sprawdzić i jaki zakres ma sens."
+          "Przekazujemy uzgodnione dostępy, opis połączenia i instrukcję postępowania z nieudanymi operacjami. Techniczne szczegóły takich połączeń opisujemy na stronie o [operacjach serwerowych i przetwarzaniu danych](/software/backend/).",
+          "W [wiadomości do nas](/contact/?about=Integracje%20z%20istniej%C4%85cymi%20systemami) podaj nazwy programów i napisz, jakie dane mają między nimi przechodzić i jak przenosisz lub uzgadniasz je dzisiaj. Wskaż, kto odpowiada za dostępy oraz jak szybko informacje powinny pojawiać się po drugiej stronie. Na tej podstawie ustalimy, jakie połączenia trzeba sprawdzić i jaki zakres ma sens."
         ]
       }
     ],
@@ -255,18 +255,18 @@
         "title": "Dane, funkcje i sytuacje wyjątkowe",
         "subtitle": "Uzgodnione zadania sprawdzamy razem z uprawnieniami i obsługą błędów.",
         "paragraphs": [
-          "Projekt obejmuje współpracujące elementy aplikacji: ekrany, zapis danych, logowanie oraz uzgodnione płatności i połączenia z zewnętrznymi usługami. Określamy wymagane informacje i dozwolone zmiany. Walidacja danych oraz kontrola dostępu muszą działać także po stronie systemu, niezależnie od tego, co pokazuje formularz.",
-          "Sprawdzamy działanie na telefonie i nieudane operacje. Dla każdej ważnej funkcji ustalamy, co zobaczy użytkownik i jak odzyska swoją pracę. O samych ekranach piszemy szerzej w materiale o [interfejsach użytkownika](/software/frontend/).",
-          "Jeżeli zadanie na tym korzysta, aplikację można rozszerzyć o AI, na przykład wstępne odczytanie zgłoszenia lub wyszukiwanie w dozwolonych materiałach. Ustalamy dostęp modelu do danych, ocenę odpowiedzi i miejsca wymagające zatwierdzenia przez człowieka. Taka funkcja wymaga integracji, testów i obsługi błędów tak samo jak pozostałe części systemu."
+          "Aplikacja to ekrany, zapis danych i logowanie, a w razie potrzeby także płatności i połączenia z zewnętrznymi usługami. Ustalamy, które informacje są obowiązkowe i kto co może zmieniać. Poprawność danych i uprawnienia sprawdza nie tylko formularz, ale też serwer.",
+          "Sprawdzamy działanie na telefonie i nieudane operacje. Dla każdej ważnej funkcji ustalamy, co zobaczy użytkownik i jak odzyska swoją pracę. O samych ekranach piszemy szerzej na stronie o [interfejsach użytkownika](/software/frontend/).",
+          "Jeżeli AI ułatwi pracę, możemy dodać je do aplikacji, na przykład do wstępnego odczytania zgłoszenia lub wyszukiwania w wybranych materiałach. Ustalamy, do jakich danych model ma dostęp, jak oceniać odpowiedzi i co musi zatwierdzić człowiek. Taka funkcja wymaga integracji, testów i obsługi błędów tak samo jak pozostałe części systemu."
         ]
       },
       {
         "title": "Od zakresu do przekazania",
         "subtitle": "Odbiór obejmuje przebieg pracy, dane i gotowość do uruchomienia.",
         "paragraphs": [
-          "Przed rozpoczęciem ustalamy użytkowników, podstawowe zadania, źródła danych i granice pierwszej wersji. Kryteria odbioru zapisujemy na konkretnych przykładach. Jeżeli przenosimy istniejące dane, osobno uzgadniamy ich przygotowanie, próbę importu i weryfikację.",
+          "Przed rozpoczęciem ustalamy, kto będzie korzystał z aplikacji, co ma w niej robić, skąd weźmiemy dane i co znajdzie się w pierwszej wersji. Kryteria odbioru zapisujemy na konkretnych przykładach. Jeżeli przenosimy istniejące dane, osobno uzgadniamy ich przygotowanie, próbę importu i weryfikację.",
           "Przygotowaną aplikację sprawdzamy na uzgodnionych scenariuszach, w tym błędnych danych i próbach dostępu bez uprawnień. Ustalamy sposób publikacji, konta usług, dostęp administracyjny i wymagany monitoring. Zasady przechowywania danych oraz kopii zapasowych dobieramy do projektu i potwierdzamy przed uruchomieniem.",
-          "Przekazujemy uzgodniony kod i dokumentację potrzebną do uruchomienia oraz dalszego rozwoju. Określamy odpowiedzialność za aktualizacje, zgłoszenia błędów i zmiany po wdrożeniu; utrzymanie może być osobnym uzgodnionym zakresem. Na początek [napisz do nas](/contact/?about=Aplikacje%20i%20systemy%20na%20zam%C3%B3wienie), kto będzie korzystał z aplikacji, jakie zadanie dziś sprawia trudność i z jakimi narzędziami ma współpracować."
+          "Przekazujemy uzgodniony kod i dokumentację potrzebną do uruchomienia oraz dalszego rozwoju. Ustalamy, kto odpowiada za aktualizacje, zgłoszenia błędów i zmiany po wdrożeniu. Utrzymanie może być osobnym zleceniem. Na początek [napisz do nas](/contact/?about=Aplikacje%20i%20systemy%20na%20zam%C3%B3wienie), kto będzie korzystał z aplikacji, jakie zadanie dziś sprawia trudność i z jakimi narzędziami ma współpracować."
         ]
       }
     ],
@@ -287,8 +287,8 @@
         "title": "Czytelność i dostęp do treści",
         "subtitle": "Treść, nawigacja i formularze działają również na małych ekranach.",
         "paragraphs": [
-          "Projektujemy czytelny tekst, nawigację i układ zdjęć na telefonie oraz komputerze. Sprawdzamy szybkość ładowania, obsługę klawiaturą i komunikaty formularzy. Użytkownik powinien wiedzieć, które pole wymaga poprawy oraz czy zapytanie zostało przyjęte do wysłania; ustalamy też sposób obsługi błędu dostarczenia wiadomości.",
-          "Gdy strona potrzebuje kilku języków, przygotowujemy osobne adresy i komplet treści dla uzgodnionych wersji. Sprawdzamy także odnośniki i formularze w każdej z nich. Strona może być statyczna, jeśli jej funkcje nie wymagają osobnego systemu obsługującego dane i konta użytkowników.",
+          "Projektujemy czytelny tekst, nawigację i układ zdjęć na telefonie oraz komputerze. Sprawdzamy szybkość ładowania, obsługę klawiaturą i komunikaty formularzy. Osoba wypełniająca formularz powinna wiedzieć, które pole poprawić i czy zapytanie zostało przyjęte. Ustalamy też, co ma się stać, gdy wiadomość nie dotrze.",
+          "Gdy strona potrzebuje kilku języków, przygotowujemy osobne adresy i komplet treści dla uzgodnionych wersji. Sprawdzamy także odnośniki i formularze w każdej z nich. Jeśli strona nie potrzebuje kont użytkowników ani własnej bazy danych, wystarczy prostsza, statyczna wersja.",
           "Przygotowujemy tytuły, opisy, uporządkowane dane, powiązania między podstronami i mapę witryny. Kluczowe informacje udostępniamy w treści odczytywanej bez uruchamiania skryptów. To pomaga wyszukiwarkom i systemom AI odczytać ofertę; pozycje w Google i rekomendacje modeli zależą również od czynników poza stroną i nie są gwarantowane."
         ]
       },
@@ -297,7 +297,7 @@
         "subtitle": "Przed uruchomieniem ustalamy, jak strona będzie obsługiwana.",
         "paragraphs": [
           "Na przygotowanej wersji możesz przejść całą drogę klienta, od wyboru usługi do odebrania testowego zapytania. Publikujemy po sprawdzeniu wszystkich punktów z listy.",
-          "Możemy wykorzystać istniejącą domenę, pocztę i hosting albo uzgodnić inne miejsce publikacji. Ustalamy, na czyich kontach będą działały usługi, jakie dostępy są potrzebne oraz kto później aktualizuje treści. Przekazanie obejmuje uzgodnione pliki i instrukcje obsługi; dalsze zmiany, aktualizacje i nadzór wymagają ustalonego zakresu współpracy.",
+          "Możemy wykorzystać istniejącą domenę, pocztę i hosting albo uzgodnić inne miejsce publikacji. Ustalamy, na czyich kontach będą działały usługi, jakie dostępy są potrzebne oraz kto później aktualizuje treści. Przekazujemy uzgodnione pliki i instrukcje obsługi. Na dalsze zmiany, aktualizacje i nadzór nad stroną umawiamy się osobno.",
           "Jeśli potrzebujesz kont klientów lub prowadzenia zleceń, sprawdź [aplikacje i systemy](/software/custom-software/). Formularz możemy też [połączyć z obecnym systemem obsługi klientów](/software/integrations/). Na początek [napisz do nas](/contact/?about=Strony%20internetowe%20dla%20firm), podaj adres obecnej strony, główne usługi i zmianę, na której Ci zależy. To pozwoli przygotować propozycję zakresu."
         ]
       }
@@ -310,7 +310,7 @@
         "subtitle": "Zadania, przypomnienia i zatwierdzenia wykonywane według uzgodnionych reguł.",
         "paragraphs": [
           "Automatyzujemy czynności, które powtarzają się po określonym zdarzeniu. W Atomic Concept opisujemy taki proces, wdrażamy go, sprawdzamy i przekazujemy do użytkowania.",
-          "Zaczynamy od jednej czynności, którą zespół wykonuje regularnie. Ustalamy, co ją uruchamia, jakie informacje są potrzebne i po czym poznać, że została zakończona. Efektem analizy jest opis proponowanego zakresu: kolejnych kroków, warunków, odpowiedzialnych osób i sposobu sprawdzenia działania.",
+          "Zaczynamy od jednej czynności, którą zespół wykonuje regularnie. Ustalamy, co ją uruchamia, jakie informacje są potrzebne i po czym poznać, że została zakończona. Na tej podstawie opisujemy kolejne kroki, warunki, osoby odpowiedzialne i sposób sprawdzenia, czy wszystko działa.",
           "Automatyzacja nie musi korzystać z AI. Ustalona reguła wystarczy na przykład do przypisania zgłoszenia według wybranej usługi. [AI](/software/ai-automation/) można dołączyć, gdy trzeba zinterpretować swobodny opis. Sprawdzamy też gotowe funkcje obecnych programów, zanim zaproponujemy budowę dodatkowego rozwiązania."
         ]
       },
@@ -321,7 +321,7 @@
           "Załóżmy, że firma przyjmuje zgłoszenia serwisowe przez formularz. Od wysłania formularza do przydzielenia zadania nikt nie musi niczego przepisywać.",
           "Proces może też czekać na decyzję. Ustalamy, kto może zatwierdzić, odrzucić lub ponownie otworzyć sprawę i po jakim czasie wysłać przypomnienie.",
           "Opisujemy również sytuacje, w których nie należy działać automatycznie. Pracownik widzi przyczynę zatrzymania i może wznowić pracę po jej usunięciu.",
-          "Dostęp do zgłoszeń i wykonywania operacji dobieramy do ról w zespole. Określamy też, jakie informacje przekazujemy między programami i kto otrzymuje powiadomienia o błędach. Jeżeli potrzebujesz wyłącznie wymiany danych, punktem wyjścia mogą być [integracje systemów](/software/integrations/)."
+          "To, kto widzi zgłoszenia i co może z nimi zrobić, dopasowujemy do ról w zespole. Określamy też, jakie informacje przekazujemy między programami i kto otrzymuje powiadomienia o błędach. Jeżeli potrzebujesz wyłącznie wymiany danych, punktem wyjścia mogą być [integracje systemów](/software/integrations/)."
         ]
       },
       {
@@ -330,7 +330,7 @@
         "paragraphs": [
           "Przed uruchomieniem sprawdzamy uzgodniony przebieg automatyzacji oraz wyjątki: niepełne zgłoszenie, odmowę zatwierdzenia, duplikat i błąd połączenia. Weryfikujemy, czy zadania trafiają do właściwych osób i czy ponowienie nie powoduje podwójnej operacji. Kryteria odbioru wynikają z opisanego procesu.",
           "Ustalamy koszty licencji, wykorzystania usług i infrastruktury, które będą potrzebne do działania. Osobno określamy utrzymanie, sposób zgłaszania problemów i odpowiedzialność za zmiany reguł. Zmiana formularza, uprawnień lub połączonego programu może wymagać ponownego sprawdzenia automatyzacji.",
-          "Przekazanie obejmuje uzgodnione dostępy, opis działania i instrukcję obsługi wyjątków. Pokazujemy, gdzie sprawdzić stan zadania oraz jak wstrzymać lub wznowić proces w przewidzianych sytuacjach. Kolejne etapy można dołączyć po ocenie działania pierwszego zakresu.",
+          "Przekazanie obejmuje uzgodnione dostępy, opis działania i instrukcję obsługi wyjątków. Pokazujemy, gdzie sprawdzić stan zadania oraz jak wstrzymać lub wznowić proces w przewidzianych sytuacjach. Kolejne czynności można zautomatyzować, gdy pierwsza automatyzacja się sprawdzi.",
           "W [wiadomości do nas](/contact/?about=Automatyzacja%20proces%C3%B3w%20w%20firmie) opisz czynności wykonywane po kolei, używane programy i oczekiwany wynik. Dodaj, co rozpoczyna proces, kto zatwierdza decyzje oraz gdzie najczęściej trzeba interweniować ręcznie. To pozwoli ustalić pierwszy zakres i potrzebne dostępy."
         ]
       }
@@ -360,9 +360,9 @@
         "title": "Sprawdzenie i uruchomienie",
         "subtitle": "Pierwszą wersję porównujemy z danymi źródłowymi przed regularnym użyciem.",
         "paragraphs": [
-          "Do przygotowania zakresu potrzebne są obecny raport lub jego opis, pytanie biznesowe i lista źródeł. Możesz zacząć od przykładu z usuniętymi danymi osobowymi. Dopiero po ustaleniu potrzeb uzgadniamy bezpieczny sposób nadania dostępu. Ustalamy też, kto po Twojej stronie potwierdzi znaczenie danych i poprawność wyniku.",
+          "Na początek potrzebujemy obecnego raportu lub jego opisu, pytania, na które ma odpowiadać, i listy programów lub arkuszy z danymi. Możesz zacząć od przykładu z usuniętymi danymi osobowymi. Dopiero po ustaleniu potrzeb uzgadniamy bezpieczny sposób nadania dostępu. Ustalamy też, kto po Twojej stronie potwierdzi znaczenie danych i poprawność wyniku.",
           "Przy odbiorze porównujemy wybrane okresy i pozycje z materiałem źródłowym. Sprawdzamy uzgodnione przypadki, takie jak duplikat, brak identyfikatora, korekta albo niedostępne źródło. Potwierdzamy definicje wskaźników, harmonogram odświeżania i uprawnienia. Dzięki temu można ocenić wynik na znanych danych przed uruchomieniem cyklicznego raportu.",
-          "Przy publikacji przekazujemy uzgodnione opisy wskaźników i instrukcje obsługi. Sposób monitorowania odświeżeń, zgłaszania awarii i zmian po aktualizacji źródeł ustalamy w zakresie utrzymania. Jeśli potrzebujesz także rejestrowania zleceń i prowadzenia ich przez kolejne etapy, zobacz [aplikacje i systemy](/software/custom-software/). Na początek [napisz do nas](/contact/?about=Raporty%20i%20panele%20dla%20firmy), jaki raport przygotowujesz ręcznie i do jakiej decyzji go używasz."
+          "Razem z raportem przekazujemy opisy wskaźników i instrukcje obsługi. W ramach utrzymania ustalamy, jak pilnować odświeżania danych, jak zgłaszać awarie i co zrobić, gdy zmieni się źródło. Jeśli potrzebujesz także rejestrowania zleceń i prowadzenia ich przez kolejne etapy, zobacz [aplikacje i systemy](/software/custom-software/). Na początek [napisz do nas](/contact/?about=Raporty%20i%20panele%20dla%20firmy), jaki raport przygotowujesz ręcznie i do jakiej decyzji go używasz."
         ]
       }
     ]
@@ -418,7 +418,7 @@
         "paragraphs": [
           "Przed realizacją ustalamy zachowanie funkcji i sposób weryfikacji. Zmiany przechodzą kontrolę typów i code review, a testy dobieramy do ryzyka. Sprawdzamy również uprawnienia, niepoprawne dane i skutki nieudanego żądania.",
           "Proces publikacji obejmuje konfigurację środowiska, sprawdzenie migracji, wdrożenie i weryfikację działającej wersji. Uzgadniamy sposób wycofania zmiany oraz obserwacji błędów po publikacji. Logi powinny pozwalać powiązać problem z operacją, środowiskiem i wersją aplikacji.",
-          "W pracy z agentami kodującymi zadania, kontekst i granice zmian są określone z góry. Wygenerowany kod podlega takim samym przeglądom i testom jak pozostałe zmiany. Współpraca B2B może dotyczyć samodzielnego zadania, rozwoju modułu lub stałego wsparcia technicznego produktu. Aby ustalić zakres, opisz obecny system, potrzebną zmianę i istotne ograniczenia techniczne."
+          "Gdy korzystamy z agentów kodujących, z góry określamy zadanie, kontekst i granice zmian. Wygenerowany kod podlega takim samym przeglądom i testom jak pozostałe zmiany. Współpraca B2B może dotyczyć samodzielnego zadania, rozwoju modułu lub stałego wsparcia technicznego produktu. Aby ustalić zakres, opisz obecny system, potrzebną zmianę i istotne ograniczenia techniczne."
         ]
       }
     ]

@@ -47,7 +47,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--site-accent); o
 .hero-portfolio-link:hover { background: var(--site-ink); border-color: var(--site-ink); }
 .services-heading, .home-process, .sound-intro { width: 100%; max-width: 1200px; padding: 0 24px; margin: 88px auto 32px; }
 .services-heading h2, .home-process h2, .sound-intro h1 { margin: 0 0 12px; }
-.services-heading p { margin: 0; color: var(--site-text); font-size: 1.1rem; }
+.services-heading p { margin: 0; color: var(--site-text); line-height: 1.65; }
 .home-process { margin-top: 96px; margin-bottom: 80px; }
 .home-process h2 { margin-bottom: 32px; }
 .sound-intro { margin-top: 48px; }
@@ -124,7 +124,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--site-accent); o
 .service-image { position: relative; width: 100%; margin: 0; overflow: hidden; }
 .service-image img { display: block; }
 .service-image figcaption, .service-artwork figcaption { position: absolute; top: 5px; right: 5px; opacity: .8; font-size: 6px; color: var(--site-surface); }
-.link-button { display: inline-block; width: 100%; padding: 6px 16px; border: 1px solid transparent; text-align: center; text-decoration: none; color: var(--site-ink); background: #fff; font-size: .75rem; font-weight: 500; line-height: 1.75; text-transform: uppercase; transition: background-color 150ms ease, color 150ms ease; }
+.link-button { display: inline-block; width: 100%; padding: 6px 16px; border: 1px solid transparent; text-align: center; text-decoration: none; color: var(--site-ink); background: #fff; font-size: .875rem; font-weight: 600; line-height: 1.75; transition: background-color 150ms ease, color 150ms ease; }
 .link-button:hover { color: #fff; background: var(--site-ink); border-color: #fff; }
 .brand-link, .language-link, .contact-link, .portfolio-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: var(--site-ink); text-decoration: none; font-weight: 600; }
 .portfolio-link { padding: 12px 8px; font-size: .875rem; transition: background-color 150ms ease; }

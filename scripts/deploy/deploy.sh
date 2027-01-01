@@ -21,6 +21,10 @@ if [[ -n "${CI_ARTIFACT_RUN_ID:-}" ]]; then
     node scripts/deploy/artifact.mjs verify .artifacts/ci-download/extracted/manifest.json "$CI_ARTIFACT_RUN_ID"
 fi
 sha="$(git rev-parse HEAD)"
+# Another session may edit or commit while the checks run; such a build must not reach production.
+if [[ -z "$mode" ]]; then
+    node -e 'const release = JSON.parse(require("node:fs").readFileSync("out/release.json", "utf8")); if (release.sha !== process.argv[1] || release.dirty !== false) { console.error("The source changed while the release was being built. Run the deployment again."); process.exit(2); }' "$sha"
+fi
 release="$(date -u +%Y%m%dT%H%M%SZ)-${sha:0:12}"
 mkdir -p .artifacts
 archive=".artifacts/${release}.tar.gz"

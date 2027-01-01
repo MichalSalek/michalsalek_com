@@ -103,6 +103,7 @@
 .exhibit_lineage .exhibitDrawing { min-height: 80px; margin: 0; }
 .exhibit_lineage .exhibitGlyph { width: 80px; height: 72px; }
 .exhibit_permissions .exhibitItems { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+@media (min-width: 600px) { .exhibit_permissions .exhibitItems:has(> div:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .exhibit_permissions .exhibitItems > div { min-width: 0; }
 .exhibit_layers .exhibitItems { gap: 3px; }
 .exhibit_layers .exhibitItems > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 var(--space-2); padding: var(--space-2) 0; }

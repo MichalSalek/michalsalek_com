@@ -24,7 +24,7 @@ Komunikat „spróbuj za chwilę” byłby w takiej sytuacji nieprawdziwy.
 
 ## Co powinien zobaczyć klient
 
-Gdy model nie odpowiada, reszta aplikacji nadal może działać. Warto to zaplanować, zanim zdarzy się pierwsza awaria:
+Gdy model nie odpowiada, reszta aplikacji nadal może działać. Warto to zaplanować, zanim zdarzy się pierwsza awaria. W takiej chwili aplikacja powinna:
 
 - powiedzieć, że odpowiedzi teraz nie będzie, i podać, kiedy spróbować ponownie, jeśli dostawca to wskazał,
 - zachować to, co klient napisał,
@@ -79,14 +79,14 @@ Niedziałający dostawca wypada z listy do końca partii, bo sprawdzanie go od n
 
 ### Jeden kod błędu, dwa znaczenia
 
-Limit minutowy i dzienny wracają z tym samym kodem, 429. Różni je dopiero treść komunikatu, w której pojawia się „per minute” albo „per day”, czasem tylko skrót: TPM (tokeny na minutę) lub TPD (tokeny na dobę). Biblioteka szuka tych słów:
+Gdy skończy się limit minutowy albo dzienny, dostawca zwraca ten sam kod, 429. Różnicę widać dopiero w treści komunikatu, w której pojawia się „per minute” albo „per day”, czasem tylko skrót: TPM (tokeny na minutę) lub TPD (tokeny na dobę). Biblioteka szuka tych słów:
 
 ```ts
 const kind = /per[ _-]?minute|\b(?:tpm|rpm|itpm|otpm)\b/i.test(text) ? 'minute'
   : /per[ _-]?day|\b(?:tpd|rpd)\b/i.test(text) ? 'daily' : 'unknown';
 ```
 
-Gdy nie znajdzie żadnego, zakłada gorszy wariant i nie czeka. Czekanie minuty na limit, który odnawia się przez dobę, byłoby stratą czasu.
+Gdy nie znajdzie żadnego, zakłada gorszy wariant i nie czeka. Przy limicie, który odnawia się przez dobę, minuta czekania byłaby stratą czasu.
 
 [[figure:same-code]]
 
@@ -125,7 +125,7 @@ Taki licznik jest przybliżeniem. Widzi tylko te próby, dla których dostawca p
 
 ### Tokeny policzone dwa razy
 
-Pierwsza wersja mojej biblioteki sama źle liczyła. Niektórzy dostawcy podają łączną liczbę tokenów i liczbę wyjściowych, a wejściowych już nie. Program brał łączną jako wejście, a potem dodawał jeszcze wyjście.
+Pierwsza wersja mojej biblioteki sama źle liczyła. Niektórzy dostawcy podają łączną liczbę tokenów i liczbę wyjściowych, a wejściowych już nie. Program traktował łączną liczbę jako wejściową, a potem dodawał do niej jeszcze wyjściową.
 
 [[figure:counted-twice]]
 
@@ -138,5 +138,5 @@ Jak oszacować samą kwotę, opisałem w artykule o [kosztach działania asysten
 - Co zobaczy klient, jeśli dostawca odmówi właśnie teraz?
 - Czy program odróżnia limit, który minie za minutę, od takiego, na który trzeba czekać znacznie dłużej?
 - Które funkcje działają bez modelu?
-- Czy zapasowy model przeszedł te same rozmowy co główny?
+- Czy zapasowy model został sprawdzony na tych samych rozmowach co główny?
 - Czy widać, który model odpowiadał w tym tygodniu?

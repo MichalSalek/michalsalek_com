@@ -12,9 +12,9 @@ Do wejścia wlicza się dużo więcej niż pytanie klienta.
 
 [[figure:request]]
 
-Wcześniej instrukcja miała około 1200 tokenów i powtarzała te same zasady w kilku miejscach. Po skróceniu pierwsze zapytanie zmalało o jedną czwartą, z 2700 do 2030 tokenów. Taką instrukcję warto co jakiś czas przeczytać od początku, bo po każdej poprawce coś się do niej dopisuje, a płaci się za nią przy każdym zapytaniu.
+Stała instrukcja dla modelu miała wcześniej około 1200 tokenów i powtarzała te same zasady w kilku miejscach. Po skróceniu pierwsze zapytanie zmalało o jedną czwartą, z 2700 do 2030 tokenów. Taką instrukcję warto co jakiś czas przeczytać od początku, bo po każdej poprawce coś się do niej dopisuje, a płaci się za nią przy każdym zapytaniu.
 
-Z każdą wiadomością dochodzą jeszcze znalezione produkty lub dokumenty i wcześniejsza część rozmowy. Podczas testu mojego [demo sklepu z asystentem](/portfolio/ai-shopping-assistant/) z prawdziwym modelem jedno zapytanie do modelu zużyło 1974 tokeny wejściowe i wyjściowe liczone po pełnej cenie. Powtarzająca się część zapytania bywa tańsza, o czym piszę niżej.
+Z każdą wiadomością dochodzą jeszcze znalezione produkty lub dokumenty i wcześniejsza część rozmowy. Gdy testowałem swoje [demo sklepu z asystentem](/portfolio/ai-shopping-assistant/) na prawdziwym modelu, jedno zapytanie zużyło łącznie 1974 tokeny wejściowe i wyjściowe liczone po pełnej cenie. Powtarzająca się część zapytania bywa tańsza, o czym piszę niżej.
 
 ### Po polsku płaci się więcej
 
@@ -35,7 +35,7 @@ koszt = liczba rozmów × wiadomości w rozmowie × wywołania modelu na wiadomo
         × (tokeny wejściowe × cena wejścia + tokeny wyjściowe × cena wyjścia) / 1 000 000
 ```
 
-Wywołanie to jedno zapytanie wysłane do modelu. Łatwo przeoczyć, że na jedną wiadomość klienta może ich przypadać kilka. Asystent, który korzysta z funkcji sklepu, często pyta model dwa razy: najpierw co zrobić, a potem jak opisać wynik. W moim demo jedna wiadomość może wymagać nawet czterech wywołań.
+Wywołanie to jedno zapytanie wysłane do modelu. Łatwo przeoczyć, że na jedną wiadomość klienta może ich przypadać kilka. Asystent, który korzysta z funkcji sklepu, często pyta model dwa razy: najpierw o to, co zrobić, a potem o to, jak opisać wynik. W moim demo jedna wiadomość może wymagać nawet czterech wywołań.
 
 ## Kalkulator
 
@@ -69,7 +69,7 @@ Koszt całej rozmowy rośnie jeszcze szybciej, bo sumują się wszystkie jej wia
 
 [[figure:whole-conversation]]
 
-Rozmowa z 12 wiadomościami jest dwa razy dłuższa niż ta z 6 i prawie trzy razy droższa na wejściu.
+Rozmowa z 12 wiadomościami jest dwa razy dłuższa niż ta z 6, a jej tokeny wejściowe kosztują prawie trzy razy więcej.
 
 Pomaga wysyłanie tylko ostatniej części rozmowy razem z krótkim zapisem ustaleń, na przykład budżetu i wybranych produktów. Moje demo przekazuje modelowi najwyżej dwanaście ostatnich wiadomości, a listę pokazanych produktów trzyma w programie.
 
@@ -92,7 +92,7 @@ Rachunek może obniżyć pamięć podręczna u dostawcy: powtarzający się pocz
 | Wiadomości klienta w jednej rozmowie | 20 |
 | Długość całej rozmowy | 24 000 znaków |
 | Wywołania modelu na jedną wiadomość | 4 |
-| Długość odpowiedzi modelu | 1024 tokeny, a samej rady 384 |
+| Długość odpowiedzi modelu | 1024 tokeny, a samej porady do znalezionych produktów 384 |
 
 Do tego dochodzi najprostsza oszczędność: część pracy nie wymaga modelu. Po kliknięciu gotowego pytania, na przykład „pokaż meble ogrodowe do 150 euro”, program szuka od razu w katalogu. Takie wyszukiwanie nic nie kosztuje i nie zależy od limitu u dostawcy.
 
@@ -105,11 +105,11 @@ const { usage } = await response.json();
 saveUsage({ conversationId, model, input: usage.prompt_tokens, output: usage.completion_tokens });
 ```
 
-Po tygodniu widać średni koszt rozmowy i najdroższe rozmowy. To od nich warto zacząć czytanie, bo pokazują, co poprawić.
+Po tygodniu widać, ile średnio kosztuje rozmowa i które rozmowy były najdroższe. Te najdroższe warto przeczytać w pierwszej kolejności, bo pokazują, co poprawić.
 
-## Czego ta kwota nie obejmuje
+## Czego nie obejmuje koszt modelu
 
-Przy tysiącu rozmów miesięcznie tańszy model może być najmniejszą pozycją.
+Przy tysiącu rozmów miesięcznie opłata za tańszy model może być najmniejszą pozycją w kosztach asystenta.
 
 | Pozycja | Od czego zależy |
 |---|---|

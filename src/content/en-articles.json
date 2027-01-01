@@ -104,7 +104,7 @@
         "paragraphs": [
           "Atomic Concept creates music and sound design for films, advertising and trailers. We start with the material the music will accompany: its length, pace and mood. We also agree whether the track should provide the main background, support narration or emphasise particular moments.",
           "For example, music for a short company film may need to leave room for a voice-over and finish clearly at the closing frame. A trailer may need a build in tension and accents synchronised with the edit. These are possible uses we discuss before preparing the material.",
-          "We work with samplers, audio processors and instruments including electric guitar, bass and drums. Mixing and mastering experience supports the sound of the whole production. If you have an edit or reference tracks, they help establish the direction before the music is finished."
+          "We work with samplers, audio processors and instruments including electric guitar, bass and drums. Because we also mix and master, we can shape the sound of the whole production. If you have an edit or reference tracks, they help establish the direction before the music is finished."
         ]
       },
       {
@@ -146,7 +146,7 @@
           "Prepare links to tracks that provide a useful reference. Point to a specific element: the kick and snare sound, the position of the vocal, the amount of space or the character of the bass. This lets us discuss an audible result rather than relying only on a broad genre description.",
           "For example, a heavy track may call for attention to the relationship between kick and bass, and to vocal clarity against dense guitars. A quieter recording may place more emphasis on natural instruments and dynamics. We choose the direction around your recording and references.",
           "We most often work with metal, hip-hop, heavier electronic music and drum and bass. Kick, snare and bass are frequent areas of that work, but other genres are welcome too. If your material differs from these examples, send a description so we can discuss it.",
-          "The studio setup includes ADAM AUDIO monitors, ARTURIA and KLARK TEKNIK equipment in the signal path, and BEYERDYNAMIC equipment. We use balanced connections and a digital audio workstation. Listening to the material and the agreed aim of the recording guide the changes."
+          "The studio setup includes ADAM AUDIO monitors, ARTURIA and KLARK TEKNIK equipment in the signal path, and BEYERDYNAMIC equipment. We use balanced connections and a digital audio workstation. What guides the changes, though, is listening to the material and the agreed aim of the recording."
         ]
       },
       {
@@ -166,8 +166,8 @@
         "title": "How we work and what you receive",
         "subtitle": "A clear scope, implementation and deployment.",
         "paragraphs": [
-          "We agree the scope, requirements and how to check the finished solution at the start. We can build a website, application, integration, automation or report, or extend an existing system. You approve the direction; we are responsible for delivery and quality at each stage.",
-          "After deployment, you receive the working solution, access and documentation. We show the people who will use it how to carry out their tasks. Maintenance and further development follow the needs of the business and the agreed project scope."
+          "At the start, we agree the scope, the requirements and how the finished solution will be checked. We can build a website, application, integration, automation or report, or extend an existing system. You approve the direction; we are responsible for delivery and quality at each stage.",
+          "After deployment, you receive the working solution, the access details and the documentation. We show the people who will use it how to carry out their tasks. Maintenance and further development follow the needs of the business and the agreed project scope."
         ]
       }
     ]
@@ -199,7 +199,7 @@
         "paragraphs": [
           "Before deployment, we check the AI application against an agreed set of examples, including incomplete and unusual ones. We assess data accuracy, whether the source of an answer can be traced and whether approval works as intended. The results help determine which tasks can run automatically and which still need review.",
           "We estimate model and infrastructure costs for the expected number of documents or enquiries. We agree how to monitor errors and service usage, who will maintain the solution and what needs retesting when the model, documents or connected systems change.",
-          "We hand over the application with the agreed access and documentation. We show your team how to review results, make corrections and handle errors. For more on developing the solution over time, read about [planning and maintaining an application](/software/architecture/).",
+          "We hand over the application with the agreed access details and documentation. We show your team how to review results, make corrections and handle errors. For more on developing the solution over time, read about [planning and maintaining an application](/software/architecture/).",
           "In your [message to us](/contact/?about=AI%20in%20your%20business), describe one task, the tools you use and the result you want. Indicate the types of material involved and the decisions that need approval. We use this to establish which examples and access are needed to assess the scope."
         ]
       }
@@ -232,8 +232,8 @@
         "subtitle": "A checked data flow and agreed responsibility for keeping it running.",
         "paragraphs": [
           "Before launching the integration, we check successful data transfer, missing fields, a repeated event and a failed connection. We compare the results in both systems and verify recovery after an error. We agree acceptance criteria, update frequency and how to identify data that has not yet been transferred.",
-          "After a program or its API changes, the connection has to be checked. We therefore agree maintenance separately: who monitors errors, who responds to changes on the vendor’s side and who pays for each service.",
-          "We hand over the agreed access, a description of the connection and instructions for handling failed operations. For more engineering background, read about [server operations and data processing](/software/backend/).",
+          "After a program or its API changes, the connection has to be checked. We therefore agree the maintenance terms separately: who monitors errors, who responds to changes on the vendor’s side and who pays for each service.",
+          "We hand over the agreed access details, a description of the connection and instructions for handling failed operations. For more engineering background, read about [server operations and data processing](/software/backend/).",
           "In your [message to us](/contact/?about=Integrations%20with%20existing%20systems), name the tools, the data to exchange and how you currently transfer or reconcile it by hand. Indicate who is responsible for access and how quickly information needs to reach the other system. We use this to establish which connections to check and what scope makes sense."
         ]
       }
@@ -248,7 +248,7 @@
         "paragraphs": [
           "We build applications for businesses that need to store records, manage jobs and share information with the right people. The scope may include a customer portal, bookings, an employee panel or payments. We begin by discussing the tasks and checking whether an existing product can support them.",
           "Take a service business that accepts requests with photographs. The customer, the employee and the manager use the same application, but each of them sees and can change something different. We agree this division according to how your team works.",
-          "We can also extend existing software by adding a feature, connecting another tool or addressing confirmed performance problems. If you only need to present your offer, [business websites](/software/websites/) are enough."
+          "We can also extend existing software by adding a feature, connecting another tool or addressing confirmed performance problems. If you only need to present your services, a [business website](/software/websites/) is enough."
         ]
       },
       {
@@ -256,7 +256,7 @@
         "subtitle": "We check agreed tasks together with permissions and error handling.",
         "paragraphs": [
           "The project covers the parts that need to work together: screens, stored data, sign-in and the agreed payments and external service connections. We define required information and permitted changes. Data validation and access controls also need to work within the system, independently of what a form displays.",
-          "We check the application on phones and look at failed operations. For each important feature we agree what the user will see and how they recover their work. Our article on [user interfaces](/software/frontend/) says more about the screens themselves.",
+          "We check the application on phones and look at failed operations. For each important feature we agree what the user will see and how they recover their work. Our page on [user interfaces](/software/frontend/) says more about the screens themselves.",
           "Where it helps the task, an application can include AI, such as an initial reading of a request or a search of permitted materials. We agree what data the model can access, how responses are evaluated and where a person needs to approve the result. That feature needs integration, testing and error handling just like the rest of the system."
         ]
       },
@@ -265,7 +265,7 @@
         "subtitle": "Acceptance covers the workflow, data and readiness for launch.",
         "paragraphs": [
           "Before work starts, we agree the users, core tasks, data sources and boundaries of the first version. We write acceptance criteria as concrete examples. When existing data needs to be moved, we separately agree its preparation, a trial import and verification.",
-          "We test the application against agreed scenarios, including invalid data and attempts to access information without permission. We agree the deployment setup, service accounts, administrative access and required monitoring. Data storage and backup arrangements are chosen for the project and confirmed before launch.",
+          "We test the application against agreed scenarios, including invalid data and attempts to access information without permission. We agree the deployment setup, the accounts for external services, administrative access and required monitoring. Data storage and backup arrangements are chosen for the project and confirmed before launch.",
           "We hand over the agreed code and documentation needed to run and develop the application. We define responsibility for updates, bug reports and changes after launch; maintenance can be a separately agreed scope. To start, [get in touch](/contact/?about=Custom%20applications%20and%20business%20systems) and tell us who will use the application, which task is difficult today and which tools it needs to work with."
         ]
       }
@@ -289,7 +289,7 @@
         "paragraphs": [
           "We design readable text, navigation and image layouts for phones and computers. We check loading speed, keyboard navigation and form messages. Visitors should know which field needs correcting and whether their enquiry has been accepted for sending; we also agree how to handle a message delivery failure.",
           "If the site needs several languages, we prepare separate URLs and complete content for each agreed version. We check the links and forms in each language too. A website can be static if its functions do not require a separate system for processing records and user accounts.",
-          "We prepare titles, descriptions, structured data, links between pages and a sitemap. We make key information available in content that can be read without running scripts. This helps search and AI systems read your offer; Google positions and model recommendations also depend on factors outside the website and are not guaranteed."
+          "We prepare titles, descriptions, structured data, links between pages and a sitemap. We make key information available in content that can be read without running scripts. This helps search and AI systems understand what you offer; Google positions and model recommendations also depend on factors outside the website and are not guaranteed."
         ]
       },
       {
@@ -329,8 +329,8 @@
         "subtitle": "Your team knows how to use the automation and what to do when it needs attention.",
         "paragraphs": [
           "Before launch, we check the agreed workflow and its exceptions: an incomplete request, a rejected approval, a duplicate and a failed connection. We verify that tasks reach the right people and that retrying does not repeat an operation. The acceptance criteria come from the workflow description.",
-          "We establish the licence, service usage and infrastructure costs needed to run the solution. We separately agree maintenance, how to report issues and who is responsible for rule changes. Changes to a form, permissions or a connected tool may require the automation to be checked again.",
-          "Handover includes the agreed access, a description of the workflow and guidance on handling exceptions. We show your team where to check a task's status and how to pause or resume the workflow in the situations it supports. Further stages can be added after assessing the first part in use.",
+          "We establish the licence, service usage and infrastructure costs needed to run the solution. Maintenance, reporting issues and responsibility for rule changes are agreed separately. Changes to a form, permissions or a connected tool may require the automation to be checked again.",
+          "Handover includes the agreed access details, a description of the workflow and guidance on handling exceptions. We show your team where to check a task's status and how to pause or resume the workflow in the situations it supports. Further stages can be added after assessing the first part in use.",
           "In your [message to us](/contact/?about=Workflow%20automation%20for%20your%20business), describe the steps you carry out, the tools you use and the result you want. Include what starts the workflow, who approves decisions and where manual intervention is most often needed. This helps establish the initial scope and access required."
         ]
       }
@@ -343,7 +343,7 @@
         "subtitle": "We start with a question, an audience and the information they need.",
         "paragraphs": [
           "We prepare reports for business owners and people who regularly combine data from a shop, payments, a customer service system or spreadsheets. The result can be a recurring email, a spreadsheet or a browser dashboard. The format follows who uses the information and which decision it needs to support.",
-          "For example, a shop owner wants to know each morning which paid orders have still not gone out. The report connects payment with fulfilment by order number. We separately agree how to treat returns, partial payments and cancelled orders.",
+          "For example, a shop owner wants to know each morning which paid orders have still not gone out. The report connects payment with fulfilment by order number. We also agree how to treat returns, partial payments and cancelled orders.",
           "We shape the scope around the questions you need answered. Your starting point may be one report for one person. We agree its columns, filters and delivery method before extending the scope to further sources or views."
         ]
       },
@@ -362,7 +362,7 @@
         "paragraphs": [
           "To define the scope, we need your current report or a description, the business question and a list of sources. You can start with a sample that has personal data removed. Once the needs are clear, we agree a secure way to grant access. We also agree who on your side will confirm the meaning of the data and the accuracy of the result.",
           "During acceptance, we compare selected periods and records against the source material. We check agreed cases such as duplicates, missing identifiers, corrections and an unavailable source. We confirm metric definitions, the refresh schedule and permissions. This allows the result to be assessed against known data before the recurring report is switched on.",
-          "At launch, we hand over the agreed metric descriptions and operating instructions. Monitoring updates, reporting failures and adapting to source changes are defined within the maintenance scope. If you also need to record jobs and move them through successive stages, see [applications and systems](/software/custom-software/). To start, [get in touch](/contact/?about=Business%20reports%20and%20dashboards) with the report you prepare by hand and the decision it supports."
+          "At launch, we hand over the agreed metric descriptions and operating instructions. The maintenance terms say how updates are monitored, how failures are reported and what happens when a source changes. If you also need to record jobs and move them through successive stages, see [applications and systems](/software/custom-software/). To start, [get in touch](/contact/?about=Business%20reports%20and%20dashboards) with the report you prepare by hand and the decision it supports."
         ]
       }
     ]

@@ -8,6 +8,7 @@ export type ContactDraft = {
 };
 const limits = {subject: 2000, text: 100000, email: 1000, name: 1000};
 let memoryDraft: ContactDraft | null = null;
+let lastSuggestion: string | null = null;
 
 export function emptyContactDraft(topicId: ContactTopic = 'general'): ContactDraft {
     return {version: 2, topicId, subjectMode: 'auto', subject: '', text: '', email: '', name: ''};
@@ -41,6 +42,8 @@ export function saveContactDraft(draft: ContactDraft): void {
     try {
         if (draft.subjectMode === 'auto' && !draft.text && !draft.email && !draft.name) window.sessionStorage.removeItem(CONTACT_DRAFT_KEY);
         else if (parseContactDraft(JSON.stringify(draft))) window.sessionStorage.setItem(CONTACT_DRAFT_KEY, JSON.stringify(draft));
+        // An oversized draft lives in memory only; an older stored copy must not replace it.
+        else window.sessionStorage.removeItem(CONTACT_DRAFT_KEY);
         window.sessionStorage.removeItem(LEGACY_CONTACT_DRAFT_KEY);
     } catch { /* A blocked or full store must not prevent editing. */ }
 }
@@ -49,6 +52,12 @@ export const CONTACT_SUGGESTION_EVENT = 'contact-draft:suggestion';
 export function suggestContactText(text: string): void {
     window.dispatchEvent(new CustomEvent<string>(CONTACT_SUGGESTION_EVENT, {detail: text}));
 }
+/** Joins a proposal with the message and remembers it, also when the form is mounted again on another page. */
+export function addSuggestion(text: string, suggestion: string): string {
+    const joined = withSuggestion(text, suggestion, lastSuggestion);
+    lastSuggestion = suggestion;
+    return joined;
+}
 /** Adds a proposal without losing what the visitor wrote; a newer proposal replaces the untouched earlier one. */
 export function withSuggestion(text: string, suggestion: string, previous: string | null): string {
     if (previous && text.includes(previous)) return text.replace(previous, () => suggestion);
@@ -56,6 +65,7 @@ export function withSuggestion(text: string, suggestion: string, previous: strin
 }
 export function clearContactDraft(): void {
     memoryDraft = null;
+    lastSuggestion = null;
     try {
         window.sessionStorage.removeItem(CONTACT_DRAFT_KEY);
         window.sessionStorage.removeItem(LEGACY_CONTACT_DRAFT_KEY);

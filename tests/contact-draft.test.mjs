@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseContactDraft, contactMailto, readContactDraft, saveContactDraft, clearContactDraft, CONTACT_DRAFT_KEY, LEGACY_CONTACT_DRAFT_KEY} from '../src/layers/application/contact-draft.ts';
+import {addSuggestion, parseContactDraft, contactMailto, readContactDraft, saveContactDraft, clearContactDraft, CONTACT_DRAFT_KEY, LEGACY_CONTACT_DRAFT_KEY} from '../src/layers/application/contact-draft.ts';
 
 const v2 = {version: 2, topicId: 'ai', subjectMode: 'manual', subject: 'Własny temat', text: 'Łódź\nA&B', email: 'a@example.com', name: 'Żaneta'};
 const v1 = {version: 1, about: 'AI', subject: null, text: 'tekst', email: '', name: ''};
@@ -44,6 +44,27 @@ test('storage migrates and clears both versions, with memory fallback when block
         assert.equal(values.has(CONTACT_DRAFT_KEY), false);
         assert.equal(values.has(LEGACY_CONTACT_DRAFT_KEY), false);
     } finally { clearContactDraft(); globalThis.window = previous; }
+});
+
+test('an oversized draft is not replaced by an older stored copy', () => {
+    const values = new Map();
+    const previous = globalThis.window;
+    globalThis.window = {sessionStorage: {getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key)}};
+    try {
+        saveContactDraft(v2);
+        const long = {...v2, text: 'x'.repeat(100001)};
+        saveContactDraft(long);
+        assert.equal(readContactDraft().text, long.text);
+    } finally { clearContactDraft(); globalThis.window = previous; }
+});
+
+test('a newer proposal replaces the earlier one until the draft is cleared', () => {
+    clearContactDraft();
+    const first = addSuggestion('Hello', 'for 100 talks');
+    assert.equal(first, 'Hello\n\nfor 100 talks');
+    assert.equal(addSuggestion(first, 'for 200 talks'), 'Hello\n\nfor 200 talks');
+    clearContactDraft();
+    assert.equal(addSuggestion('for 200 talks', 'for 300 talks'), 'for 200 talks\n\nfor 300 talks');
 });
 
 test('mailto encodes special characters and preserves message, source and signature order', () => {

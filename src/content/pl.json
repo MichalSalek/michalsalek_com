@@ -67,7 +67,7 @@
       },
       {
         "question": "Czy trzeba wymieniać obecne programy?",
-        "answer": "Najpierw sprawdzamy ich funkcje, dostępne połączenia i warunki dostępu. Zakres może obejmować jedno brakujące połączenie, dodatkowy raport lub rozbudowę działającej aplikacji. Nowy system proponujemy wtedy, gdy wynika to z ustalonych potrzeb."
+        "answer": "Niekoniecznie. Najpierw sprawdzamy, co umożliwiają obecne programy i czy da się je połączyć. Czasem wystarczy jedno połączenie, dodatkowy raport lub rozbudowa działającej aplikacji. Nowy system proponujemy dopiero wtedy, gdy to nie wystarcza."
       },
       {
         "question": "Jak ustalacie zakres, cenę i termin?",
@@ -77,7 +77,7 @@
     "deliverySteps": [
       {
         "title": "Ustalenia",
-        "description": "Cele, użytkownicy i uzgodniony zakres"
+        "description": "Cele, użytkownicy i zakres prac"
       },
       {
         "title": "Projekt",
@@ -173,7 +173,7 @@
       "title": "Aplikacje i systemy na zamówienie",
       "description": "Aplikacje firmowe, portale klientów, rezerwacje i obsługa zleceń. Dane, uprawnienia, płatności, opcjonalne AI, testy, wdrożenie i dokumentacja.",
       "intro": [
-        "Budujemy aplikacje dopasowane do sposobu pracy firmy: portale klientów, obsługę zleceń, rezerwacje i panele pracowników. Zajmujemy się całym uzgodnionym zakresem, od opisania potrzeb po uruchomienie i przekazanie systemu."
+        "Budujemy aplikacje dopasowane do sposobu pracy firmy: portale klientów, obsługę zleceń, rezerwacje i panele pracowników. Zajmujemy się całością, od opisania potrzeb po uruchomienie i przekazanie systemu."
       ]
     },
     "/software/websites/": {
@@ -228,7 +228,7 @@
         "title": "Integracje systemów",
         "paragraphs": [
           "Przepisujesz dane między sklepem, systemem obsługi klientów i innymi programami?",
-          "Połączymy istniejące narzędzia, żeby przekazywały potrzebne informacje. Uwzględnimy błędy i powtórzone wpisy."
+          "Połączymy istniejące narzędzia, żeby przekazywały potrzebne informacje. Ustalimy też, co ma się dziać przy błędach i powtórzonych wpisach."
         ]
       },
       {
@@ -236,7 +236,7 @@
         "title": "Strony internetowe",
         "paragraphs": [
           "Potrzebujesz czytelnej strony z ofertą, kontaktem i treścią zrozumiałą dla klientów?",
-          "Przygotujemy szybką witrynę dopasowaną do firmy. Zadbamy o telefony, wersje językowe i podstawy widoczności w internecie."
+          "Przygotujemy szybką witrynę dopasowaną do firmy. Zadbamy o wygodę na telefonie, wersje językowe i podstawy widoczności w internecie."
         ]
       },
       {
@@ -282,7 +282,7 @@
       },
       {
         "path": "/sound/soundtracks/",
-        "title": "Ścieżki dźwiękowe i beaty",
+        "title": "Muzyka gotowa i na zamówienie",
         "paragraphs": [
           "W Atomic Concept możesz zamówić autorską muzykę.",
           "Śpiewasz, rapujesz lub potrzebujesz muzyki do filmu? Sprawdź, co możemy przygotować."

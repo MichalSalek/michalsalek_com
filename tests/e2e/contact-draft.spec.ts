@@ -67,6 +67,15 @@ test('unknown legacy query subject remains manual when navigating to another pag
     await expect(page.locator('[name="subject"]')).toHaveValue('Unusual project');
 });
 
+test('text typed while the page is still loading is not lost', async ({page}) => {
+    await page.route('**/_next/static/**/*.js', async route => { await new Promise(resolve => setTimeout(resolve, 1500)); await route.continue(); });
+    await page.goto('/contact/', {waitUntil: 'commit'});
+    await expect(page.locator('[name="email"]')).not.toBeEditable();
+    await fillDraft(page);
+    await page.getByRole('navigation', {name: 'Main navigation'}).getByRole('link', {name: 'Portfolio'}).click();
+    await expectDraft(page);
+});
+
 test('malformed session draft leaves the form usable', async ({page}) => {
     await page.addInitScript(() => sessionStorage.setItem('contact-draft:v2', '{broken'));
     await page.goto('/contact/');
