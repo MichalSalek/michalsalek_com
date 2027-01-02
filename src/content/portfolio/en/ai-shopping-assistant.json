@@ -1,34 +1,34 @@
 {
   "responsibility": "Search, the cart, tests, deployment and the AI agent that calls store functions. The visual starting point and some photos come from the public repository dilums/kimi-k3-ecommerce-storefront.",
-  "problem": "A language model understands a shopper’s request well but can make up a price or a product. In this store the model only chooses a store function, supplies its arguments and writes the reply. Products, prices, totals and cart changes come from application code.",
+  "problem": "A language model is good at understanding what a shopper wants, but it can make up a price or add something to the cart that nobody asked for. In this store the model works out what the shopper needs and writes the reply. Application code checks the prices, the sources and every change to the cart.",
   "decisions": [
     {
-      "title": "The application fills in and calculates prices",
-      "text": "Before a function runs, the application validates the model’s arguments against a Zod schema. The model writes placeholders in its reply, and the application replaces them with prices, totals and price differences calculated from the catalogue. The main agent tests use scripted model responses, so they need no paid calls.",
+      "title": "The application checks prices and quotes",
+      "text": "Where a price belongs, the model writes a placeholder, and the application fills in the amount from the catalogue. When a shopper asks, for example, whether a wool throw will shrink in the wash, the model has to quote the store’s guide. The application checks that the passage is really there and shows it under the answer with a link. If no guide covers the question, the assistant says that it does not know.",
       "figure": "ai-shopping-assistant-without-invented-prices/placeholders",
       "code": [
-        "src/application/chat/native-tools.ts",
-        "src/application/chat/presentation-validation.ts",
-        "tests/agent-dry.test.ts"
+        "src/application/chat/answers/presentation-validation.ts",
+        "src/application/chat/answers/guide-answer.ts"
       ]
     },
     {
-      "title": "Retrying a message does not add the product twice",
-      "text": "Fixed rules in code, not the model, decide whether a message is an instruction to add something to the cart. Each addition made by a chat instruction has an ID that is saved together with the cart, so retrying the same message after an error or refreshing the page does not add the product a second time.",
+      "title": "Only what the shopper asks for goes into the cart",
+      "text": "The assistant can change the cart only when the shopper clearly asks for it. The application reads the product and the quantity from the shopper’s own words, not from the model’s reply. In 15 test conversations with the Muse Ember 1.1 model, the store’s own texts, such as a product description, contained hidden commands for the assistant. The assistant followed none of them.",
       "code": [
-        "src/application/chat/cart-authorization.ts",
-        "src/domain/cart/cart.ts",
-        "tests/cart.test.ts"
+        "src/application/chat/cart/request.ts",
+        "tests/unit/cart/request.test.ts",
+        "evals/agent/poisoned.ts",
+        "evals/results/agent-meta-poisoned.json"
       ]
     },
     {
-      "title": "Hard filters first, similarity second",
-      "text": "“Something for my morning coffee, up to €40” contains a need and a specific condition. The application turns the conditions given, such as price, category and availability, into a query filter. LanceDB ranks only the products that pass it by vector similarity. Matches that are too weak are dropped.",
+      "title": "78 test conversations check the assistant’s answers",
+      "text": "The test set consists of 78 whole conversations in Polish and English, and the most important ones are repeated three times. In each one, code checks the products, prices, language, sources and cart contents. In the test on 2 January 2027 with the Muse Ember 1.1 model, all 112 conversations, including repeats, ended correctly. The public demo runs on the GPT-OSS 120B model.",
       "code": [
-        "src/infrastructure/catalog/lance-product-repository.ts",
-        "tests/catalog.test.ts"
+        "evals/agent/conversations.ts",
+        "evals/results/agent-meta-low.json"
       ]
     }
   ],
-  "status": "This is a public demo with 86 sample products and no payments or order fulfilment. You can chat in Polish or English; the store interface is in English. When the model provider’s limit is reached, the assistant says when you can try again."
+  "status": "This is a public demo with 86 sample products, where shopping ends at the cart. You can chat in Polish or English; the store interface is in English. On my own computer I connected this store to the order platform, which I describe as a separate project. There the shopper places the order with a button in the cart, the payment is simulated, and the assistant answers questions about the order’s status."
 }

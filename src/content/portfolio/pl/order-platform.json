@@ -1,0 +1,30 @@
+{
+  "responsibility": "Podział na trzy usługi, zasady obsługi zamówień, wspólne testy dla dwóch wersji usługi magazynu i pomiary wydajności.",
+  "problem": "Jedno zamówienie wymaga kilku kroków w osobnych częściach systemu, czyli usługach, a każdy z tych kroków może się nie udać. Klient nie powinien płacić za towar, którego nie dostanie, a sklep nie powinien sprzedać więcej sztuk, niż ma. Gdy płatność się nie uda, system cofa wcześniejsze kroki. Projekt pokazuje też, jak w działającym sklepie zastąpić jedną z usług wersją napisaną w innym języku programowania.",
+  "decisions": [
+    {
+      "title": "Pieniądze pobrane po czasie wracają do klienta",
+      "text": "Jeśli bank nie odpowie w ciągu dziesięciu sekund, zamówienie zostaje anulowane, a towar wraca na stan. Gdy pieniądze zostaną pobrane dopiero później, klient dostaje zwrot. Dołączonym do kodu skryptem można odtworzyć na własnym komputerze tę sytuację, a także odrzuconą kartę i brak towaru. Można też sprawdzić, co się stanie, gdy 50 osób jednocześnie kupuje produkt, którego zostało 10 sztuk. Sklep sprzedaje wtedy dokładnie 10."
+    },
+    {
+      "title": "Usługę magazynu można wymienić bez zatrzymywania sklepu",
+      "text": "Usługa magazynu ma dwie wersje, w TypeScripcie i w Go. Obie przechodzą ten sam zestaw testów, także wtedy, gdy pracują jednocześnie na jednej bazie danych. Sklep można przełączyć na drugą wersję jednym poleceniem. Podczas trzech takich przełączeń sklep potwierdził wszystkie 398 złożonych wtedy zamówień. W trakcie przełączania na potwierdzenie czeka się czasem kilka sekund dłużej.",
+      "code": [
+        "spec/behaviour.md",
+        "conformance/service.test.ts",
+        "conformance/mixed.test.ts",
+        "results/2027-01-02-switch.json"
+      ]
+    },
+    {
+      "title": "Wersja w Go jest szybsza, ale kupujący raczej tego nie odczują",
+      "text": "W pomiarach z 2 stycznia 2027 roku, wykonanych na jednym komputerze, usługa magazynu na jednym procesorze obsłużyła 438 zamówień na sekundę w TypeScripcie i 1561 w Go. Cały sklep z usługą magazynu w TypeScripcie przyjął i potwierdził wszystkie zamówienia, gdy było ich 150 na sekundę, a po uruchomieniu dodatkowych kopii usług także przy 300 na sekundę. Gdy ruch jest zbyt duży, sklep od razu prosi część kupujących, żeby spróbowali ponownie, a zamówienia już przyjęte realizuje do końca. Dopóki obie wersje nadążają, kupujący raczej nie zauważą różnicy.",
+      "code": [
+        "results/2027-01-02-0118.json",
+        "results/2027-01-02-0538-shop.json",
+        "src/load.ts"
+      ]
+    }
+  ],
+  "status": "Kod jest publiczny. Sklepu nie można wypróbować w internecie, ale da się go w całości uruchomić w Dockerze na własnym komputerze. Płatności są w nim symulowane. Po uruchomieniu sklepu można złożyć zamówienie na stronie testowej i zobaczyć krok po kroku, co działo się z nim w każdej usłudze."
+}

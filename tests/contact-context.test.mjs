@@ -12,7 +12,7 @@ const expected = {
     '/portfolio/b2b-service-platform/': 'saas', '/portfolio/shopify-product-experience/': 'ecommerce',
     '/portfolio/technology-product-website/': 'product-website', '/portfolio/editorial-search-analytics/': 'reporting',
     '/portfolio/service-business-platform/': 'saas', '/portfolio/remote-ai-assistant/': 'ai-assistant', '/portfolio/3d-house-planning/': '3d',
-    '/portfolio/ai-shopping-assistant/': 'ai-assistant',
+    '/portfolio/ai-shopping-assistant/': 'ai-assistant', '/portfolio/order-platform/': 'backend',
 };
 
 test('services and projects use stable topic IDs with localized subjects', () => {

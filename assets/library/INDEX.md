@@ -43,7 +43,9 @@ Generated from catalog.json and src/content/media-plan.mjs with npm run assets:c
 | [demo-nailfolio](demos/nailfolio-en-desktop.jpg) | 1584 x 990 | Opening image: /portfolio/service-business-platform/ | application-demo |
 | [demo-business-account](demos/b2b-account-en-desktop.png) | 1600 x 1000 | Opening image: /portfolio/b2b-service-platform/ | application-demo |
 | [demo-product-catalog](demos/commerce-catalog-en-desktop.png) | 1600 x 1000 | Opening image: /portfolio/shopify-product-experience/ | application-demo |
-| [demo-shop-assistant](demos/shop-assistant-en-desktop.png) | 1600 x 1000 | Opening image: /portfolio/ai-shopping-assistant/ | application-demo |
+| [demo-shop-assistant](demos/shop-assistant-en-desktop.png) | 1600 x 1000 | Reserve | application-demo |
+| [demo-shop-conversation](demos/shop-conversation-en-desktop.png) | 1600 x 1000 | Opening image: /portfolio/ai-shopping-assistant/ | application-demo |
+| [demo-order-steps](demos/order-steps-desktop.png) | 1600 x 1000 | Opening image: /portfolio/order-platform/ | application-demo |
 | [demo-project-assistant](demos/project-assistant-desktop.png) | 1600 x 1000 | Opening image: /portfolio/remote-ai-assistant/ | application-demo |
 | [demo-house-studio](demos/house-studio-desktop.png) | 1600 x 1000 | Opening image: /portfolio/3d-house-planning/ | application-demo |
 | [request-automation-flow](illustrations/request-automation-flow.png) | 1536 x 1024 | Reserve | generated |

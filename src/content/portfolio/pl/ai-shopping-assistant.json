@@ -1,34 +1,34 @@
 {
   "responsibility": "Agent AI wywołujący funkcje sklepu, wyszukiwanie, koszyk, testy i wdrożenie. Wygląd sklepu oparłem na publicznym repozytorium dilums/kimi-k3-ecommerce-storefront, z którego pochodzi też część zdjęć.",
-  "problem": "Model językowy dobrze rozumie prośbę klienta, ale potrafi zmyślić cenę albo produkt. W tym sklepie model tylko wybiera funkcję sklepu, podaje jej argumenty i pisze odpowiedź. Produkty, ceny, sumy i zmiany w koszyku pochodzą z kodu aplikacji.",
+  "problem": "Model językowy dobrze rozumie, o co pyta klient, ale potrafi zmyślić cenę albo dodać do koszyka coś, o co nikt nie prosił. W tym sklepie model ustala, czego klient potrzebuje, i układa odpowiedź. Ceny, źródła i każdą zmianę koszyka sprawdza kod aplikacji.",
   "decisions": [
     {
-      "title": "Ceny wstawia i liczy aplikacja",
-      "text": "Zanim funkcja się uruchomi, aplikacja sprawdza schematem Zod argumenty podane przez model. W odpowiedzi model wpisuje znaczniki, a aplikacja wstawia w ich miejsce ceny, sumy i różnice wyliczone z katalogu. Podstawowe testy agenta używają przygotowanych odpowiedzi modelu, więc nie wymagają płatnych wywołań.",
+      "title": "Ceny i cytaty sprawdza aplikacja",
+      "text": "W miejscu ceny model wpisuje znacznik, a aplikacja zastępuje go kwotą z katalogu. Gdy klient pyta na przykład, czy wełniany koc skurczy się w praniu, model musi zacytować poradnik sklepu. Aplikacja sprawdza, czy taki fragment naprawdę w nim jest, i pokazuje go pod odpowiedzią razem z linkiem. Jeśli żaden poradnik nie zawiera odpowiedzi, asystent mówi, że jej nie zna.",
       "figure": "ai-shopping-assistant-without-invented-prices/placeholders",
       "code": [
-        "src/application/chat/native-tools.ts",
-        "src/application/chat/presentation-validation.ts",
-        "tests/agent-dry.test.ts"
+        "src/application/chat/answers/presentation-validation.ts",
+        "src/application/chat/answers/guide-answer.ts"
       ]
     },
     {
-      "title": "Ponowienie wiadomości nie dodaje produktu drugi raz",
-      "text": "O tym, czy wiadomość jest poleceniem dodania do koszyka, decydują stałe reguły w kodzie, a nie model. Każde dodanie produktu zlecone w rozmowie ma identyfikator zapisywany razem z koszykiem. Ponowienie tej samej wiadomości po błędzie albo odświeżenie strony nie dodaje więc produktu drugi raz.",
+      "title": "Do koszyka trafia tylko to, o co prosi klient",
+      "text": "Asystent może zmienić koszyk dopiero wtedy, gdy klient wyraźnie o to poprosi. Produkt i liczbę sztuk aplikacja odczytuje ze słów klienta, a nie z odpowiedzi modelu. W 15 testowych rozmowach na modelu Muse Ember 1.1 teksty sklepu, na przykład opis produktu, zawierały ukryte polecenia dla asystenta. Asystent nie wykonał żadnego z nich.",
       "code": [
-        "src/application/chat/cart-authorization.ts",
-        "src/domain/cart/cart.ts",
-        "tests/cart.test.ts"
+        "src/application/chat/cart/request.ts",
+        "tests/unit/cart/request.test.ts",
+        "evals/agent/poisoned.ts",
+        "evals/results/agent-meta-poisoned.json"
       ]
     },
     {
-      "title": "Najpierw twarde filtry, potem podobieństwo",
-      "text": "Prośba „coś do porannej kawy, do 40 euro” zawiera opis potrzeby i konkretny warunek. Aplikacja zamienia podane warunki, takie jak cena, kategoria i dostępność, na filtr zapytania. LanceDB układa według podobieństwa wektorów tylko produkty, które go spełniają. Zbyt słabe dopasowania są odrzucane.",
+      "title": "Odpowiedzi asystenta sprawdza 78 testowych rozmów",
+      "text": "Zestaw testowy to 78 całych rozmów po polsku i angielsku, a najważniejsze z nich są powtarzane trzy razy. Kod sprawdza w nich produkty, ceny, język, źródła i zawartość koszyka. W pomiarze z 2 stycznia 2027 roku na modelu Muse Ember 1.1 wszystkie 112 rozmów, licząc z powtórzeniami, zakończyło się poprawnie. Publiczne demo działa na modelu GPT-OSS 120B.",
       "code": [
-        "src/infrastructure/catalog/lance-product-repository.ts",
-        "tests/catalog.test.ts"
+        "evals/agent/conversations.ts",
+        "evals/results/agent-meta-low.json"
       ]
     }
   ],
-  "status": "To publiczne demo z 86 przykładowymi produktami, bez płatności i realizacji zamówień. Z asystentem można rozmawiać po polsku i angielsku, a interfejs sklepu jest po angielsku. Gdy skończy się limit u dostawcy modelu, asystent podaje, po jakim czasie można spróbować ponownie."
+  "status": "To publiczne demo z 86 przykładowymi produktami, w którym zakupy kończą się na koszyku. Z asystentem można rozmawiać po polsku i angielsku, a interfejs sklepu jest po angielsku. Na własnym komputerze połączyłem ten sklep z systemem obsługi zamówień, który opisuję jako osobny projekt. Klient składa tam zamówienie przyciskiem w koszyku, płatność jest symulowana, a asystent odpowiada na pytania o stan zamówienia."
 }

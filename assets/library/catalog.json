@@ -497,6 +497,44 @@
     "notes": "Captured from the public demo with sample products. The phone crop leaves out the collection counters above the product."
   },
   {
+    "id": "demo-shop-conversation",
+    "kind": "screenshot",
+    "source": "demos/shop-conversation-en-desktop.png",
+    "localizedSources": {
+      "en": "demos/shop-conversation-en-desktop.png",
+      "pl": "demos/shop-conversation-pl-desktop.png"
+    },
+    "mobileSources": {
+      "en": "demos/shop-conversation-en-mobile.png",
+      "pl": "demos/shop-conversation-pl-mobile.png"
+    },
+    "origin": "application-demo",
+    "credit": null,
+    "webpQuality": 90,
+    "alt": {
+      "pl": "Rozmowa z asystentem sklepu: pytanie, czy wełniany koc kurczy się w praniu, i odpowiedź z cytatem z poradnika sklepu i linkiem do źródła",
+      "en": "A chat with the store assistant: a shopper asks whether a wool throw shrinks in the wash and gets an answer with a quote from the store guide and a link to the source"
+    },
+    "notes": "Captured from the public demo on 2027-01-02. Only the question, the answer and its source; the product card below is left out."
+  },
+  {
+    "id": "demo-order-steps",
+    "kind": "screenshot",
+    "source": "demos/order-steps-desktop.png",
+    "mobileSources": {
+      "en": "demos/order-steps-mobile.png",
+      "pl": "demos/order-steps-mobile.png"
+    },
+    "origin": "application-demo",
+    "credit": null,
+    "webpQuality": 90,
+    "alt": {
+      "pl": "Jedno zamówienie krok po kroku: po dziesięciu sekundach bez odpowiedzi banku zostaje anulowane, towar wraca na stan, a pieniądze do klienta",
+      "en": "One order step by step: after ten seconds without an answer from the bank it is cancelled, the items go back into stock and the customer gets the money back"
+    },
+    "notes": "Captured from release 1.2.0 running locally. The interface exists only in English. The phone crop shows the last four steps."
+  },
+  {
     "id": "demo-project-assistant",
     "kind": "screenshot",
     "source": "demos/project-assistant-desktop.png",

@@ -90,9 +90,9 @@ for (const locale of site.locales) {
     });
 
     test(`${locale}: portfolio pages stay short on a phone`, async ({page}) => {
-        // DECISION: The list keeps its length from before the redesign, plus 100px for the fourth repository the owner added; project pages stay under two thirds of theirs,
+        // DECISION: The list keeps its length from before the redesign, plus 100px for the fourth repository and 300px for the order platform, both added by the owner; project pages stay under two thirds of theirs,
         // with 400px more for a page with one figure borrowed from an article (the owner asked for more to look at).
-        for (const [path, limit] of [['/portfolio/', 7555], ...portfolioProjects.map(project => [portfolioPath(project), ['service-business-platform', 'ai-shopping-assistant'].includes(project.id) ? 6600 : 6200])] as [string, number][]) {
+        for (const [path, limit] of [['/portfolio/', 7855], ...portfolioProjects.map(project => [portfolioPath(project), ['service-business-platform', 'ai-shopping-assistant'].includes(project.id) ? 6600 : 6200])] as [string, number][]) {
             await open(page, localePath(locale, path), 390, 844);
             expect(await page.evaluate(() => document.documentElement.scrollHeight), path).toBeLessThanOrEqual(limit);
         }

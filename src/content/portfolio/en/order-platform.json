@@ -1,0 +1,30 @@
+{
+  "responsibility": "The split into three services, the rules for handling orders, performance measurements and shared tests for two versions of the inventory service.",
+  "problem": "One order takes several steps in separate parts of the system, called services, and any of these steps can fail. Customers should not pay for goods they will not receive, and the shop should not sell more units than it has. When a payment fails, the system undoes the earlier steps. The project also shows how to replace one service with a version written in another programming language while the shop is running.",
+  "decisions": [
+    {
+      "title": "Money taken too late goes back to the customer",
+      "text": "If the bank does not answer within ten seconds, the order is cancelled and the items go back into stock. If the money is taken later, the customer gets a refund. The code includes a script that recreates this on your own computer, along with a declined card and a product that is out of stock. It also simulates 50 people buying the same product at once when only 10 units are left. Exactly 10 are sold."
+    },
+    {
+      "title": "The inventory service can be replaced without stopping the shop",
+      "text": "The inventory service has two versions, one in TypeScript and one in Go. Both pass the same test suite, even when they run at the same time on one database. One command switches the shop to the other version. During three such switches, all 398 orders placed at the time were confirmed. While a switch is in progress, some confirmations can take a few seconds longer.",
+      "code": [
+        "spec/behaviour.md",
+        "conformance/service.test.ts",
+        "conformance/mixed.test.ts",
+        "results/2027-01-02-switch.json"
+      ]
+    },
+    {
+      "title": "The Go version is faster, but buyers are unlikely to notice",
+      "text": "In measurements made on one computer on 2 January 2027, the inventory service on one CPU handled 438 orders a second in TypeScript and 1,561 in Go. The whole shop, with the TypeScript inventory service, accepted and confirmed every order at 150 a second, and also at 300 with extra copies of the services running. When there is too much traffic, the shop asks some buyers straight away to try again and completes the orders it has accepted. As long as both versions keep up, buyers are unlikely to notice a difference.",
+      "code": [
+        "results/2027-01-02-0118.json",
+        "results/2027-01-02-0538-shop.json",
+        "src/load.ts"
+      ]
+    }
+  ],
+  "status": "The code is public. There is no online version to try, but the whole shop runs in Docker on your own computer, with simulated payments. Once the shop is running, you can place an order on a test page and see step by step what happened to it in each service."
+}

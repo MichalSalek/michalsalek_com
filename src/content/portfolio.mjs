@@ -26,6 +26,28 @@ export const portfolioProjects = [
         },
     },
     {
+        id: 'ai-shopping-assistant', slug: 'ai-shopping-assistant', kind: 'own', featured: true, contactTopic: 'ai-assistant',
+        cover: 'demo-shop-conversation', publishedAt: '2026-12-23', updatedAt: '2027-01-02',
+        services: ['/software/ai-automation/', '/software/fullstack/'],
+        technologies: ['TypeScript', 'Next.js', 'React', 'Vercel AI SDK', 'LanceDB', 'Zod', 'Docker', 'Playwright'],
+        links: [{kind: 'demo', href: 'https://ecommerce-agent.michalsalek.com/chat'}, {kind: 'code', href: 'https://github.com/MichalSalek/ecommerce-agent-ai'}],
+        repository: {url: 'https://github.com/MichalSalek/ecommerce-agent-ai', commit: 'dc272203724a67afbfbf29532d72f19e64b0a6c1'},
+        pl: {
+            short: 'Sklep z asystentem AI',
+            title: 'Sklep z asystentem zakupowym AI',
+            product: 'Klient pisze po polsku lub angielsku, czego szuka albo co chce wiedzieć. Asystent znajduje i porównuje produkty, odpowiada na podstawie poradników sklepu, podając źródło, i na prośbę klienta dodaje produkty do koszyka.',
+            scope: 'Agent AI wywołujący funkcje sklepu, wyszukiwanie wektorowe, koszyk, testy i wdrożenie.',
+            description: 'Sklep demonstracyjny z asystentem AI, który podaje źródła odpowiedzi. Ceny i koszyk sprawdza kod, a działanie asystenta 78 testowych rozmów. Demo i kod.',
+        },
+        en: {
+            short: 'Store with an AI assistant',
+            title: 'Store with an AI shopping assistant',
+            product: 'Shoppers write in Polish or English what they are looking for or want to know. The assistant finds and compares products, answers questions from the store guides, citing the source, and adds products to the cart on request.',
+            scope: 'Vector search, the cart, tests, deployment and the AI agent that calls store functions.',
+            description: 'A demo store with an AI assistant that names its sources. Code checks prices and the cart, and 78 test conversations check the assistant. Live demo and code.',
+        },
+    },
+    {
         id: 'b2b-service-platform', slug: 'b2b-service-platform', kind: 'client', featured: true, contactTopic: 'saas',
         cover: 'demo-business-account', publishedAt: '2026-11-06', updatedAt: '2026-12-23',
         services: ['/software/custom-software/', '/software/integrations/', '/software/fullstack/'],
@@ -68,25 +90,25 @@ export const portfolioProjects = [
         },
     },
     {
-        id: 'ai-shopping-assistant', slug: 'ai-shopping-assistant', kind: 'own', featured: true, contactTopic: 'ai-assistant',
-        cover: 'demo-shop-assistant', publishedAt: '2026-12-23', updatedAt: '2026-12-24',
-        services: ['/software/ai-automation/', '/software/fullstack/'],
-        technologies: ['TypeScript', 'Next.js', 'React', 'Vercel AI SDK', 'LanceDB', 'Zod', 'Docker', 'Playwright'],
-        links: [{kind: 'demo', href: 'https://ecommerce-agent.michalsalek.com/chat'}, {kind: 'code', href: 'https://github.com/MichalSalek/ecommerce-agent-ai'}],
-        repository: {url: 'https://github.com/MichalSalek/ecommerce-agent-ai', commit: '2d52258850b09384ab1c6e586a298ada241a3d99'},
+        id: 'order-platform', slug: 'order-platform', kind: 'own', featured: false, contactTopic: 'backend',
+        cover: 'demo-order-steps', publishedAt: '2027-01-02', updatedAt: '2027-01-02',
+        services: ['/software/backend/', '/software/architecture/'],
+        technologies: ['TypeScript', 'Go', 'NestJS', 'Kafka', 'PostgreSQL', 'Prisma', 'Redis', 'Docker', 'Kubernetes'],
+        links: [{kind: 'code', href: 'https://github.com/MichalSalek/one-service-many-languages'}],
+        repository: {url: 'https://github.com/MichalSalek/one-service-many-languages', commit: '44cb7ad82bf436aea0aa9398a8c0e237725c5a95'},
         pl: {
-            short: 'Sklep z asystentem AI',
-            title: 'Sklep z asystentem zakupowym AI',
-            product: 'Klient pisze po polsku lub angielsku, czego szuka. Asystent znajduje i porównuje produkty z katalogu, a wybrany dodaje do koszyka.',
-            scope: 'Agent AI wywołujący funkcje sklepu, wyszukiwanie wektorowe, koszyk, testy i wdrożenie.',
-            description: 'Sklep demonstracyjny z asystentem AI: argumenty modelu sprawdzane w kodzie, ceny liczone przez aplikację, wyszukiwanie w LanceDB. Demo i publiczny kod.',
+            short: 'System zamówień',
+            title: 'System obsługi zamówień w sklepie internetowym',
+            product: 'Backend sklepu składa się z trzech usług, które obsługują zamówienia, magazyn i płatności. Gdy karta zostanie odrzucona albo bank odpowie za późno, towar wraca na stan, a jeśli pieniądze zostały już pobrane, klient dostaje zwrot.',
+            scope: 'Podział na trzy usługi, zasady obsługi zamówień, wspólne testy dla dwóch wersji usługi magazynu i pomiary wydajności.',
+            description: 'Backend sklepu złożony z trzech usług połączonych przez Kafkę. Usługa magazynu ma wersje w TypeScripcie i w Go, a cały kod jest publiczny i działa w Dockerze.',
         },
         en: {
-            short: 'Store with an AI assistant',
-            title: 'Store with an AI shopping assistant',
-            product: 'Shoppers say what they need in Polish or English. The assistant finds and compares products from the catalogue and adds the chosen one to the cart.',
-            scope: 'Vector search, the cart, tests, deployment and the AI agent that calls store functions.',
-            description: 'A demo store with an AI assistant: model arguments validated in code, prices calculated by the application, LanceDB search. Live demo and public code.',
+            short: 'Order platform',
+            title: 'Order platform for an online shop',
+            product: 'A shop backend split into three services that handle orders, inventory and payments. When a card is declined or the bank answers too late, the items go back into stock, and the customer is refunded if any money was taken.',
+            scope: 'The split into three services, the rules for handling orders, performance measurements and shared tests for two versions of the inventory service.',
+            description: 'A shop backend of three services connected through Kafka. The inventory service has TypeScript and Go versions, and all the code is public and runs in Docker.',
         },
     },
     {
@@ -176,11 +198,6 @@ export const portfolioProjects = [
 ];
 
 export const openSourceProjects = [
-    {
-        name: 'one-service-many-languages', href: 'https://github.com/MichalSalek/one-service-many-languages',
-        pl: 'Ta sama usługa sklepu w TypeScripcie i w Go: wspólne testy i pomiary.',
-        en: 'The same shop service in TypeScript and in Go: shared tests and measurements.',
-    },
     {
         name: 'llm-models-chain', href: 'https://github.com/MichalSalek/llm-models-chain',
         pl: 'Przełącza dostawcę modelu językowego po awarii i pilnuje limitu wydatków.',
