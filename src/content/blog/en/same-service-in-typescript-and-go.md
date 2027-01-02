@@ -1,7 +1,5 @@
 > **In short:** the same inventory service handles more than three and a half times as many orders a second in Go as in TypeScript, with a fifth of the memory. As long as both keep up, a shopper will not notice the difference. The biggest part of the work was finding out what the original guaranteed although nobody had written it down.
 
-[[figure:numbers]]
-
 “A programming language is an implementation detail” is easy to say. I tested that claim on a service from an online shop that decides whether there is enough stock for an order. There are two versions, one in TypeScript and one in Go, and one replaced the other while orders kept coming. The rest of the system was meant to work as if nothing had changed.
 
 [[figure:swap]]

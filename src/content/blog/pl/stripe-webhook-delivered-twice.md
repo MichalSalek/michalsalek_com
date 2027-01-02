@@ -1,7 +1,5 @@
 > **W skrócie:** to samo zdarzenie ze Stripe może przyjść dwa razy, także w tej samej chwili. Bezpieczna obsługa zaczyna się od oznaczenia zdarzenia w bazie, w tej samej transakcji co zmiana subskrypcji. E-mail zapisuje się obok jako wiersz do wysłania, dzięki czemu przetrwa awarię serwera.
 
-[[figure:numbers]]
-
 Stripe powiadamia aplikację o płatności webhookiem, czyli żądaniem HTTP z opisem zdarzenia. Jeśli nie dostanie potwierdzenia, wysyła je ponownie, [nawet przez trzy dni](https://docs.stripe.com/webhooks). To rozsądne, bo sieć bywa zawodna. Oznacza jednak, że aplikacja prędzej czy później dostanie to samo zdarzenie dwa razy i musi sobie z tym poradzić.
 
 Pokazuję, jak rozwiązałem to w [Nailfolio](/portfolio/service-business-platform/): subskrypcja zmienia się raz, a e-mail o płatności nie wychodzi podwójnie i nie przepada bez śladu.

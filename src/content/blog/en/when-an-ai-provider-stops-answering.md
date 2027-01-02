@@ -1,7 +1,5 @@
 > **In short:** sooner or later a model provider refuses to answer, most often because a usage limit has run out. The rest of the application should keep working, and the customer should know when to try again. A second provider helps, but only if its model really copes with the same task.
 
-[[figure:numbers]]
-
 The first version of an AI feature usually looks like this: one model, one request and one access key for the provider’s service. It works until the provider refuses to answer, for example because a limit has been used up. Then the user sees an empty screen while the program keeps trying the same thing.
 
 ## What a used-up limit looks like

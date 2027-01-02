@@ -1,7 +1,5 @@
 > **In short:** at 1,000 conversations a month, the model alone costs from a few dollars to a few hundred, depending on which one you choose. Long conversations and several model requests per customer message raise the bill fastest. Below you will find the formula and a calculator for your own numbers.
 
-[[figure:numbers]]
-
 Before commissioning an AI assistant, people usually ask about two amounts: what it costs to build and what it costs to run. The first depends on the scope and needs its own estimate. The second, as far as the AI model is concerned, you can work out yourself in a few minutes.
 
 ## What you pay the model provider for

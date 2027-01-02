@@ -108,46 +108,6 @@
       "en": "Return the answer and record which provider gave it."
     }
   },
-  "numbers": {
-    "type": "numbers",
-    "title": {
-      "pl": "W liczbach",
-      "en": "In numbers"
-    },
-    "items": [
-      {
-        "value": "797 s",
-        "label": {
-          "pl": "kazał czekać dostawca, gdy skończył się limit",
-          "en": "is how long the provider said to wait when the limit ran out"
-        }
-      },
-      {
-        "value": "14 min",
-        "label": {
-          "pl": "trzeba czekać na każde kolejne zapytanie po wyczerpaniu limitu",
-          "en": "is the wait for each further request once the limit is used up"
-        }
-      },
-      {
-        "value": "33 h",
-        "label": {
-          "pl": "zajmie tysiąc prób połączenia z niedziałającym dostawcą",
-          "en": "is how long 1,000 attempts to reach a dead provider take"
-        }
-      },
-      {
-        "value": {
-          "pl": "1300",
-          "en": "1,300"
-        },
-        "label": {
-          "pl": "tokenów zamiast 1000 policzyła pierwsza wersja biblioteki w przykładzie niżej",
-          "en": "tokens instead of 1,000 is what the first version of the library counts in the example below"
-        }
-      }
-    ]
-  },
   "waiting": {
     "type": "bars",
     "title": {

@@ -1,7 +1,5 @@
 > **W skrócie:** przy 1000 rozmów miesięcznie sam model kosztuje od kilku do kilkuset dolarów, zależnie od tego, który wybierzesz. Rachunek rośnie najszybciej przez długie rozmowy i kilka zapytań do modelu na jedną wiadomość klienta. Niżej jest wzór i kalkulator na własne liczby.
 
-[[figure:numbers]]
-
 Zanim ktoś zamówi asystenta AI, zwykle pyta o dwie kwoty: ile kosztuje zbudowanie i ile kosztuje utrzymanie. Pierwsza zależy od zakresu i trzeba ją wycenić osobno. Drugą, w części dotyczącej modelu, można policzyć samemu w kilka minut.
 
 ## Za co płaci się dostawcy modelu

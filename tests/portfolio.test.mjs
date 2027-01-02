@@ -95,9 +95,9 @@ test('project kind decides confidentiality and public links', () => {
     for (const project of openSourceProjects) assert(project.href.startsWith(`${owner.links.github}/`), project.name);
 });
 
-test('three or four featured projects lead the catalogue', () => {
+test('three to five featured projects lead the catalogue', () => {
     const featured = portfolioProjects.filter(project => project.featured);
-    assert(featured.length === 3 || featured.length === 4);
+    assert(featured.length >= 3 && featured.length <= 5);
     assert.deepEqual(portfolioProjects.slice(0, featured.length), featured);
 });
 

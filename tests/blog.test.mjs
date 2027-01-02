@@ -18,6 +18,7 @@ test('every article has one record, both languages, figures and a registered add
     for (const locale of site.locales) assert.deepEqual((await readdir(`src/content/blog/${locale}`)).sort(), blogPosts.map(post => `${post.slug}.md`).sort(), locale);
     assert.deepEqual((await readdir('src/content/blog/figures')).sort(), blogPosts.map(post => `${post.slug}.json`).sort(), 'one set of figures for each article');
     assert.equal(blogPosts.filter(post => post.featured).length, 3, 'the homepage lists three articles');
+    assert.equal(new Set(blogPosts.map(post => post.cover)).size, blogPosts.length, 'every article has its own picture');
 });
 
 test('published articles follow the rules of the blog', async () => {
@@ -33,17 +34,17 @@ test('published articles follow the rules of the blog', async () => {
 
 test('the rules name what an author got wrong', async () => {
     const [post] = blogPosts, topics = Object.keys(contactTopics);
-    const broken = {...post, slug: 'A_b', updatedAt: '2020-01-01', cover: 'x', featured: 'yes', contactTopic: 'x', projects: ['x'], services: ['/blog/'], preview: 1, highlight: {pl: {value: '123456789', label: ''}, en: post.highlight.en}, pl: {title: '', description: 'x — y'}};
-    assert.deepEqual(postProblems(broken, topics).map(problem => problem.split(':')[0]), ['slug', 'dates', 'unknown fields', 'featured', 'contactTopic', 'projects', 'services', 'preview', 'pl title', 'pl description', 'pl highlight value', 'pl highlight label', 'pl']);
+    const broken = {...post, slug: 'A_b', updatedAt: '2020-01-01', cover: 'x', colour: 'x', featured: 'yes', contactTopic: 'x', projects: ['x'], services: ['/blog/'], preview: 1, pl: {title: '', description: 'x — y'}};
+    assert.deepEqual(postProblems(broken, topics).map(problem => problem.split(':')[0]), ['slug', 'dates', 'unknown fields', 'featured', 'contactTopic', 'projects', 'services', 'preview', 'cover', 'pl title', 'pl description', 'pl']);
     assert.match(postProblems({...post, publishedAt: '2026-02-30', updatedAt: '2026-12-24'}, topics).join(), /^dates/, 'A date must exist in the calendar');
     const names = ['one', 'two', 'three', 'four', 'five'], table = '| a | b |\n|---|---|\n| c | d |';
-    const figures = Object.fromEntries(names.map((name, index) => [name, index === 0 ? {type: 'numbers', title: 'x', items: []} : {type: 'tokens', title: 'x', sentences: []}]));
+    const figures = Object.fromEntries(names.map((name, index) => [name, index === 0 ? {type: 'screenshot', title: 'x', asset: 'x'} : {type: 'tokens', title: 'x', sentences: []}]));
     const text = `> Krótko.\n\n[[figure:one]]\n\n## A\n\n[[figure:two]]\n\n${table}\n\n## B\n\n[[figure:three]]\n\n${table}\n\n[[figure:four]]\n\n## C\n\n${table}\n\n[[figure:five]]\n\n[x](/contact/)`;
     assert.deepEqual(textProblems({pl: text, en: text}, figures, 'two'), []);
     assert.deepEqual(textProblems({pl: text.slice(2), en: `${text.replace('[x](/contact/)', 'y – z')}\n\n## D`}, figures), ['en: dash or middle dot', 'pl: the short answer at the start is missing', 'both languages need the same number of sections', 'both languages need the same links']);
     const dry = `${text.replace(`${table}\n\n`, '')}\n\n${'słowo '.repeat(201)}`;
     assert.deepEqual(textProblems({pl: dry, en: text}, figures, 'one'), ['preview: one is not a drawn figure of the article', 'pl: at least eight figures and tables together', 'pl: 202 words without a figure, a table or code, from “[x](/contact/) słowo słowo słowo słowo słowo”', 'both languages need the same number of tables']);
-    assert(textProblems({pl: text, en: text}, {...figures, one: figures.two}).includes('pl: key numbers belong right after the short answer'));
+    assert(textProblems({pl: text, en: text}, {...figures, one: {type: 'numbers', title: 'x', items: []}}).some(problem => problem.includes('Unknown figure type')), 'A strip of unrelated numbers is not available');
 });
 
 test('the renderer localizes links, protects code and refuses unsafe or unsupported Markdown', () => {

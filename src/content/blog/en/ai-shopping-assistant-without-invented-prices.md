@@ -1,7 +1,5 @@
 > **In short:** the language model should understand the customer, and a program should supply the numbers. In my demo, the shop’s code fills in prices, totals and the contents of the cart, and it checks whatever the model writes before showing it.
 
-[[figure:numbers]]
-
 A language model can state a price that is not in the catalogue, and it will do so in the same confident tone as a real one. In casual conversation that hardly matters. In a shop, the customer sees 18 euros in the chat and 22 in the cart, and does not know which amount to believe.
 
 I built a [demo shop with a shopping assistant](https://ecommerce-agent.michalsalek.com/chat) that solves this by dividing the work, not by giving the model a stricter instruction. The code is [public](https://github.com/MichalSalek/ecommerce-agent-ai).

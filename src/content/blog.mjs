@@ -1,7 +1,7 @@
 import posts from './blog/posts.json' with {type: 'json'};
 
 // Published articles. Texts live in blog/<locale>/<slug>.md; one record here describes both languages.
-// highlight: one fact from the article, shown large in link previews. services: offer pages on the same subject.
+// cover: a picture of the subject from the asset library, for lists, the article opening and link previews. services: offer pages on the same subject.
 // preview: the figure that stands for the article on those pages.
 // projects: portfolio IDs the article draws on. featured: also listed on the homepage.
 export const blogPosts = [...posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || posts.indexOf(a) - posts.indexOf(b));

@@ -1,44 +1,4 @@
 {
-  "numbers": {
-    "type": "numbers",
-    "title": {
-      "pl": "W liczbach",
-      "en": "In numbers"
-    },
-    "items": [
-      {
-        "value": {
-          "pl": "4 h",
-          "en": "4 h"
-        },
-        "label": {
-          "pl": "dziennie zajmuje przepisanie 40 zgłoszeń po 6 minut",
-          "en": "a day goes on retyping 40 requests at 6 minutes each"
-        }
-      },
-      {
-        "value": "1",
-        "label": {
-          "pl": "proces wystarczy na pierwszą wersję aplikacji",
-          "en": "process is enough for the first version of an application"
-        }
-      },
-      {
-        "value": "5",
-        "label": {
-          "pl": "pytań warto zadać wykonawcy przed podpisaniem umowy",
-          "en": "questions are worth asking a contractor before you sign"
-        }
-      },
-      {
-        "value": "3",
-        "label": {
-          "pl": "zlecenia z Twojej pracy wystarczą za przykłady na pierwszą rozmowę",
-          "en": "real jobs are enough as examples for the first conversation"
-        }
-      }
-    ]
-  },
   "cost-of-now": {
     "type": "bars",
     "title": {

@@ -1,7 +1,5 @@
 > **W skrócie:** przed rozmową z wykonawcą nie potrzebujesz specyfikacji. Wystarczy opis jednego procesu, trzy prawdziwe zlecenia i odpowiedź na pytanie, po czym poznasz, że aplikacja działa. Oferty porównuj według tego, co obejmują, i zapytaj, co stanie się podczas awarii.
 
-[[figure:numbers]]
-
 Rozmowa o aplikacji często zaczyna się od listy funkcji: logowanie, panel, powiadomienia, raporty. Z takiej listy trudno cokolwiek wycenić, bo nie mówi, kto i po co będzie z tego korzystał. Poniżej opisuję, co możesz przygotować sam w jedno popołudnie.
 
 ## Zacznij od pracy, która zabiera czas

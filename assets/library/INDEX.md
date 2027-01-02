@@ -60,3 +60,10 @@ Generated from catalog.json and src/content/media-plan.mjs with npm run assets:c
 | [ac-backend](illustrations/ac-backend.svg) | 960 x 540 | Opening image: /software/backend/ | vector |
 | [ac-frontend](illustrations/ac-frontend.svg) | 960 x 540 | Opening image: /software/frontend/ | vector |
 | [ac-sound](illustrations/ac-sound.svg) | 960 x 540 | Card: /sound/ | vector |
+| [blog-commission](illustrations/blog-commission.svg) | 960 x 540 | Reserve | vector |
+| [blog-two-languages](illustrations/blog-two-languages.svg) | 960 x 540 | Reserve | vector |
+| [blog-price-tag](illustrations/blog-price-tag.svg) | 960 x 540 | Reserve | vector |
+| [blog-long-receipt](illustrations/blog-long-receipt.svg) | 960 x 540 | Reserve | vector |
+| [blog-second-socket](illustrations/blog-second-socket.svg) | 960 x 540 | Reserve | vector |
+| [blog-same-row](illustrations/blog-same-row.svg) | 960 x 540 | Reserve | vector |
+| [blog-one-stamp](illustrations/blog-one-stamp.svg) | 960 x 540 | Reserve | vector |

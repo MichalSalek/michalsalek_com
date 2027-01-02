@@ -124,6 +124,10 @@ and reliable contact handling.
 - Keep the existing system font fallback; do not load additional fonts.
 - Fit header controls and content at 320px without horizontal scrolling.
 - Preserve the software-first homepage and separate `/sound/` services.
+- Lists of articles are led by pictures: the newest article is a large picture beside its title, the others stand
+  in rows of three, and on a phone every picture sits above its title. The same picture opens the article and its
+  link preview. Never a large statistic per article: a count, a multiple and a percentage side by side compare nothing.
+- A project film plays inside its featured card on the homepage and in the portfolio, not only on the project page.
 - Figures in blog articles are drawn from data with HTML and CSS, in site colours: the accent
   marks the value or moment the text talks about, the rest stays neutral. Labels are text,
   readable at 320px. Types and rules: [docs/BLOG.md](docs/BLOG.md).

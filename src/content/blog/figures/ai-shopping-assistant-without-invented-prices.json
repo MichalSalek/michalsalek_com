@@ -173,46 +173,6 @@
       }
     ]
   },
-  "numbers": {
-    "type": "numbers",
-    "title": {
-      "pl": "W liczbach",
-      "en": "In numbers"
-    },
-    "items": [
-      {
-        "value": {
-          "pl": "6 z 86",
-          "en": "6 of 86"
-        },
-        "label": {
-          "pl": "produktów pasuje do pytania o coś do kawy, do 40 euro",
-          "en": "products match a coffee request with a €40 limit"
-        }
-      },
-      {
-        "value": "0",
-        "label": {
-          "pl": "cen wpisanych przez model w wynikach wyszukiwania",
-          "en": "prices in the search results are typed by the model"
-        }
-      },
-      {
-        "value": "400",
-        "label": {
-          "pl": "znaków może mieć najdłuższa rada modelu",
-          "en": "characters is the longest advice the model may give"
-        }
-      },
-      {
-        "value": "3",
-        "label": {
-          "pl": "błędy z rozmów z prawdziwym modelem opisuję niżej",
-          "en": "mistakes made by a real model are described below"
-        }
-      }
-    ]
-  },
   "placeholders": {
     "type": "sequences",
     "title": {

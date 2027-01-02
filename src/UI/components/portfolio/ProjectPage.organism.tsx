@@ -30,7 +30,7 @@ export function ProjectPage({project, title}: {project: ProjectPageContent; titl
                 {project.links.length > 0 && <div className={styles.links}><ProjectLinks links={project.links} title={title}/></div>}
             </header>
             <div className={styles.body}>
-                {project.film ? <ProjectFilm asset={project.artwork} film={project.film} sizes={coverSizes}/> : <ProjectArtwork asset={project.artwork} sizes={coverSizes} priority cover/>}
+                {project.film ? <ProjectFilm cover asset={project.artwork} film={project.film} sizes={coverSizes}/> : <ProjectArtwork asset={project.artwork} sizes={coverSizes} priority cover/>}
                 <Technologies names={project.technologies} label/>
                 <section aria-labelledby="context">
                     <h2 id="context">{labels.problem}</h2>

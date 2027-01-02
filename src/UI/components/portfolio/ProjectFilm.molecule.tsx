@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState, type MouseEvent} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {flushSync} from 'react-dom';
 import {filmPath, portfolioMessages, type ProjectFilm as Film} from '@/src/content/portfolio.mjs';
 import type {VisualAsset} from '@/src/content/visuals.mjs';
@@ -9,9 +9,10 @@ import styles from './ProjectFilm.module.css';
 /**
  * The player from the Nailfolio home page: a blurred screenshot under a dark cover with one large button.
  * DECISION: No length, size or "no sound" note beside the film (owner): readers need the button and its title.
- * DECISION: The film is requested only after a click, so other readers never download it. Without JavaScript the cover opens the file.
+ * DECISION: The film is requested only after a click, so other readers never download it.
+ * The cover is a button, because Cloudflare prefetches the address of every link that is pressed. Without JavaScript a link opens the file.
  */
-export function ProjectFilm({asset, film, sizes}: {asset: VisualAsset; film: Film; sizes: string}) {
+export function ProjectFilm({asset, film, sizes, cover = false}: {asset: VisualAsset; film: Film; sizes: string; cover?: boolean}) {
     const {locale} = useLocale();
     const labels = portfolioMessages[locale];
     const frame = useRef<HTMLElement>(null);
@@ -36,23 +37,19 @@ export function ProjectFilm({asset, film, sizes}: {asset: VisualAsset; film: Fil
         // A refused start leaves the native controls on screen; a broken file is reported by onError.
         void video.current?.play().catch(() => undefined);
     };
-    const open = (event: MouseEvent) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-        event.preventDefault();
-        start();
-    };
 
-    return <figure ref={frame} className={styles.frame} data-asset={asset.id} data-asset-kind={asset.kind} data-editorial-cover="true" data-active={shape ? '' : undefined} data-in-view={inView ? '' : undefined}>
+    return <figure ref={frame} className={styles.frame} data-asset={asset.id} data-asset-kind={asset.kind} data-editorial-cover={cover ? 'true' : undefined} data-active={shape ? '' : undefined} data-in-view={inView ? '' : undefined}>
         <div className={styles.stage}>
-            <ArtworkPicture asset={asset} sizes={sizes} priority/>
+            <ArtworkPicture asset={asset} sizes={sizes} priority={cover}/>
             {shape && !failed && <video ref={video} src={filmPath(film, locale, shape)} aria-label={film[locale]} controls controlsList="nodownload noplaybackrate" muted playsInline preload="auto" tabIndex={0}
                 onError={() => setFailed(true)}/>}
             {failed && <div className={styles.error} role="alert"><p>{labels.filmError}</p><button type="button" onClick={start}>{labels.filmRetry}</button></div>}
         </div>
         <span className={styles.beam} aria-hidden="true"><span/></span>
-        <a className={styles.cover} href={filmPath(film, locale, 'wide')} onClick={open} inert={shape !== null}>
+        <button type="button" className={styles.cover} onClick={start} inert={shape !== null}>
             <span className={styles.play} aria-hidden="true"/>
             <span className={styles.title}><span className="visually-hidden">{labels.film}: </span>{film[locale]}</span>
-        </a>
+        </button>
+        <noscript><a className={styles.file} href={filmPath(film, locale, 'wide')} aria-label={`${labels.film}: ${film[locale]}`}/></noscript>
     </figure>;
 }

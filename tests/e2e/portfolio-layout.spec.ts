@@ -21,7 +21,7 @@ async function loadedSource(page: Page, selector: string) {
 
 for (const locale of site.locales) {
     test(`${locale}: featured cards align their screenshot and copy at every width`, async ({page}) => {
-        for (const width of [1440, 768, 390, 320]) for (const [path, count] of [['/', 3], ['/portfolio/', featured.length]] as const) {
+        for (const width of [1440, 768, 390, 320]) for (const [path, count] of [['/', 4], ['/portfolio/', featured.length]] as const) {
             await open(page, localePath(locale, path), width, 900);
             const cards = page.locator('article:has(figure)');
             await expect(cards).toHaveCount(count);
@@ -91,7 +91,7 @@ for (const locale of site.locales) {
             const height = (await figure.boundingBox())!.height;
             // The light on the edge is the only movement before the click.
             await expect.poll(() => figure.evaluate(element => element.getAnimations({subtree: true}).length)).toBe(reducedMotion === 'reduce' ? 0 : 1);
-            await figure.locator('a').click();
+            await figure.getByRole('button').click();
             const video = figure.locator('video');
             await expect(video).toBeFocused();
             await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.readyState)).toBeGreaterThan(0);
@@ -102,13 +102,24 @@ for (const locale of site.locales) {
         }
     });
 
+    test(`${locale}: the film plays inside its card on the homepage and in the portfolio`, async ({page}) => {
+        for (const [path, width] of [['/', 1440], ['/portfolio/', 390]] as const) {
+            await open(page, localePath(locale, path), width, 844);
+            const card = page.locator('article:has(figure button)');
+            await expect(card).toHaveCount(1);
+            await card.locator('figure button').click();
+            await expect.poll(() => card.locator('video').evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0.2);
+            await expect(page).toHaveURL(new RegExp(`${localePath(locale, path)}$`));
+        }
+    });
+
     test(`${locale}: a film that fails to load can be tried again`, async ({page}) => {
         const project = portfolioProjects.find(item => item.film)!;
         await page.route('**/*.mp4', route => route.abort());
         await open(page, localePath(locale, portfolioPath(project)), 1440, 844);
         await page.waitForLoadState('networkidle');
         const figure = page.locator('main article[data-project] figure[data-asset]');
-        await figure.locator('a').click();
+        await figure.getByRole('button').click();
         await expect(figure.getByRole('alert')).toBeVisible();
         await page.unroute('**/*.mp4');
         await figure.getByRole('button').click();
@@ -127,9 +138,9 @@ for (const locale of site.locales) {
     });
 
     test(`${locale}: portfolio pages stay short on a phone`, async ({page}) => {
-        // DECISION: The list keeps its length from before the redesign, plus 100px for the fourth repository and 300px for the order platform, both added by the owner; project pages stay under two thirds of theirs,
+        // DECISION: The list keeps its length from before the redesign, plus 100px for the fourth repository and 300px for the order platform, and 545px for its film among the featured projects, all added by the owner; project pages stay under two thirds of theirs,
         // with 400px more for a page with one figure borrowed from an article (the owner asked for more to look at).
-        for (const [path, limit] of [['/portfolio/', 7855], ...portfolioProjects.map(project => [portfolioPath(project), ['service-business-platform', 'ai-shopping-assistant'].includes(project.id) ? 6600 : 6200])] as [string, number][]) {
+        for (const [path, limit] of [['/portfolio/', 8400], ...portfolioProjects.map(project => [portfolioPath(project), ['service-business-platform', 'ai-shopping-assistant'].includes(project.id) ? 6600 : 6200])] as [string, number][]) {
             await open(page, localePath(locale, path), 390, 844);
             expect(await page.evaluate(() => document.documentElement.scrollHeight), path).toBeLessThanOrEqual(limit);
         }

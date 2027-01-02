@@ -1,7 +1,5 @@
 > **W skrócie:** ta sama usługa magazynowa w Go obsługuje ponad trzy i pół raza więcej zamówień na sekundę niż w TypeScripcie i zużywa jedną piątą pamięci. Dopóki obie nadążają, kupujący nie zauważy różnicy. Najwięcej pracy zajęło ustalenie, co oryginał gwarantował, choć nikt tego nie zapisał.
 
-[[figure:numbers]]
-
 Łatwo powiedzieć, że język programowania to szczegół implementacji. Sprawdziłem to na usłudze ze sklepu internetowego, która decyduje, czy dla zamówienia wystarczy towaru. Powstały dwie wersje, w TypeScripcie i w Go, a potem jedna zastąpiła drugą, podczas gdy zamówienia wciąż napływały. Reszta systemu miała działać tak, jakby nic się nie zmieniło.
 
 [[figure:swap]]

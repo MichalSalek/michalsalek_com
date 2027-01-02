@@ -15,7 +15,7 @@ import {compileEditorial, type EditorialDocument} from './editorial.mjs';
 export type ArticleMedia = {section: number; after: number; variant: 'wide' | 'inline'; asset: VisualAsset};
 export type Section = {title: string; subtitle: string; paragraphs: string[]; facts?: {term: string; detail: string}[]; media?: ArticleMedia[]};
 export type ServiceCard = {path: PagePath; title: string; paragraphs: string[]; artwork: VisualAsset | null};
-export type PortfolioCard = {id: string; path: PagePath; kind: ProjectKind; featured: boolean; title: string; product: string; scope: string; technologies: string[]; links: ProjectLink[]; artwork: VisualAsset};
+export type PortfolioCard = {id: string; path: PagePath; kind: ProjectKind; featured: boolean; title: string; product: string; scope: string; technologies: string[]; links: ProjectLink[]; artwork: VisualAsset; film: PortfolioProject['film'] | null};
 export type ProjectPage = Omit<PortfolioContent, 'decisions'> & {
     id: string; kind: ProjectKind; product: string; technologies: string[]; links: ProjectLink[]; artwork: VisualAsset; film: PortfolioProject['film'] | null;
     decisions: {title: string; text: string; figure: SharedFigure | null; code: {label: string; href: string}[]}[];
@@ -26,7 +26,7 @@ export type ProjectPage = Omit<PortfolioContent, 'decisions'> & {
 /** A figure outside an article; its source lets the Markdown mirror find the data. */
 export type SharedFigure = {source: string; html: string};
 export type ChapterFigure = SharedFigure & {chapter: string; after: number};
-export type BlogEntry = {path: PagePath; title: string; description: string; publishedAt: string; highlight: {value: string; label: string}};
+export type BlogEntry = {path: PagePath; title: string; description: string; publishedAt: string; cover: VisualAsset};
 export type BlogArticle = BlogEntry & {
     slug: string; updatedAt: string; blocks: ArticleBlock[]; minutes: number; headings: {id: string; title: string}[];
     projects: {path: PagePath; title: string}[]; services: {path: PagePath; title: string}[]; next: {path: PagePath; title: string} | null;
@@ -67,10 +67,10 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
     };
     const tidy = (text: string) => keepShortWords(locale, text);
     // The homepage introduces the first featured projects; the list shows all of them.
-    const listed = path === '/portfolio/' ? portfolioProjects : path === '/' ? portfolioProjects.filter(item => item.featured).slice(0, 3) : [];
+    const listed = path === '/portfolio/' ? portfolioProjects : path === '/' ? portfolioProjects.filter(item => item.featured).slice(0, 4) : [];
     const portfolioCards = listed.map(item => {
         const {title, product, scope} = item[locale];
-        return {id: item.id, path: portfolioPath(item), kind: item.kind, featured: item.featured, title: tidy(title), product: tidy(product), scope: tidy(scope), technologies: item.technologies, links: item.links, artwork: portfolioArtwork(item)};
+        return {id: item.id, path: portfolioPath(item), kind: item.kind, featured: item.featured, title: tidy(title), product: tidy(product), scope: tidy(scope), technologies: item.technologies, links: item.links, artwork: portfolioArtwork(item), film: item.film ?? null};
     });
     const metadata = getPageMetadata(locale, path, dictionary.pages);
     const pageLink = (route: PagePath) => ({path: route, title: getPageMetadata(locale, route, dictionary.pages).title});
@@ -90,7 +90,12 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
             articles: postsForProject(catalogueEntry.id).map(post => ({path: blogPath(post), title: tidy(post[locale].title)})),
         };
     }
-    const entry = (post: (typeof blogPosts)[number]): BlogEntry => ({path: blogPath(post), title: tidy(post[locale].title), description: tidy(post[locale].description), publishedAt: post.publishedAt, highlight: {value: post.highlight[locale].value, label: tidy(post.highlight[locale].label)}});
+    const blogCover = (post: (typeof blogPosts)[number]): VisualAsset => {
+        const cover = manifest[locale][blogPath(post)]?.hero;
+        if (!cover) throw new Error(`Missing article cover: ${locale} ${post.slug}`);
+        return cover;
+    };
+    const entry = (post: (typeof blogPosts)[number]): BlogEntry => ({path: blogPath(post), title: tidy(post[locale].title), description: tidy(post[locale].description), publishedAt: post.publishedAt, cover: blogCover(post)});
     const post = findBlogPost(path);
     let article: BlogArticle | null = null;
     if (post) {

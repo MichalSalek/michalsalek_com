@@ -20,7 +20,7 @@ is part of the static export; there is no CMS, database or runtime service.
 | Field | Meaning |
 |---|---|
 | `kind` | `client` shows the NDA label and allows no links; `own` never shows NDA |
-| `featured` | shown with a screenshot; the first three also appear on the homepage |
+| `featured` | shown with a screenshot; the first four also appear on the homepage |
 | `links` | public destinations: `app`, `demo` or `code` |
 | `repository` | public repository and the full commit SHA that source links point to |
 | `cover` | asset ID in `assets/library/catalog.json` |

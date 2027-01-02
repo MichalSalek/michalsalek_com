@@ -8,6 +8,7 @@ import {ActionLinkAtom} from '../ActionLink.atom';
 import {AppLinkAtom} from '../AppLink.atom';
 import {ContactSection} from '../ContactSection.organism';
 import {OwnerIntroduction} from '../OwnerProfile.molecule';
+import {ProjectFilm} from './ProjectFilm.molecule';
 import {ProjectArtwork, ProjectLinks, Technologies} from './ProjectParts.molecule';
 import styles from './portfolio.module.css';
 
@@ -22,7 +23,7 @@ function FeaturedProjects({cards, priorityFirst = false}: {cards: PortfolioCard[
             <h3>{card.title}</h3>
             <p className={styles.kind}>{labels.kinds[card.kind]}</p>
         </header>
-        <ProjectArtwork asset={card.artwork} sizes={cardSizes} priority={priorityFirst && index === 0}/>
+        {card.film ? <ProjectFilm asset={card.artwork} film={card.film} sizes={cardSizes}/> : <ProjectArtwork asset={card.artwork} sizes={cardSizes} priority={priorityFirst && index === 0}/>}
         <div className={styles.cardCopy}>
             <p>{card.product}</p>
             <p><strong>{labels.scope}:</strong> {card.scope}</p>

@@ -1,7 +1,5 @@
 > **W skrócie:** model językowy ma rozumieć klienta, a program ma podawać liczby. W moim demo ceny, sumy i zawartość koszyka wstawia kod sklepu, a to, co napisze model, sprawdza przed pokazaniem.
 
-[[figure:numbers]]
-
 Model językowy potrafi podać cenę, której nie ma w katalogu, i poda ją tym samym pewnym tonem co prawdziwą. W zwykłej rozmowie to drobiazg. W sklepie klient zobaczy w czacie 18 euro, a w koszyku 22 i nie będzie wiedział, której kwocie wierzyć.
 
 Zbudowałem [demo sklepu z asystentem zakupowym](https://ecommerce-agent.michalsalek.com/chat), w którym ten problem rozwiązuje podział pracy, a nie dokładniejsze polecenie dla modelu. Kod jest [publiczny](https://github.com/MichalSalek/ecommerce-agent-ai).

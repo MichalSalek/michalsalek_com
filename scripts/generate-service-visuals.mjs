@@ -3,7 +3,7 @@ import {mkdir,readFile,readdir,unlink,writeFile} from 'node:fs/promises';
 import sharp from 'sharp';
 import {cardMedia,heroMedia,articleMedia} from '../src/content/media-plan.mjs';
 import {site,routes} from '../src/content/site.mjs';
-import {blogIndex,blogMessages,blogPath,blogPosts} from '../src/content/blog.mjs';
+import {blogIndex,blogPath,blogPosts} from '../src/content/blog.mjs';
 import {findPortfolioProject,portfolioIndex,portfolioProjects} from '../src/content/portfolio.mjs';
 
 const library=new URL('../assets/library/',import.meta.url);
@@ -14,7 +14,7 @@ const keep=new Set(['manifest.json']);
 const cache=new Map();
 async function save(name,data,extension=name.endsWith('-svg')?'svg':'webp'){const hash=createHash('sha256').update(data).digest('hex').slice(0,12);const file=`${name}.${hash}.${extension}`;keep.add(file);await writeFile(new URL(file,output),data);return `/service-visuals/${file}`;}
 const escapeXml=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-function titleLines(title){const lines=[];let line='';for(const word of title.split(' ')){if(line&&`${line} ${word}`.length>26){lines.push(line);line=word;}else line=line?`${line} ${word}`:word;}if(line)lines.push(line);return lines;}
+function titleLines(title,limit=26){const lines=[];let line='';for(const word of title.split(' ')){if(line&&`${line} ${word}`.length>limit){lines.push(line);line=word;}else line=line?`${line} ${word}`:word;}if(line)lines.push(line);return lines;}
 async function derivative(id,variant,caption,locale){
  const key=`${id}:${variant}:${caption?.locale??locale??''}:${caption?.title??''}`;if(cache.has(key))return cache.get(key);
  const entry=catalog.find(a=>a.id===id);if(!entry)throw Error(`Unknown asset: ${id}`);
@@ -56,12 +56,12 @@ async function derivative(id,variant,caption,locale){
  }
  cache.set(key,result);return result;
 }
-// The preview of an article is one large fact beside the title: it has to make sense in a feed, next to other posts.
-async function highlightShare(slug,locale,{value,label},title){
- const lines=(text,limit)=>{const result=[];let line='';for(const word of text.split(' ')){if(line&&`${line} ${word}`.length>limit){result.push(line);line=word;}else line=line?`${line} ${word}`:word;}if(line)result.push(line);return result;};
- const block=(items,x,y,size,step,fill,weight)=>items.map((item,index)=>`<text x="${x}" y="${y+index*step}" font-family="Arial,sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${escapeXml(item)}</text>`).join('');
- const svg=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#fff"/><rect x="0" y="0" width="560" height="630" fill="#202522"/>${block([value],56,250,value.length>5?120:160,0,'#fff',700)}${block(lines(label,27),56,330,32,44,'#fff',400)}${block(lines(title,24),616,130,44,56,'#202522',700)}${block([site.owner],616,540,28,0,'#a13d25',700)}${block([`${new URL(site.origin).host}/blog`],616,580,24,0,'#59645d',400)}</svg>`);
- const data=await sharp(svg).flatten({background:'#fff'}).jpeg({quality:94,chromaSubsampling:'4:4:4'}).toBuffer();
+// The link preview of an article shows its picture beside the title. DECISION: no large statistics (owner): next to other posts they compare unrelated things.
+async function articleShare(slug,locale,cover,title){
+ const entry=catalog.find(item=>item.id===cover);if(!entry)throw Error(`Unknown cover: ${cover}`);
+ const art=await sharp(await readFile(new URL(entry.source,library)),{density:144}).resize({width:640,height:630,fit:'contain',background:'#f1f2f1'}).png().toBuffer();
+ const text=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#fff"/>${titleLines(title,23).map((line,index)=>`<text x="56" y="${130+index*58}" font-family="Arial,sans-serif" font-size="44" font-weight="700" fill="#202522">${escapeXml(line)}</text>`).join('')}<text x="56" y="540" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#a13d25">${escapeXml(site.owner)}</text><text x="56" y="580" font-family="Arial,sans-serif" font-size="24" fill="#59645d">${new URL(site.origin).host}/blog</text></svg>`);
+ const data=await sharp(text).composite([{input:art,left:560,top:0}]).flatten({background:'#fff'}).jpeg({quality:94,chromaSubsampling:'4:4:4'}).toBuffer();
  return {id:`blog-${slug}`,kind:'illustration',src:await save(`blog-${slug}-share-${locale}`,data,'jpg'),width:1200,height:630};
 }
 const manifest={};
@@ -82,8 +82,11 @@ for(const locale of site.locales){manifest[locale]={};const pages=new Set([...Ob
  }
  const cover=portfolioProjects[0].cover;
  manifest[locale]['/portfolio/']={card:null,hero:null,share:{...await derivative(cover,'share',{locale,title:portfolioIndex[locale].title}),alt:portfolioIndex[locale].title},article:[]};
- manifest[locale]['/blog/']={card:null,hero:null,share:{...await highlightShare('blog',locale,{value:blogMessages[locale].name,label:blogMessages[locale].intro},blogIndex[locale].title),alt:blogIndex[locale].title},article:[]};
- for(const post of blogPosts)manifest[locale][blogPath(post)]={card:null,hero:null,share:{...await highlightShare(post.slug,locale,post.highlight[locale],post[locale].title),alt:`${post[locale].title}. ${post.highlight[locale].value} ${post.highlight[locale].label}`},article:[]};
+ manifest[locale]['/blog/']={card:null,hero:null,share:{...await articleShare('blog',locale,blogPosts[0].cover,blogIndex[locale].title),alt:blogIndex[locale].title},article:[]};
+ for(const post of blogPosts){
+  const alt=catalog.find(entry=>entry.id===post.cover).alt[locale];
+  manifest[locale][blogPath(post)]={card:null,hero:{...await derivative(post.cover,'wide',undefined,locale),alt},share:{...await articleShare(post.slug,locale,post.cover,post[locale].title),alt:`${post[locale].title}. ${alt}`},article:[]};
+ }
  // Screens shown inside articles; other figures are drawn from their data.
  for(const post of blogPosts){
   const figures=JSON.parse(await readFile(new URL(`../src/content/blog/figures/${post.slug}.json`,import.meta.url),'utf8'));const media={};

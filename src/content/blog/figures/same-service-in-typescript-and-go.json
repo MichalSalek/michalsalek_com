@@ -1,47 +1,4 @@
 {
-  "numbers": {
-    "type": "numbers",
-    "title": {
-      "pl": "W liczbach",
-      "en": "In numbers"
-    },
-    "items": [
-      {
-        "value": {
-          "pl": "3,6×",
-          "en": "3.6×"
-        },
-        "label": {
-          "pl": "więcej zamówień na sekundę obsługuje wersja w Go",
-          "en": "as many orders a second are handled by the Go version"
-        }
-      },
-      {
-        "value": "658",
-        "label": {
-          "pl": "zamówień przyszło podczas podmiany usług i każde opłacono raz",
-          "en": "orders arrived while the services were being swapped, and each was paid for exactly once"
-        }
-      },
-      {
-        "value": {
-          "pl": "16 000",
-          "en": "16,000"
-        },
-        "label": {
-          "pl": "wiadomości, w większości zepsutych, obie wersje oceniły tak samo",
-          "en": "messages, most of them damaged, were judged the same way by both versions"
-        }
-      },
-      {
-        "value": "53 ms",
-        "label": {
-          "pl": "wynosił środkowy czas odpowiedzi szybszej usługi, zanim zmieniłem projekt",
-          "en": "was the median response time of the faster service before I changed the design"
-        }
-      }
-    ]
-  },
   "swap": {
     "type": "sequences",
     "title": {

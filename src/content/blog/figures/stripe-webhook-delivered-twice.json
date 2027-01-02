@@ -184,52 +184,6 @@
       }
     ]
   },
-  "numbers": {
-    "type": "numbers",
-    "title": {
-      "pl": "W liczbach",
-      "en": "In numbers"
-    },
-    "items": [
-      {
-        "value": {
-          "pl": "3 dni",
-          "en": "3 days"
-        },
-        "label": {
-          "pl": "może trwać ponawianie jednego zdarzenia przez Stripe",
-          "en": "is how long Stripe may keep resending one event"
-        }
-      },
-      {
-        "value": {
-          "pl": "1 raz",
-          "en": "Once"
-        },
-        "label": {
-          "pl": "zmienia się subskrypcja, niezależnie od liczby doręczeń",
-          "en": "is how often the subscription changes, however many deliveries arrive"
-        }
-      },
-      {
-        "value": "5 min",
-        "label": {
-          "pl": "mija, zanim używana aplikacja sama wróci do nieobsłużonego zdarzenia",
-          "en": "is the wait before the application, while in use, retries an unhandled event"
-        }
-      },
-      {
-        "value": {
-          "pl": "4 próby",
-          "en": "4 tries"
-        },
-        "label": {
-          "pl": "wysłania e-maila to maksimum, potem sprawę przejmuje człowiek",
-          "en": "is the most an email gets before a person takes over"
-        }
-      }
-    ]
-  },
   "causes": {
     "type": "sequences",
     "title": {

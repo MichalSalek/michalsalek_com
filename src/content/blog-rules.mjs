@@ -2,12 +2,13 @@ import {articleSource, renderArticle} from './markdown.mjs';
 import {figureProblems} from './figures.mjs';
 import {portfolioProjects} from './portfolio.mjs';
 import {routes, site} from './site.mjs';
+import catalog from '../../assets/library/catalog.json' with {type: 'json'};
 
 /**
  * The rules of docs/BLOG.md that a program can check. The unit tests apply them to every published article,
  * and tools that prepare an article call the same functions, so there is no second list of rules to maintain.
  */
-export const postFields = ['featured', 'contactTopic', 'projects', 'services', 'preview', 'highlight'];
+export const postFields = ['featured', 'contactTopic', 'projects', 'services', 'preview', 'cover'];
 const isDay = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
 const dashes = /[—–·]/;
 const withoutCode = source => source.replace(/```[\s\S]*?```/g, '');
@@ -35,13 +36,12 @@ export function postProblems(post, contactTopics) {
     if (!list(post.services) || post.services.length === 0) problems.push('services: at least one offer page');
     else for (const path of post.services) if (!path.startsWith('/software/') || !routes.includes(path)) problems.push(`services: unknown offer page ${path}`);
     if (typeof post.preview !== 'string') problems.push('preview: the name of a figure');
+    if (!catalog.some(asset => asset.id === post.cover)) problems.push(`cover: unknown picture ${post.cover}`);
     for (const locale of site.locales) {
-        const {title = '', description = ''} = post[locale] ?? {}, {value = '', label = ''} = post.highlight?.[locale] ?? {};
+        const {title = '', description = ''} = post[locale] ?? {};
         if (!title.trim() || title.length > 70) problems.push(`${locale} title: 1 to 70 characters, now ${title.length}`);
         if (description.length < 80 || description.length > 170) problems.push(`${locale} description: 80 to 170 characters, now ${description.length}`);
-        if (!value.trim() || value.length > 8) problems.push(`${locale} highlight value: 1 to 8 characters, now ${value.length}`);
-        if (!label.trim() || label.length > 90) problems.push(`${locale} highlight label: 1 to 90 characters, now ${label.length}`);
-        if (dashes.test(`${title}${description}${value}${label}`)) problems.push(`${locale}: dash or middle dot in the record`);
+        if (dashes.test(`${title}${description}`)) problems.push(`${locale}: dash or middle dot in the record`);
     }
     return problems;
 }
@@ -49,14 +49,13 @@ export function postProblems(post, contactTopics) {
 /** Problems in the texts and figures of one article; `preview` is the figure that its record names. */
 export function textProblems(sources, figures, preview) {
     const problems = figureProblems(figures, sources), rendered = {};
-    if (Object.keys(figures).length < 5) problems.push('figures: at least five');
-    if (preview !== undefined && (!figures[preview] || ['screenshot', 'calculator', 'numbers'].includes(figures[preview].type))) problems.push(`preview: ${preview} is not a drawn figure of the article`);
+    if (Object.keys(figures).length < 4) problems.push('figures: at least four');
+    if (preview !== undefined && (!figures[preview] || ['screenshot', 'calculator'].includes(figures[preview].type))) problems.push(`preview: ${preview} is not a drawn figure of the article`);
     for (const locale of site.locales) {
         try { rendered[locale] = renderArticle(locale, sources[locale], figures); } catch (error) { problems.push(`${locale}: ${error.message}`); continue; }
         if (rendered[locale].headings.length < 3) problems.push(`${locale}: at least three sections`);
         if (dashes.test(withoutCode(sources[locale]))) problems.push(`${locale}: dash or middle dot`);
         if (!sources[locale].startsWith('> ')) problems.push(`${locale}: the short answer at the start is missing`);
-        if (figures[figuresOf(sources[locale].split(/^## /m)[0])[0]]?.type !== 'numbers') problems.push(`${locale}: key numbers belong right after the short answer`);
         if (figuresOf(sources[locale]).length + tablesOf(sources[locale]).length < 8) problems.push(`${locale}: at least eight figures and tables together`);
         for (const text of sources[locale].split(visualBlock)) {
             const words = text.split(/\s+/).filter(Boolean);

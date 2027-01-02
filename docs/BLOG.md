@@ -25,7 +25,7 @@ static export; there is no CMS, database or runtime service.
 | `slug` | English, shared by both languages: `/blog/<slug>/` and `/pl/blog/<slug>/`. It never changes after publication |
 | `publishedAt`, `updatedAt` | dates shown on the page, in the feed, the sitemap and structured data. Change `updatedAt` only with the text |
 | `featured` | also listed on the homepage; keep three, for business owners and for developers |
-| `highlight` | one fact from the article: a short `value` and a `label`, shown large in article lists and link previews |
+| `cover` | ID of a picture from `assets/library/catalog.json` that shows the subject, its own for every article: in lists, at the opening and in link previews. Never a statistic instead |
 | `preview` | the figure that stands for the article on offer pages; a drawn one that is clear without the text |
 | `contactTopic` | subject prefilled in the contact form below the article |
 | `projects` | portfolio project IDs; the article and those projects link to each other |
@@ -54,13 +54,11 @@ figure or a table and delete the sentences it replaces. Do not add a figure that
 
 Every article has:
 
-- `numbers` right after the short answer: four numbers that make sense on their own,
-- at least five figures, and at least eight figures and tables together,
+- at least four figures, and at least eight figures and tables together,
 - no more than 200 words in Polish or 250 in English without a figure, a table or code in between.
 
 | Type | Use it for |
 |---|---|
-| `numbers` | the numbers that sum up the article; each value and its label read as one phrase |
 | `sequences` | steps of one process, or two or three variants of it, with the step where it breaks |
 | `bars` | comparing measured values, also before and after |
 | `columns` | a value that grows step by step |
@@ -86,6 +84,10 @@ A portfolio project can borrow a figure: `"figure": "<article>/<figure>"` in a d
 `src/content/portfolio/<language>/<project>.json`, one for each project, so its page stays short on a phone. Offer pages show the `preview` of their closest article
 and keep their own figures in `src/content/service-figures.mjs`, see below.
 Numbers in a figure follow the same source rules as numbers in the article.
+
+No strips, tiles or lists of large numbers that measure different things, and no “in numbers” section, in an
+article, a list of articles or a link preview. A number stays in the sentence or chart that explains it, next to
+values in the same unit.
 
 ## Figures on offer pages
 

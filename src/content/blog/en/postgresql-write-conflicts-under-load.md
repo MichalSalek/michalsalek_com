@@ -1,7 +1,5 @@
 > **In short:** in PostgreSQL, the Serializable isolation level watches whole index pages, so under load it aborted writes that had nothing to do with each other. Moving to Read Committed and locking two rows fixed it. The other bottleneck turned out to be the number of database connections, not the processor.
 
-[[figure:numbers]]
-
 In [Nailfolio](/portfolio/service-business-platform/), my application for nail artists, clients send messages to the artists. In a load test, 300 simulated people opened the app within two seconds, and 24% of the messages they sent ended in an error, because the database reported a write conflict.
 
 ## How to measure database latency in production

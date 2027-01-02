@@ -172,46 +172,6 @@
       }
     ]
   },
-  "numbers": {
-    "type": "numbers",
-    "title": {
-      "pl": "W liczbach",
-      "en": "In numbers"
-    },
-    "items": [
-      {
-        "value": "80×",
-        "label": {
-          "pl": "droższy jest najdroższy model od najtańszego",
-          "en": "is the price gap between the dearest model and the cheapest"
-        }
-      },
-      {
-        "value": {
-          "pl": "0,8%",
-          "en": "0.8%"
-        },
-        "label": {
-          "pl": "zapytania to słowa klienta, resztę dokłada aplikacja",
-          "en": "of a request is the customer’s words; the application adds the rest"
-        }
-      },
-      {
-        "value": "7×",
-        "label": {
-          "pl": "więcej tokenów wejściowych zużywa rozmowa z 20 wiadomościami niż z 6",
-          "en": "is how much more input a 20-message conversation needs than one with 6"
-        }
-      },
-      {
-        "value": "128 USD",
-        "label": {
-          "pl": "kosztuje w przybliżeniu 10 000 wiadomości ze skryptu przy modelu Claude Sonnet 5.6",
-          "en": "is roughly what 10,000 messages from a script cost with Claude Sonnet 5.6"
-        }
-      }
-    ]
-  },
   "request": {
     "type": "stack",
     "title": {

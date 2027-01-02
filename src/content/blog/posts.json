@@ -12,16 +12,7 @@
       "/software/integrations/"
     ],
     "preview": "paid-twice",
-    "highlight": {
-      "pl": {
-        "value": "5 pytań",
-        "label": "warto zadać wykonawcy, zanim podpiszesz umowę na aplikację"
-      },
-      "en": {
-        "value": "5",
-        "label": "questions are worth asking before you sign a contract for an application"
-      }
-    },
+    "cover": "blog-commission",
     "pl": {
       "title": "Jak zlecić aplikację: co przygotować i o co pytać",
       "description": "Opis procesu na jednej stronie, zakres pierwszej wersji, porównanie dwóch ofert i pytania do wykonawcy. Przykładowe tabele możesz dostosować do swojej firmy."
@@ -44,16 +35,7 @@
       "/software/fullstack/"
     ],
     "preview": "results",
-    "highlight": {
-      "pl": {
-        "value": "3,6×",
-        "label": "więcej zamówień na sekundę obsługuje ta sama usługa napisana w Go"
-      },
-      "en": {
-        "value": "3.6×",
-        "label": "as many orders a second are handled by the same service written in Go"
-      }
-    },
+    "cover": "blog-two-languages",
     "pl": {
       "title": "Ta sama usługa w TypeScripcie i w Go: pomiary i pułapki",
       "description": "Dwie wersje jednej usługi, wspólne testy i podmiana w trakcie składania zamówień. Sprawdzam, ile daje zmiana języka i co psuje się przy przepisywaniu."
@@ -77,16 +59,7 @@
       "/software/ai-automation/"
     ],
     "preview": "one-question",
-    "highlight": {
-      "pl": {
-        "value": "3",
-        "label": "błędy z rozmów z prawdziwym modelem i zmiany, które je usunęły"
-      },
-      "en": {
-        "value": "3",
-        "label": "mistakes a real model made and the changes that fixed them"
-      }
-    },
+    "cover": "blog-price-tag",
     "pl": {
       "title": "Jak pilnować, żeby asystent AI w sklepie nie zmyślał cen",
       "description": "Jak podzielić pracę między model językowy a kod sklepu, żeby ceny i sumy wstawiał program, a nie model. Przykład z działającego demo i publicznego kodu."
@@ -110,16 +83,7 @@
       "/software/automation/"
     ],
     "preview": "conversation-price",
-    "highlight": {
-      "pl": {
-        "value": "80×",
-        "label": "więcej kosztuje najdroższy z sześciu porównanych modeli niż najtańszy"
-      },
-      "en": {
-        "value": "80×",
-        "label": "is the price gap between the dearest model and the cheapest"
-      }
-    },
+    "cover": "blog-long-receipt",
     "pl": {
       "title": "Ile kosztuje działanie asystenta AI: jak policzyć to samemu",
       "description": "Wzór i kalkulator miesięcznego kosztu modelu językowego, porównanie sześciu modeli oraz powód, dla którego rozmowa po polsku kosztuje więcej niż po angielsku."
@@ -144,16 +108,7 @@
       "/software/architecture/"
     ],
     "preview": "waiting",
-    "highlight": {
-      "pl": {
-        "value": "797 s",
-        "label": "kazał czekać dostawca modelu, gdy skończył się limit"
-      },
-      "en": {
-        "value": "797 s",
-        "label": "is how long the model provider said to wait when the limit ran out"
-      }
-    },
+    "cover": "blog-second-socket",
     "pl": {
       "title": "Co zrobić, gdy dostawca modelu AI przestaje odpowiadać",
       "description": "Co powinien zobaczyć klient, jak działa dzienny limit tokenów, kiedy wystarczy jeden dostawca i jak wliczać do budżetu nieudane próby."
@@ -166,7 +121,7 @@
   {
     "slug": "postgresql-write-conflicts-under-load",
     "publishedAt": "2026-12-23",
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2027-01-02",
     "featured": true,
     "contactTopic": "backend",
     "projects": [
@@ -178,23 +133,14 @@
       "/software/fullstack/"
     ],
     "preview": "results",
-    "highlight": {
-      "pl": {
-        "value": "24%",
-        "label": "wiadomości w teście kończyło się konfliktem zapisu, a po zmianie 0%"
-      },
-      "en": {
-        "value": "24%",
-        "label": "of messages in the test ended in a write conflict, and none after the change"
-      }
-    },
+    "cover": "blog-same-row",
     "pl": {
-      "title": "24% wiadomości z błędem w teście: konflikty zapisu w PostgreSQL",
-      "description": "Skąd wzięły się konflikty na poziomie Serializable w teście z 300 symulowanymi osobami i co zmieniły blokady wierszy oraz większa pula połączeń z bazą."
+      "title": "Skąd się biorą konflikty zapisu w PostgreSQL i jak je usunąć",
+      "description": "W teście z 300 symulowanymi osobami baza przerywała zapisy, które nie miały ze sobą nic wspólnego. Pomogły blokady wierszy i większa pula połączeń z bazą."
     },
     "en": {
-      "title": "24% of messages failed in a load test: PostgreSQL conflicts",
-      "description": "Where conflicts at the Serializable level came from in a test with 300 simulated people, and what row locks and a larger connection pool changed."
+      "title": "Where PostgreSQL write conflicts come from and how to fix them",
+      "description": "In a test with 300 simulated people the database aborted writes that had nothing to do with each other. Row locks and a larger connection pool fixed it."
     }
   },
   {
@@ -211,16 +157,7 @@
       "/software/backend/"
     ],
     "preview": "lost-mail",
-    "highlight": {
-      "pl": {
-        "value": "2 razy",
-        "label": "przychodzi to samo zdarzenie, a subskrypcja ma się zmienić raz"
-      },
-      "en": {
-        "value": "Once",
-        "label": "is how often the subscription may change, even if the event arrives twice"
-      }
-    },
+    "cover": "blog-one-stamp",
     "pl": {
       "title": "Webhook Stripe przychodzi dwa razy. Jak obsłużyć go raz",
       "description": "Jak zmienić subskrypcję tylko raz, gdy Stripe powtórzy zdarzenie, i nie zgubić e-maila, gdy serwer padnie zaraz po zapisie. Z kodem i testem awarii."

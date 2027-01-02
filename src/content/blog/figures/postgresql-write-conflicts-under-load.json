@@ -322,43 +322,6 @@
       }
     ]
   },
-  "numbers": {
-    "type": "numbers",
-    "title": {
-      "pl": "W liczbach",
-      "en": "In numbers"
-    },
-    "items": [
-      {
-        "value": "24%",
-        "label": {
-          "pl": "wiadomości kończyło się konfliktem zapisu, a po zmianie 0%",
-          "en": "of messages ended in a write conflict, and none after the change"
-        }
-      },
-      {
-        "value": "12 ms",
-        "label": {
-          "pl": "trwa jedno zapytanie do bazy na produkcji",
-          "en": "is what one database query takes in production"
-        }
-      },
-      {
-        "value": "2×",
-        "label": {
-          "pl": "więcej żądań na sekundę wytrzymuje aplikacja: 68 zamiast 33",
-          "en": "the traffic within the limits: 68 requests a second, up from 33"
-        }
-      },
-      {
-        "value": "0",
-        "label": {
-          "pl": "różnic między bazą a tym, co aplikacja potwierdziła",
-          "en": "differences between the database and what the application confirmed"
-        }
-      }
-    ]
-  },
   "test-path": {
     "type": "sequences",
     "title": {

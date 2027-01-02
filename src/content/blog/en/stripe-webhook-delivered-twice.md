@@ -1,7 +1,5 @@
 > **In short:** the same Stripe event can arrive twice, even at the same moment. Safe handling starts with marking the event in the database, in the same transaction as the change to the subscription. The email is saved next to it as a row to be sent, so it survives a server crash.
 
-[[figure:numbers]]
-
 Stripe tells an application about a payment through a webhook, an HTTP request that describes an event. If Stripe gets no confirmation, it sends the event again, [for up to three days](https://docs.stripe.com/webhooks). That is sensible, because networks fail. It also means that sooner or later the application receives the same event twice and has to cope with it.
 
 This is how I solved it in [Nailfolio](/portfolio/service-business-platform/): the subscription changes once, and the email about the payment is neither sent twice nor silently lost.

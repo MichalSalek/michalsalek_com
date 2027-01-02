@@ -72,9 +72,6 @@
 /* The numbers open the article, so they stand without a frame. */
 .article :global(.fig[data-figure='numbers']) { padding: var(--space-2) 0; border-width: 1px 0; }
 .article :global(.fig[data-figure='numbers']) figcaption { margin-bottom: var(--space-2); }
-.article :global(.fig-numbers) { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--space-2) var(--space-3); }
-.article :global(.fig-numbers) > li { display: grid; align-content: start; gap: 6px; }
-.article :global(.fig-numbers) strong { font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .article :global(.fig-heading) + :is(:global(.fig-steps), :global(.fig-stack), :global(.fig-intervals)) { margin-top: 12px; }
 .article :global(.fig-steps) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 28px; }
@@ -144,8 +141,6 @@
 }
 @media (max-width: 599px) {
   .article :global(.fig) { padding: var(--space-2); }
-  .article :global(.fig-numbers) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .article :global(.fig-numbers) strong { font-size: 1.625rem; }
   .article :global(.fig-steps) { grid-auto-flow: row; gap: 26px; }
   .article :global(.fig-steps) > li + li::before { content: '↓'; top: -25px; left: 12px; }
   .article :global(.fig-intervals) > li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--space-1); }

@@ -701,5 +701,82 @@
       "en": "A sound waveform",
       "pl": "Przebieg fali dźwiękowej"
     }
+  },
+  {
+    "id": "blog-commission",
+    "kind": "illustration",
+    "source": "illustrations/blog-commission.svg",
+    "origin": "vector",
+    "credit": null,
+    "alt": {
+      "en": "A filled-in list of requirements beside a finished screen",
+      "pl": "Wypełniona lista wymagań obok gotowego ekranu"
+    }
+  },
+  {
+    "id": "blog-two-languages",
+    "kind": "illustration",
+    "source": "illustrations/blog-two-languages.svg",
+    "origin": "vector",
+    "credit": null,
+    "alt": {
+      "en": "Two parts with the same plug, one of them in the machine",
+      "pl": "Dwie części z taką samą wtyczką, jedna z nich w maszynie"
+    }
+  },
+  {
+    "id": "blog-price-tag",
+    "kind": "illustration",
+    "source": "illustrations/blog-price-tag.svg",
+    "origin": "vector",
+    "credit": null,
+    "alt": {
+      "en": "A chat reply with a price tag attached to an empty space in it",
+      "pl": "Odpowiedź na czacie z metką ceny przyczepioną w pustym miejscu"
+    }
+  },
+  {
+    "id": "blog-long-receipt",
+    "kind": "illustration",
+    "source": "illustrations/blog-long-receipt.svg",
+    "origin": "vector",
+    "credit": null,
+    "alt": {
+      "en": "A conversation beside the receipt that grows with it",
+      "pl": "Rozmowa, a obok rachunek, który rośnie razem z nią"
+    }
+  },
+  {
+    "id": "blog-second-socket",
+    "kind": "illustration",
+    "source": "illustrations/blog-second-socket.svg",
+    "origin": "vector",
+    "credit": null,
+    "alt": {
+      "en": "A dead socket and a screen that runs on the second one",
+      "pl": "Gniazdko bez prądu i ekran podłączony do drugiego"
+    }
+  },
+  {
+    "id": "blog-same-row",
+    "kind": "illustration",
+    "source": "illustrations/blog-same-row.svg",
+    "origin": "vector",
+    "credit": null,
+    "alt": {
+      "en": "Two pens reaching for the same row of a table",
+      "pl": "Dwa pióra sięgające do tego samego wiersza tabeli"
+    }
+  },
+  {
+    "id": "blog-one-stamp",
+    "kind": "illustration",
+    "source": "illustrations/blog-one-stamp.svg",
+    "origin": "vector",
+    "credit": null,
+    "alt": {
+      "en": "The same letter arrives twice, and the document gets one stamp",
+      "pl": "Ten sam list przychodzi dwa razy, a dokument dostaje jedną pieczątkę"
+    }
   }
 ]

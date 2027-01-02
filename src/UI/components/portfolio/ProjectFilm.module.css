@@ -8,10 +8,11 @@
 .frame:not([data-active]) .stage img { filter: blur(4px); transform: scale(1.04); }
 
 /* DECISION: A flat dark cover keeps the button and the title readable over a light screenshot. */
-.cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; background: rgb(32 37 34 / 72%); color: #fff; text-align: center; text-decoration: none; transition: background-color 150ms, opacity 300ms ease-out, visibility 0s; }
+.cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; padding: 24px; border: 0; background: rgb(32 37 34 / 72%); color: #fff; font: inherit; text-align: center; cursor: pointer; transition: background-color 150ms, opacity 300ms ease-out, visibility 0s; }
 .cover:hover { background: rgb(32 37 34 / 64%); color: #fff; }
 .cover:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 .frame[data-active] .cover { opacity: 0; visibility: hidden; transition: opacity 300ms ease-out, visibility 0s 300ms; }
+.file { position: absolute; inset: 0; z-index: 4; }
 .play { display: grid; place-items: center; width: 100px; height: 60px; background: #fff; transition: transform 150ms; }
 .play::before { content: ''; margin-left: 5px; border-block: 11px solid transparent; border-left: 18px solid var(--site-ink); }
 .cover:is(:hover, :focus-visible) .play { transform: scale(1.08); }

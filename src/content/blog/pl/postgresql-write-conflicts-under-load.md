@@ -1,16 +1,14 @@
 > **W skrócie:** poziom izolacji Serializable pilnuje w PostgreSQL całych stron indeksu, więc pod obciążeniem przerywał zapisy, które nie miały ze sobą nic wspólnego. Pomogło przejście na Read Committed i blokada dwóch wierszy. Drugim ograniczeniem okazała się liczba połączeń z bazą, a nie procesor.
 
-[[figure:numbers]]
-
 W [Nailfolio](/portfolio/service-business-platform/), mojej aplikacji dla stylistek paznokci, klientki piszą do stylistek wiadomości. W teście obciążenia 300 symulowanych osób otworzyło aplikację w ciągu dwóch sekund i 24% wysyłanych przez nie wiadomości skończyło się błędem, bo baza zgłosiła konflikt zapisu.
 
 ## Jak zmierzyć opóźnienie bazy na produkcji
 
-Baza na tym samym komputerze odpowiada w ułamku milisekundy. Przy takim teście prawie nic nie czeka w kolejce i wszystko wygląda dobrze. Na produkcji serwer aplikacji i baza stoją w różnych centrach danych, więc każde zapytanie ma do pokonania drogę w obie strony.
+Baza na tym samym komputerze odpowiada w ułamku milisekundy, więc w takim teście wszystko wygląda dobrze. Na produkcji serwer aplikacji i baza stoją w różnych centrach danych, więc każde zapytanie ma do pokonania drogę w obie strony.
 
 Tę drogę da się zmierzyć z zewnątrz, zwykłymi żądaniami HTTP. Wysłałem ich 45, jedno po drugim, i porównałem ten sam odczyt po zalogowaniu i bez logowania. Mediana różnicy wyniosła 69,9 ms, a odczyt po zalogowaniu wykonuje o sześć zapytań do bazy więcej. Jedno zapytanie kosztuje więc około 12 ms, mniej więcej po 6 ms w każdą stronę.
 
-W teście między aplikacją a bazą stanął serwer proxy, który dodaje takie samo opóźnienie. To [jeden krótki skrypt](https://github.com/MichalSalek/SaaS-FRAMEWORK-public/blob/9b90e27560cc632db946ac5f047378594adc72f3/tests/load/latency-proxy.mjs).
+W teście między aplikacją a bazą stanął serwer proxy, który dodaje takie samo opóźnienie. To [krótki skrypt](https://github.com/MichalSalek/SaaS-FRAMEWORK-public/blob/9b90e27560cc632db946ac5f047378594adc72f3/tests/load/latency-proxy.mjs).
 
 [[figure:test-path]]
 

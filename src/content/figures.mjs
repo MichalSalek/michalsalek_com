@@ -22,11 +22,6 @@ export const monthlyCost = ({conversations, messages, calls, inputTokens, output
 export const money = (locale, value) => `${new Intl.NumberFormat(locale === 'pl' ? 'pl-PL' : 'en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always'}).format(value)} USD`;
 
 const types = {
-    // The numbers that sum up an article, right after its short answer.
-    numbers: {
-        html: (locale, figure) => `<ul class="fig-numbers">${figure.items.map(item => `<li><strong>${say(locale, item.value)}</strong> <span>${say(locale, item.label)}</span></li>`).join('')}</ul>`,
-        text: (locale, figure) => figure.items.map(item => `- ${pick(locale, item.value)} ${pick(locale, item.label)}`),
-    },
     // Variants of one process side by side: the steps of each, where it breaks and how it ends.
     sequences: {
         html: (locale, figure) => `<ul class="fig-groups">${figure.rows.map(row => `<li>${row.label ? `<p class="fig-heading">${say(locale, row.label)}</p>` : ''}<ol class="fig-steps">${row.steps.map(step => `<li${tone(step.tone)}>${say(locale, step.text)}</li>`).join('')}</ol>${row.result ? `<p class="fig-result"${tone(row.tone)}>${say(locale, row.result)}</p>` : ''}</li>`).join('')}</ul>`,
