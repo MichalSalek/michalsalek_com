@@ -46,6 +46,14 @@ Old releases are retained deliberately. Remove obsolete ones only after checking
 that neither `public_html` nor `previous` points to them. The original legacy
 export is preserved for recovery.
 
+## After a change to the form or the mail service
+
+The form posts to a separate service, [mailer_service](https://github.com/MichalSalek/mailer_service), which has its
+own deployment and rollback. After changing the form or that service, send exactly one message with `TEST` in the
+subject through the live form, with the owner's own mailbox as the sender. The result to report is the acceptance id
+from the receiving server's `Received` header, with a valid DKIM signature and `Reply-To`; a success message on the
+page is not enough.
+
 ## Rollback
 
 ```sh

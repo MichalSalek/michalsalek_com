@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 const { sendEmail } = await import(pathToFileURL(resolve(process.env.EMAIL_TEST_MODULE ?? 'src/layers/application/email.ts')));
-const payload = {subject: 'Project', text: 'Message', replyTo: 'test@example.com', signature: 'Test'};
+const payload = {subject: 'Project', text: 'Message', replyTo: 'test@example.com', signature: 'Test', locale: 'en'};
 
 test('contact rejects an absent service instead of pretending a message was sent', async () => {
     const previous = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;

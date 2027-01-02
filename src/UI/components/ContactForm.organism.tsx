@@ -54,7 +54,7 @@ export default function ContactFormOrganism({variant, context, placement}: {vari
             window.location.href = mailto;
             return;
         }
-        void deliverContact({subject, text: withContactSource(text, context.sourcePath), replyTo: email, signature: name}, eventContext);
+        void deliverContact({subject, text: withContactSource(text, context.sourcePath), replyTo: email, signature: name, locale}, eventContext);
     }
     return <form className={`contact-form contact-form-${variant}`} data-text-export="exclude" onSubmit={submit} aria-busy={status === 'sending'}>
         <div className="contact-fields">

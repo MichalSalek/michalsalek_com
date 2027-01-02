@@ -89,7 +89,7 @@ for (const locale of site.locales) {
             await send.click();
             await expect(form.getByRole('button', {name: messages.clearForm, exact: true})).toBeVisible();
             expect(requests).toBe(2);
-            expect(payloads).toEqual(Array(2).fill({subject: data.subject, text: `${data.message}\n\n${site.origin}${localePath(locale, path)}`, replyTo: data.email, signature: data.name}));
+            expect(payloads).toEqual(Array(2).fill({subject: data.subject, text: `${data.message}\n\n${site.origin}${localePath(locale, path)}`, replyTo: data.email, signature: data.name, locale}));
             const telemetry = await assertEventsArePrivate(page);
             expect(telemetry.map(row => row[1])).toEqual(['contact_start', 'contact_error', 'contact_email_open', 'generate_lead']);
             expect(telemetry[3][2]).toMatchObject({language: locale, form_variant: variant, page_path: localePath(locale, path), topic_id: 'custom'});
@@ -146,7 +146,7 @@ test('pending delivery survives navigation and a second submit cannot send or em
     expect(requests).toBe(1);
     release();
     await expect(page.getByRole('button', {name: en.ui.clearForm, exact: true})).toBeVisible();
-    expect(bodies).toEqual([{subject: data.subject, text: `${data.message}\n\n${site.origin}/software/backend/`, replyTo: data.email, signature: data.name}]);
+    expect(bodies).toEqual([{subject: data.subject, text: `${data.message}\n\n${site.origin}/software/backend/`, replyTo: data.email, signature: data.name, locale: 'en'}]);
     const telemetry = await assertEventsArePrivate(page);
     const leads = telemetry.filter(row => row[1] === 'generate_lead');
     expect(leads).toHaveLength(1);
@@ -208,7 +208,7 @@ test('contact query selects a known topic and uses only a valid source in the pa
     await page.locator('[name="name"]').fill(data.name);
     await page.locator('form.contact-form button[type="submit"]').click();
     await expect(page.getByRole('button', {name: en.ui.clearForm, exact: true})).toBeVisible();
-    expect(bodies).toEqual([{subject: contactTopics.backend.en, text: `${data.message}\n\n${site.origin}/pl/software/backend/`, replyTo: data.email, signature: data.name}]);
+    expect(bodies).toEqual([{subject: contactTopics.backend.en, text: `${data.message}\n\n${site.origin}/pl/software/backend/`, replyTo: data.email, signature: data.name, locale: 'en'}]);
     const telemetry = await assertEventsArePrivate(page);
     expect(telemetry.filter(row => row[1] === 'generate_lead')[0][2]).toMatchObject({page_path: '/contact/', source_path: '/pl/software/backend/', topic_id: 'backend', form_variant: 'full'});
     expect(await page.evaluate(() => (window.dataLayer ?? []).every(entry => Object.prototype.toString.call(entry) === '[object Arguments]'))).toBe(true);

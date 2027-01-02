@@ -29,10 +29,11 @@ rejected. Without a valid source the current page supplies it.
 
 The canonical source URL is appended when preparing an endpoint request or an
 email-client fallback. It is never inserted into the editable draft. The endpoint
-contract remains `subject`, `text`, `replyTo`, `signature`. An in-memory lock
+contract is `subject`, `text`, `replyTo`, `signature` and `locale`, the language of the
+automatic confirmation. An in-memory lock
 prevents duplicate requests, including during client-side navigation. A successful
-HTTP response means the endpoint accepted the enquiry. It does not prove inbox
-delivery. Timeout and HTTP errors keep the draft; the complete email-client
+HTTP response means the mail provider accepted the enquiry; a refusal is an HTTP
+error. Neither proves inbox delivery. Timeout and HTTP errors keep the draft; the complete email-client
 fallback remains available. The feedback button describes its action.
 The stored draft is removed as soon as the enquiry is accepted, so a reload does not
 offer it for sending again; the visible text stays until the visitor clears it. After

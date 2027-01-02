@@ -1,4 +1,4 @@
-export type SendEmailDTO = {subject: string; text: string; replyTo: string; signature: string};
+export type SendEmailDTO = {subject: string; text: string; replyTo: string; signature: string; locale: 'pl' | 'en'};
 
 export async function sendEmail(payload: SendEmailDTO): Promise<void> {
     const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
