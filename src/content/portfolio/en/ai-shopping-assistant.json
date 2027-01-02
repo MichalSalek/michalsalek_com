@@ -13,7 +13,7 @@
     },
     {
       "title": "Only what the shopper asks for goes into the cart",
-      "text": "The assistant can change the cart only when the shopper clearly asks for it. The application reads the product and the quantity from the shopper’s own words, not from the model’s reply. In 15 test conversations with the Muse Ember 1.1 model, the store’s own texts, such as a product description, contained hidden commands for the assistant. The assistant followed none of them.",
+      "text": "The assistant can change the cart only when the shopper clearly asks for it. The application reads the product and the quantity from the shopper’s own words, not from the model’s reply. In tests, the store’s own texts, such as a product description, contained hidden commands for the assistant. The assistant followed none of them.",
       "code": [
         "src/application/chat/cart/request.ts",
         "tests/unit/cart/request.test.ts",
@@ -23,7 +23,7 @@
     },
     {
       "title": "80 test conversations check the assistant’s answers",
-      "text": "The test set consists of 80 whole conversations in Polish and English, and the most important ones are repeated three times. In each one, code checks the products, prices, language, sources and cart contents. In the test on 2 January 2027 with the Muse Ember 1.1 model, 113 of 114 conversations, including repeats, ended correctly. In the other one, the shopper asked to compare mugs with a carafe, and the assistant added a travel mug to the comparison. The public demo runs on the GPT-OSS 120B model.",
+      "text": "These are whole conversations in Polish and English, from a question about a product to the contents of the cart. A program checks that the products, prices, language and sources are right. This is how I find mistakes that are easy to miss. In one conversation, the shopper asked to compare mugs with a carafe, and the assistant added a travel mug to the comparison.",
       "code": [
         "evals/agent/conversations.ts",
         "evals/results/agent-meta-low.json"

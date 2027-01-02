@@ -18,7 +18,7 @@
     },
     {
       "title": "Wersja w Go jest szybsza, ale kupujący raczej tego nie odczują",
-      "text": "W pomiarach z 2 stycznia 2027 roku, wykonanych na jednym komputerze, usługa magazynu na jednym procesorze obsłużyła 438 zamówień na sekundę w TypeScripcie i 1561 w Go. Cały sklep z usługą magazynu w TypeScripcie przyjął i potwierdził wszystkie zamówienia, gdy było ich 150 na sekundę, a po uruchomieniu dodatkowych kopii usług także przy 300 na sekundę. Gdy ruch jest zbyt duży, sklep od razu prosi część kupujących, żeby spróbowali ponownie, a zamówienia już przyjęte realizuje do końca. Dopóki obie wersje nadążają, kupujący raczej nie zauważą różnicy.",
+      "text": "W pomiarach usługa magazynu napisana w Go obsłużyła 1561 zamówień na sekundę, a ta sama usługa w TypeScripcie 438. Cały sklep w wersji z TypeScriptem potwierdził wszystkie zamówienia, gdy było ich 150 na sekundę, a po uruchomieniu dodatkowych kopii usług także przy 300. Gdy ruch jest zbyt duży, sklep od razu prosi część kupujących, żeby spróbowali ponownie, a zamówienia już przyjęte realizuje do końca. Dopóki obie wersje nadążają, kupujący raczej nie zauważą różnicy.",
       "code": [
         "results/2027-01-02-0118.json",
         "results/2027-01-02-0538-shop.json",

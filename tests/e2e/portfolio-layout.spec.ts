@@ -78,7 +78,7 @@ for (const locale of site.locales) {
         }
     });
 
-    for (const [width, shape] of [[1440, 'wide'], [390, 'narrow']] as const) test(`${locale}: a ${shape} film loads only on request and respects reduced motion`, async ({page}) => {
+    for (const [width, shape] of [[1440, 'wide'], [390, 'narrow']] as const) test(`${locale}: a ${shape} film loads only on request and keeps its place`, async ({page}) => {
         const project = portfolioProjects.find(item => item.film)!;
         const requests: string[] = [];
         page.on('request', request => { if (request.url().endsWith('.mp4')) requests.push(new URL(request.url()).pathname); });
@@ -89,17 +89,30 @@ for (const locale of site.locales) {
             expect(requests).toEqual([]);
             const figure = page.locator('main article[data-project] figure[data-asset]');
             const height = (await figure.boundingBox())!.height;
-            await figure.locator('figcaption a').click();
+            // The light on the edge is the only movement before the click.
+            await expect.poll(() => figure.evaluate(element => element.getAnimations({subtree: true}).length)).toBe(reducedMotion === 'reduce' ? 0 : 1);
+            await figure.locator('a').click();
             const video = figure.locator('video');
             await expect(video).toBeFocused();
             await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.readyState)).toBeGreaterThan(0);
             expect(new Set(requests)).toEqual(new Set([filmPath(project.film!, locale, shape)]));
-            expect(Math.round(await video.evaluate((element: HTMLVideoElement) => element.duration))).toBe(project.film!.seconds);
-            if (reducedMotion === 'reduce') expect(await video.evaluate((element: HTMLVideoElement) => element.paused && element.currentTime === 0)).toBe(true);
-            else await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0.2);
+            await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0.2);
             expect(Math.abs((await figure.boundingBox())!.height - height)).toBeLessThan(2);
             requests.length = 0;
         }
+    });
+
+    test(`${locale}: a film that fails to load can be tried again`, async ({page}) => {
+        const project = portfolioProjects.find(item => item.film)!;
+        await page.route('**/*.mp4', route => route.abort());
+        await open(page, localePath(locale, portfolioPath(project)), 1440, 844);
+        await page.waitForLoadState('networkidle');
+        const figure = page.locator('main article[data-project] figure[data-asset]');
+        await figure.locator('a').click();
+        await expect(figure.getByRole('alert')).toBeVisible();
+        await page.unroute('**/*.mp4');
+        await figure.getByRole('button').click();
+        await expect.poll(() => figure.locator('video').evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0.2);
     });
 
     test(`${locale}: project pages fit at 320px and keep comfortable targets`, async ({page}) => {

@@ -18,7 +18,7 @@
     },
     {
       "title": "The Go version is faster, but buyers are unlikely to notice",
-      "text": "In measurements made on one computer on 2 January 2027, the inventory service on one CPU handled 438 orders a second in TypeScript and 1,561 in Go. The whole shop, with the TypeScript inventory service, accepted and confirmed every order at 150 a second, and also at 300 with extra copies of the services running. When there is too much traffic, the shop asks some buyers straight away to try again and completes the orders it has accepted. As long as both versions keep up, buyers are unlikely to notice a difference.",
+      "text": "In measurements, the inventory service written in Go handled 1,561 orders a second, and the same service in TypeScript 438. The whole shop, in its TypeScript version, confirmed every order at 150 a second, and also at 300 with extra copies of the services running. When there is too much traffic, the shop asks some buyers straight away to try again and completes the orders it has accepted. As long as both versions keep up, buyers are unlikely to notice a difference.",
       "code": [
         "results/2027-01-02-0118.json",
         "results/2027-01-02-0538-shop.json",

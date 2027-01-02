@@ -2,13 +2,15 @@ import type { Locale, PagePath } from './site.mjs';
 export type PortfolioPath = `/portfolio/${string}/`;
 export type ProjectKind = 'client' | 'own';
 export type ProjectLink = {kind: 'app' | 'demo' | 'code'; href: string};
+/** The localized values are titles shown on the cover. */
+export type ProjectFilm = {name: string} & Record<Locale, string>;
 export type ProjectSummary = {short: string; title: string; product: string; scope: string; description: string};
 export type PortfolioProject = {
     id: string; slug: string; kind: ProjectKind; featured: boolean; contactTopic: string; cover: string;
     publishedAt: string; updatedAt: string; services: PagePath[]; technologies: string[];
     links: ProjectLink[]; repository?: {url: string; commit: string};
     /** Silent films in public/films named `<name>-<locale>-<wide|narrow>.mp4`; a changed film gets a new name. */
-    film?: {name: string; seconds: number};
+    film?: ProjectFilm;
 } & Record<Locale, ProjectSummary>;
 /** Localized project details stored in portfolio/<locale>/<id>.json; `code` lists repository paths. */
 export type PortfolioContent = {
@@ -23,7 +25,7 @@ export const portfolioIndex: Record<Locale, {title: string; description: string}
 export const portfolioMessages: Record<Locale, {
     title: string; featured: string; more: string; openSource: string; kinds: Record<ProjectKind, string>;
     links: Record<ProjectLink['kind'] | 'details', string>; availability: string; scope: string; technologies: string; recruitment: string; recruiters: string; services: {question: string; link: string};
-    problem: string; decisions: string; status: string; sources: string; next: string; all: string; selected: string; selectedIntro: string; related: string; film: string; filmSeconds: string; filmNote: string;
+    problem: string; decisions: string; status: string; sources: string; next: string; all: string; selected: string; selectedIntro: string; related: string; film: string; filmError: string; filmRetry: string;
 }>;
 export function portfolioPath(project: Pick<PortfolioProject, 'slug'>): PortfolioPath;
 export function filmPath(film: {name: string}, locale: Locale, shape: 'wide' | 'narrow'): string;

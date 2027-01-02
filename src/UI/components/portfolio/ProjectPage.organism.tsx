@@ -8,8 +8,11 @@ import {contactHref} from '@/src/layers/application/contact-context';
 import {AppLinkAtom} from '../AppLink.atom';
 import {ArticleFigureAtom} from '../blog/ArticleFigure.atom';
 import {ContactSection} from '../ContactSection.organism';
+import {ProjectFilm} from './ProjectFilm.molecule';
 import {ProjectArtwork, ProjectLinks, Technologies} from './ProjectParts.molecule';
 import styles from './portfolio.module.css';
+
+const coverSizes = '(max-width: 899px) calc(100vw - 48px), (max-width: 1199px) 62vw, 752px';
 
 /** One project: product and responsibility first, then the problem, technical decisions and current state. */
 export function ProjectPage({project, title}: {project: ProjectPageContent; title: string}) {
@@ -27,7 +30,7 @@ export function ProjectPage({project, title}: {project: ProjectPageContent; titl
                 {project.links.length > 0 && <div className={styles.links}><ProjectLinks links={project.links} title={title}/></div>}
             </header>
             <div className={styles.body}>
-                <ProjectArtwork asset={project.artwork} sizes="(max-width: 899px) calc(100vw - 48px), (max-width: 1199px) 62vw, 752px" priority cover film={project.film}/>
+                {project.film ? <ProjectFilm asset={project.artwork} film={project.film} sizes={coverSizes}/> : <ProjectArtwork asset={project.artwork} sizes={coverSizes} priority cover/>}
                 <Technologies names={project.technologies} label/>
                 <section aria-labelledby="context">
                     <h2 id="context">{labels.problem}</h2>

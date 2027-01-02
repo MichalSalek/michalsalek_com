@@ -24,7 +24,7 @@ is part of the static export; there is no CMS, database or runtime service.
 | `links` | public destinations: `app`, `demo` or `code` |
 | `repository` | public repository and the full commit SHA that source links point to |
 | `cover` | asset ID in `assets/library/catalog.json` |
-| `film` | optional silent film that replaces the screenshot on request: `public/films/<name>-<locale>-<wide\|narrow>.mp4` with captions in the picture, 16:10 and 4:3; a changed film gets a new name |
+| `film` | optional silent film with a localized title, shown in the Nailfolio player over the blurred screenshot and downloaded only after a click: `public/films/<name>-<locale>-<wide\|narrow>.mp4` with captions and labels in the page language inside the picture, 16:10 and 4:3; a changed film gets a new name |
 | `services`, `contactTopic` | related service pages and the prefilled contact subject |
 | `product`, `scope` | one sentence about the product and one about his part, used on cards |
 
@@ -55,6 +55,8 @@ Components read these fields. They contain no conditions on a project ID.
   data stay out of the text, metadata, file names, alternative text and commits.
 - Say what he did and what others did. Describe current capabilities in the present
   tense and planned ones as plans.
+- Model names, measurement dates, repeat counts, machine details and film lengths stay out of the page; the linked result files hold them. Do not
+  give a score that is true only with such a footnote.
 - Name the test in the sentence that gives its result. Do not add a sentence about what the
   result is not, or any other excuse nobody asked for: it plants a doubt the reader did not have.
 - Screenshots use sample data only: no client logos, real people or addresses, no

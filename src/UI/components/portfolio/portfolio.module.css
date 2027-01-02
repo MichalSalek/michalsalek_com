@@ -17,11 +17,6 @@
 .screenshot, .illustration { min-width: 0; margin: 0; border: 1px solid var(--site-border); background: var(--site-tint); }
 .screenshot img, .illustration img { display: block; width: 100%; height: auto; }
 .screenshot img { aspect-ratio: 16 / 10; object-fit: cover; }
-.screenshot video { display: block; width: 100%; aspect-ratio: 16 / 10; background: var(--site-tint); }
-.film { display: flex; align-items: center; min-height: 48px; padding: 0 var(--space-2); border-top: 1px solid var(--site-border); font-size: .875rem; line-height: 1.4; }
-.film a { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 12px; min-height: 44px; font-weight: 600; }
-.film a::before { content: ''; border-block: 6px solid transparent; border-left: 10px solid currentColor; }
-.film a span { color: var(--site-muted); font-weight: 400; }
 .illustration img { aspect-ratio: 16 / 10; object-fit: contain; }
 
 .list { display: grid; }
@@ -83,7 +78,7 @@
   .body > section { margin-top: var(--space-3); }
 }
 @media (max-width: 699px) {
-  .screenshot img, .screenshot video, .illustration img { aspect-ratio: 4 / 3; }
+  .screenshot img, .illustration img { aspect-ratio: 4 / 3; }
   .code { margin-top: var(--space-1); }
   .page > section { margin-top: var(--space-5); }
   .page > section:not(:global(.contact-section)) > h2 { margin-bottom: var(--space-2); }

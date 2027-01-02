@@ -13,7 +13,7 @@
     },
     {
       "title": "Do koszyka trafia tylko to, o co prosi klient",
-      "text": "Asystent może zmienić koszyk dopiero wtedy, gdy klient wyraźnie o to poprosi. Produkt i liczbę sztuk aplikacja odczytuje ze słów klienta, a nie z odpowiedzi modelu. W 15 testowych rozmowach na modelu Muse Ember 1.1 teksty sklepu, na przykład opis produktu, zawierały ukryte polecenia dla asystenta. Asystent nie wykonał żadnego z nich.",
+      "text": "Asystent może zmienić koszyk dopiero wtedy, gdy klient wyraźnie o to poprosi. Produkt i liczbę sztuk aplikacja odczytuje ze słów klienta, a nie z odpowiedzi modelu. W testach teksty sklepu, na przykład opis produktu, zawierały ukryte polecenia dla asystenta. Nie wykonał żadnego z nich.",
       "code": [
         "src/application/chat/cart/request.ts",
         "tests/unit/cart/request.test.ts",
@@ -23,7 +23,7 @@
     },
     {
       "title": "Odpowiedzi asystenta sprawdza 80 testowych rozmów",
-      "text": "Zestaw testowy to 80 całych rozmów po polsku i angielsku, a najważniejsze z nich są powtarzane trzy razy. Kod sprawdza w nich produkty, ceny, język, źródła i zawartość koszyka. W pomiarze z 2 stycznia 2027 roku na modelu Muse Ember 1.1 poprawnie zakończyło się 113 ze 114 rozmów, licząc z powtórzeniami. W jednej klient prosił o porównanie kubków z karafką, a asystent dołożył do niego kubek podróżny. Publiczne demo działa na modelu GPT-OSS 120B.",
+      "text": "To całe rozmowy po polsku i angielsku, od pytania o produkt po zawartość koszyka. Program sprawdza w nich, czy zgadzają się produkty, ceny, język i źródła. Tak znajduję błędy, których nie widać na pierwszy rzut oka. W jednej z rozmów klient prosił o porównanie kubków z karafką, a asystent dołożył do niego kubek podróżny.",
       "code": [
         "evals/agent/conversations.ts",
         "evals/results/agent-meta-low.json"

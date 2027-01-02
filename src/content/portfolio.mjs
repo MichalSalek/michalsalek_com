@@ -96,7 +96,7 @@ export const portfolioProjects = [
         technologies: ['TypeScript', 'Go', 'NestJS', 'Kafka', 'PostgreSQL', 'Prisma', 'Redis', 'Docker', 'Kubernetes'],
         links: [{kind: 'code', href: 'https://github.com/MichalSalek/one-service-many-languages'}],
         repository: {url: 'https://github.com/MichalSalek/one-service-many-languages', commit: '44cb7ad82bf436aea0aa9398a8c0e237725c5a95'},
-        film: {name: 'order-refund', seconds: 18},
+        film: {name: 'order-refund-v2', pl: 'Jak sklep zwraca spóźnioną płatność', en: 'How the shop refunds a late payment'},
         pl: {
             short: 'System zamówień',
             title: 'System obsługi zamówień w sklepie internetowym',
@@ -231,7 +231,7 @@ export const portfolioMessages = {
         next: 'Następny projekt', all: 'Wszystkie projekty', selected: 'Wybrane realizacje',
         selectedIntro: 'Trzy aplikacje, które zbudowałem i wdrożyłem. W każdym opisie podaję zakres swojej pracy i najtrudniejsze decyzje techniczne.',
         related: 'Usługi związane z projektem',
-        film: 'Obejrzyj krótki film', filmSeconds: 's, bez dźwięku', filmNote: 'Czas po prawej liczy się od złożenia zamówienia.',
+        film: 'Odtwórz film', filmError: 'Nie udało się odtworzyć filmu.', filmRetry: 'Spróbuj ponownie',
     },
     en: {
         title: 'Portfolio', featured: 'Selected projects', more: 'Other projects', openSource: 'Open source',
@@ -242,7 +242,7 @@ export const portfolioMessages = {
         next: 'Next project', all: 'All projects', selected: 'Selected projects',
         selectedIntro: 'Three applications I built and shipped. Each description covers my role and the hardest technical decisions.',
         related: 'Services related to this project',
-        film: 'Watch a short film', filmSeconds: 's, no sound', filmNote: 'The time on the right counts from the moment the order is placed.',
+        film: 'Play the film', filmError: 'The film could not be played.', filmRetry: 'Try again',
     },
 };
 
