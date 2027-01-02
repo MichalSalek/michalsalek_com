@@ -1,3 +1,5 @@
+A company that has an AI assistant on its website, a chatbot that answers customers’ questions, pays every time someone uses it. The answers come from a language model, a program that writes text, run by an outside provider such as OpenAI, Google or Anthropic. Anyone planning to add such an assistant to their website can find out here what monthly bills to expect.
+
 > **In short:** at 1,000 conversations a month, the model alone costs from a few dollars to a few hundred, depending on which one you choose. Long conversations and several model requests per customer message raise the bill fastest. Below you will find the formula and a calculator for your own numbers.
 
 Before commissioning an AI assistant, people usually ask about two amounts: what it costs to build and what it costs to run. The first depends on the scope and needs its own estimate. The second, as far as the AI model is concerned, you can work out yourself in a few minutes.

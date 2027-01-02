@@ -1,5 +1,9 @@
 {
-  "responsibility": "Architektura, panel sprzedawcy, serwer, rozszerzenie motywu sklepu, połączenie z koszykiem, wdrożenia i utrzymanie.",
+  "introduction": [
+    "Przy zakupie butów w internecie trudno ocenić, jak będą wyglądały na nodze. Ta aplikacja dodaje wirtualną przymierzalnię do sklepów na Shopify, czyli na platformie, na której firma może prowadzić sklep internetowy i nie musi budować go od zera.",
+    "Sprzedawca instaluje aplikację w swoim sklepie i wybiera z katalogu buty, które mają być dostępne do przymierzania. Aplikacja przygotowuje je w tle i informuje, które są już gotowe. Potem na stronie produktu pojawia się przymierzalnia, z której kupujący może od razu dodać buty do koszyka."
+  ],
+  "responsibility": "Zaprojektowałem architekturę aplikacji i zbudowałem panel sprzedawcy, serwer, rozszerzenie motywu sklepu oraz połączenie z koszykiem. Odpowiadałem też za wdrożenia i utrzymanie.",
   "problem": "Przygotowanie buta do przymierzania trwa na tyle długo, że odbywa się w tle, i może się nie udać. Do tego plan sprzedawcy ma limit produktów. Sprzedawca musi widzieć, co jest gotowe, co czeka i co wymaga jego decyzji.",
   "decisions": [
     {

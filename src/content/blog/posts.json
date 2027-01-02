@@ -2,7 +2,7 @@
   {
     "slug": "how-to-commission-an-application",
     "publishedAt": "2026-12-24",
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2027-01-02",
     "featured": false,
     "contactTopic": "application",
     "projects": [],
@@ -48,7 +48,7 @@
   {
     "slug": "ai-shopping-assistant-without-invented-prices",
     "publishedAt": "2026-12-23",
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2027-01-02",
     "featured": true,
     "contactTopic": "ai-assistant",
     "projects": [
@@ -72,7 +72,7 @@
   {
     "slug": "how-much-an-ai-assistant-costs-to-run",
     "publishedAt": "2026-12-23",
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2027-01-02",
     "featured": true,
     "contactTopic": "ai",
     "projects": [
@@ -96,7 +96,7 @@
   {
     "slug": "when-an-ai-provider-stops-answering",
     "publishedAt": "2026-12-23",
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2027-01-02",
     "featured": false,
     "contactTopic": "ai",
     "projects": [
@@ -146,7 +146,7 @@
   {
     "slug": "stripe-webhook-delivered-twice",
     "publishedAt": "2026-12-23",
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2027-01-02",
     "featured": false,
     "contactTopic": "integrations",
     "projects": [

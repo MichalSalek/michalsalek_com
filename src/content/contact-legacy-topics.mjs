@@ -1,5 +1,7 @@
 // Compatibility labels from previously published contact links.
 export const legacyContactTopics = {
+    "rozmowa rekrutacyjna": "recruitment",
+    "recruitment enquiry": "recruitment",
     "ai, automation and custom software for your business": "software",
     "software architecture": "architecture",
     "backend and application logic": "backend",

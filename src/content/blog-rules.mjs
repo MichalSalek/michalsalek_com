@@ -55,9 +55,10 @@ export function textProblems(sources, figures, preview) {
         try { rendered[locale] = renderArticle(locale, sources[locale], figures); } catch (error) { problems.push(`${locale}: ${error.message}`); continue; }
         if (rendered[locale].headings.length < 3) problems.push(`${locale}: at least three sections`);
         if (dashes.test(withoutCode(sources[locale]))) problems.push(`${locale}: dash or middle dot`);
-        if (!sources[locale].startsWith('> ')) problems.push(`${locale}: the short answer at the start is missing`);
+        if (!/^[^>#[|`\n][^\n]*\n\n> /.test(sources[locale])) problems.push(`${locale}: start with a paragraph for a newcomer and then the short answer`);
         if (figuresOf(sources[locale]).length + tablesOf(sources[locale]).length < 8) problems.push(`${locale}: at least eight figures and tables together`);
-        for (const text of sources[locale].split(visualBlock)) {
+        // The opening paragraph stands right under the article's picture, so the count starts after it.
+        for (const text of sources[locale].replace(/^[^\n]*\n\n(?=> )/, '').split(visualBlock)) {
             const words = text.split(/\s+/).filter(Boolean);
             if (words.length > longestStretch[locale]) problems.push(`${locale}: ${words.length} words without a figure, a table or code, from “${words.slice(0, 6).join(' ')}”`);
         }

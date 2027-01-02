@@ -360,6 +360,17 @@
     }
   },
   {
+    "id": "portfolio-studio",
+    "kind": "illustration",
+    "source": "portfolio/ac-studio.svg",
+    "origin": "vector",
+    "credit": null,
+    "alt": {
+      "en": "Drawing: three photos of a shoe and the 3D model made from them",
+      "pl": "Rysunek: trzy zdjęcia buta i model 3D, który z nich powstał"
+    }
+  },
+  {
     "id": "portfolio-website",
     "kind": "illustration",
     "source": "portfolio/ac-website.svg",

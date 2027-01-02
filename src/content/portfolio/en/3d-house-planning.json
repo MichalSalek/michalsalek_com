@@ -1,5 +1,9 @@
 {
-  "responsibility": "The whole project: concept, geometry generator, building rules, 3D viewer and export.",
+  "introduction": [
+    "Before an architect draws up a design, the future owner has many decisions to make: where the house should stand, how big the rooms should be and from which side sunlight should enter. I therefore built a program for my own use that shows the whole house in three dimensions, standing on a model of the plot.",
+    "You can turn the model around, go inside and cut it open anywhere to see how the floors are laid out. Choose a day and an hour, and you see where the sun falls and where there is shade. The program also checks basic building requirements, such as the distance between the house and the plot boundary."
+  ],
+  "responsibility": "I did the whole project myself: I developed the concept and built the geometry generator, the building-rule checks, the 3D viewer and the export.",
   "problem": "A paper floor plan does not show how a house will sit on sloping ground or where the light will come in. The tool helps compare options and prepare specific questions for an architect. It does not replace the architect’s design.",
   "decisions": [
     {

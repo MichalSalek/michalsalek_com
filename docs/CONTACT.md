@@ -23,7 +23,7 @@ prevent editing; a memory copy preserves navigation within the running tab.
 The dedicated contact page accepts `topic` and `from`. A recognized topic takes
 precedence over the legacy `about` parameter; saved manual text takes precedence
 over both. The profile links on the homepage and portfolio use the
-`recruitment` topic. Legacy public labels remain recognized. `from` must exactly match a
+`recruitment` topic, labelled as B2B work, never as a job interview. Legacy public labels remain recognized. `from` must exactly match a
 known localized path. External URLs, query strings, hashes and unknown paths are
 rejected. Without a valid source the current page supplies it.
 

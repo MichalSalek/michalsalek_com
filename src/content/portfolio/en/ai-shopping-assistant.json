@@ -1,5 +1,9 @@
 {
-  "responsibility": "Search, the cart, tests, deployment and the AI agent that calls store functions. The visual starting point and some photos come from the public repository dilums/kimi-k3-ecommerce-storefront.",
+  "introduction": [
+    "In a typical online store, shoppers browse categories, set filters and compare products themselves. Here they can simply write what they need, for example “furnish a balcony for two people, up to €250”. The assistant then picks products from the store’s range and says what they cost together.",
+    "The assistant can also answer a question about something the shopper already has at home, such as how to wash a wool throw. The assistant looks for the answer in the store’s guides and shows which one it used. The store is called Aurelle, and its home products are made up. Anyone can try it, and shopping ends at the cart."
+  ],
+  "responsibility": "I built the search, the cart and the AI agent that calls the store’s functions. I also prepared the tests and deployed the store. I based the initial design on the public repository dilums/kimi-k3-ecommerce-storefront, which is also the source of some of the photos.",
   "problem": "A language model is good at understanding what a shopper wants, but it can make up a price or add something to the cart that nobody asked for. In this store the model works out what the shopper needs and writes the reply. Application code checks the prices, the sources and every change to the cart.",
   "decisions": [
     {

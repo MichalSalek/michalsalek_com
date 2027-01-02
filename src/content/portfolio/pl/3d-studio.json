@@ -1,0 +1,28 @@
+{
+  "introduction": [
+    "W wirtualnej przymierzalni klient sklepu kieruje aparat telefonu na swoje stopy i jeszcze przed zakupem widzi na ekranie, jak wyglądałyby na nich wybrane buty.",
+    "Żeby było to możliwe, sklep potrzebuje trójwymiarowego modelu każdego produktu, czyli jego cyfrowej kopii, którą można obracać i oglądać z każdej strony. Zwykle przygotowuje ją grafik w specjalistycznym programie, osobno dla każdego produktu. W 3D Studio pracownik marki dodaje zdjęcia, a model tworzy na ich podstawie sztuczna inteligencja. Pracownik ogląda go potem w przeglądarce, w razie potrzeby poprawia i decyduje, czy nadaje się do przymierzalni. Nie musi przy tym znać żadnego programu do grafiki 3D."
+  ],
+  "steps": [
+    "Pracownik marki dodaje od jednego do czterech zdjęć buta albo torby i zleca przygotowanie modelu. Może zlecić wiele produktów naraz.",
+    "Gdy model jest gotowy, pracownik porównuje go ze zdjęciami i decyduje, czy nadaje się do przymierzalni.",
+    "Jeśli but w modelu jest za duży albo źle układa się na stopie, pracownik może to sam poprawić w edytorze, który działa w przeglądarce.",
+    "Przy trudniejszych błędach pracownik wysyła z aplikacji prośbę o poprawkę. Model poprawia wtedy ręcznie grafik 3D z firmy, która prowadzi przymierzalnię, a pracownik marki dostaje e-mail, gdy poprawiony model jest gotowy."
+  ],
+  "responsibility": "Zaprojektowałem i zbudowałem aplikację, z której korzystają marki: jej ekrany, część serwerową, bazę danych, edytor modeli i system próśb o poprawki. Wdrażałem też jej kolejne wersje. Usługę, która zamienia zdjęcia w model 3D, tworzył inny programista, a ja połączyłem ją z aplikacją.",
+  "decisions": [
+    {
+      "title": "Użytkownik nie musi czekać przy komputerze na gotowy model",
+      "text": "Model nie powstaje od razu, więc użytkownik może w tym czasie zamknąć przeglądarkę. Dlatego aplikacja zapisuje każde zlecenie w bazie danych razem z informacją, na jakim jest etapie. Po powrocie użytkownik widzi, które modele czekają na ocenę, a które się nie udały, i może ponowić nieudane zlecenie bez dodawania zdjęć od nowa. Przygotowanie każdego modelu wiąże się z kosztem, więc przypadkowe podwójne kliknięcie przycisku nie zleca tego samego modelu drugi raz."
+    },
+    {
+      "title": "But na ekranie musi wyglądać tak, jakby był założony na stopę",
+      "text": "Gdy ktoś przymierza but, noga powinna zasłaniać jego tylną część, tak jak w rzeczywistości. Model musi więc zawierać informację, gdzie w bucie znajdują się stopa i noga. Pracownik ustawia w edytorze ich przybliżony kształt, a przymierzalnia na tej podstawie zasłania odpowiednią część buta. Pracownik może też zmienić wymiary buta, przesunąć go i obrócić. Efekt widać na podglądach jeszcze przed zapisaniem. Jeśli podczas edycji ktoś inny z zespołu zapisze nowszą wersję tego samego modelu, edytor o tym informuje i jej nie nadpisuje."
+    },
+    {
+      "title": "Prośby o poprawki przychodzą z dwóch aplikacji",
+      "text": "O poprawienie modelu można poprosić w 3D Studio oraz w osobnej aplikacji, która dodaje przymierzalnię do sklepów działających na Shopify, popularnej platformie do prowadzenia sklepów internetowych. Zbudowałem jeden system, który zbiera prośby z obu miejsc na wspólnej liście, dzięki czemu grafik nie musi sprawdzać dwóch osobnych miejsc. Gdy oznaczy poprawkę jako gotową, aplikacja sama wysyła e-mail do osoby, która o nią prosiła. Jeśli poczta akurat nie działa, wiadomość czeka i zostaje wysłana później."
+    }
+  ],
+  "status": "3D Studio zostało wdrożone i udostępnione markom. Gdy kończyłem pracę w listopadzie 2026 roku, najnowsza wersja edytora modeli była jeszcze w próbnym użyciu. Projekt jest objęty umową o poufności (NDA), dlatego nie podaję nazwy klienta, nie udostępniam kodu, a zamiast zrzutu ekranu pokazuję ilustrację."
+}

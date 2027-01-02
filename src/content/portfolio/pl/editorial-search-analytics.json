@@ -1,5 +1,9 @@
 {
-  "responsibility": "Przejęcie niedokończonego frontendu, migracja do TypeScriptu, nowe widoki i przygotowanie do wdrożenia. Backend w Ruby on Rails prowadził osobny zespół.",
+  "introduction": [
+    "Wielu czytelników trafia na artykuły przez wyszukiwarkę, dlatego dla redakcji ważne jest, czy tekst pojawia się w Google wysoko, czy dopiero na dalszych stronach wyników. To narzędzie zapisuje pozycje artykułów z kolejnych pomiarów i pokazuje je redaktorom w przeglądarce.",
+    "Redaktor otwiera swój artykuł i widzi, jak zmieniała się jego pozycja z upływem czasu. Może dzięki temu zauważyć, że tekst spada w wynikach, i zdecydować, czy go poprawić. Wyniki z telefonu i z komputera są rozdzielone, ponieważ ten sam artykuł może na nich zajmować inne miejsce."
+  ],
+  "responsibility": "Przejąłem niedokończony frontend, przeniosłem go do TypeScriptu, zbudowałem nowe widoki i przygotowałem go do wdrożenia. Backend w Ruby on Rails prowadził osobny zespół.",
   "problem": "Redakcja chciała zastąpić płatną usługę własnym narzędziem dopasowanym do pracy redaktorów. Pojedynczy odczyt pozycji niewiele mówi, więc potrzebna była historia przypisana do artykułu i konta redaktora.",
   "decisions": [
     {

@@ -16,7 +16,8 @@ export type ArticleMedia = {section: number; after: number; variant: 'wide' | 'i
 export type Section = {title: string; subtitle: string; paragraphs: string[]; facts?: {term: string; detail: string}[]; media?: ArticleMedia[]};
 export type ServiceCard = {path: PagePath; title: string; paragraphs: string[]; artwork: VisualAsset | null};
 export type PortfolioCard = {id: string; path: PagePath; kind: ProjectKind; featured: boolean; title: string; product: string; scope: string; technologies: string[]; links: ProjectLink[]; artwork: VisualAsset; film: PortfolioProject['film'] | null};
-export type ProjectPage = Omit<PortfolioContent, 'decisions'> & {
+export type ProjectPage = Omit<PortfolioContent, 'decisions' | 'steps' | 'problem'> & {
+    steps: string[] | null; problem: string | null;
     id: string; kind: ProjectKind; product: string; technologies: string[]; links: ProjectLink[]; artwork: VisualAsset; film: PortfolioProject['film'] | null;
     decisions: {title: string; text: string; figure: SharedFigure | null; code: {label: string; href: string}[]}[];
     related: {path: PagePath; title: string}[];
@@ -83,7 +84,7 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
         const following = portfolioProjects[(portfolioProjects.indexOf(catalogueEntry) + 1) % portfolioProjects.length];
         project = {
             id: catalogueEntry.id, kind: catalogueEntry.kind, product: tidy(catalogueEntry[locale].product),
-            responsibility: tidy(content.responsibility), problem: tidy(content.problem), status: tidy(content.status),
+            introduction: content.introduction.map(tidy), steps: content.steps?.map(tidy) ?? null, responsibility: tidy(content.responsibility), problem: content.problem ? tidy(content.problem) : null, status: tidy(content.status),
             technologies: catalogueEntry.technologies, links: catalogueEntry.links, artwork: portfolioArtwork(catalogueEntry), film: catalogueEntry.film ?? null,
             decisions: await Promise.all(content.decisions.map(async ({title, text, figure, code = []}) => ({title: tidy(title), text: tidy(text), figure: figure ? await sharedFigure(figure) : null, code: code.map(file => sourceLink(catalogueEntry, file))}))),
             related: catalogueEntry.services.map(pageLink), next: {path: portfolioPath(following), title: tidy(following[locale].title)},

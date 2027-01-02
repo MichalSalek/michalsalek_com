@@ -1,5 +1,9 @@
 {
-  "responsibility": "Struktura serwisu, responsywny interfejs, formularze, techniczne SEO, publikacja i utrzymanie.",
+  "introduction": [
+    "Wirtualną przymierzalnię łatwiej pokazać, niż opisać. Firma, która ją tworzy, potrzebowała więc strony, na której marki i sklepy szybko zobaczą, jak działa przymierzalnia i do czego mogą ją wykorzystać.",
+    "Na stronie można obejrzeć przymierzalnię na zdjęciach i filmach, przeczytać o jej zastosowaniach i sprawdzić ceny. Kto chce porozmawiać o wdrożeniu, wysyła wiadomość przez formularz kontaktowy."
+  ],
+  "responsibility": "Opracowałem strukturę serwisu, zbudowałem responsywny interfejs i formularze oraz zająłem się technicznym SEO. Odpowiadałem też za publikację i utrzymanie strony.",
   "problem": "Strona pokazuje wirtualną przymierzalnię na obrazach i wideo, a ciężkie pliki spowalniają wczytywanie. Ważne było też łatwe dodawanie kolejnych podstron w tym samym układzie.",
   "decisions": [
     {

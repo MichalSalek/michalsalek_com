@@ -13,7 +13,11 @@ is part of the static export; there is no CMS, database or runtime service.
 - `src/content/portfolio.mjs`: the project catalogue, open-source libraries, labels
   and metadata helpers. Catalogue order is the display order.
 - `src/content/portfolio/{pl,en}/<id>.json`: the page text of one project:
-  `responsibility`, `problem`, two or three `decisions` and `status`.
+  `introduction`, optional `steps`, `responsibility`, `problem`, two or three `decisions` and `status`.
+  A page needs `steps` (how the product is used) or `problem`; it may have both.
+  The introduction has two paragraphs for a reader who knows nothing about the project:
+  what it is, whom it serves and how it is used. It explains every special word, and it
+  comes before the problem, his part and the technical decisions.
 
 ## Project record
 
@@ -26,7 +30,7 @@ is part of the static export; there is no CMS, database or runtime service.
 | `cover` | asset ID in `assets/library/catalog.json` |
 | `film` | optional silent film with a localized title, shown in the Nailfolio player over the blurred screenshot and downloaded only after a click: `public/films/<name>-<locale>-<wide\|narrow>.mp4` with captions and labels in the page language inside the picture, 16:10 and 4:3; a changed film gets a new name |
 | `services`, `contactTopic` | related service pages and the prefilled contact subject |
-| `product`, `scope` | one sentence about the product and one about his part, used on cards |
+| `product`, `scope` | one or two sentences that first say what the product is, and one about his part, used on cards |
 
 Components read these fields. They contain no conditions on a project ID.
 

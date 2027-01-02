@@ -1,3 +1,5 @@
+Firma, która ma na stronie asystenta AI, czyli czat odpowiadający na pytania klientów, płaci za każde jego użycie. Odpowiedzi tworzy model językowy, czyli program piszący teksty, który udostępnia zewnętrzny dostawca, na przykład OpenAI, Google albo Anthropic. Kto planuje dodać takiego asystenta do swojej strony, dowie się stąd, jakich miesięcznych rachunków może się spodziewać.
+
 > **W skrócie:** przy 1000 rozmów miesięcznie sam model kosztuje od kilku do kilkuset dolarów, zależnie od tego, który wybierzesz. Rachunek rośnie najszybciej przez długie rozmowy i kilka zapytań do modelu na jedną wiadomość klienta. Niżej jest wzór i kalkulator na własne liczby.
 
 Zanim ktoś zamówi asystenta AI, zwykle pyta o dwie kwoty: ile kosztuje zbudowanie i ile kosztuje utrzymanie. Pierwsza zależy od zakresu i trzeba ją wycenić osobno. Drugą, w części dotyczącej modelu, można policzyć samemu w kilka minut.

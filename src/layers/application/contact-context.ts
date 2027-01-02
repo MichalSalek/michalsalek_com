@@ -7,7 +7,7 @@ export const CONTACT_ANCHOR = 'project-contact';
 export const contactTopics = {
     general: {pl: 'Zapytanie o współpracę', en: 'Cooperation enquiry'},
     software: {pl: 'Projekt oprogramowania', en: 'Software project'},
-    recruitment: {pl: 'Rozmowa rekrutacyjna', en: 'Recruitment enquiry'},
+    recruitment: {pl: 'Współpraca B2B', en: 'Contract work (B2B)'},
     ai: {pl: 'Wdrożenie AI', en: 'AI integration'},
     automation: {pl: 'Automatyzacja procesów', en: 'Workflow automation'},
     integrations: {pl: 'Integracje systemów', en: 'System integrations'},

@@ -1,5 +1,9 @@
 {
-  "responsibility": "Architecture, merchant dashboard, server, theme extension, cart integration, releases and maintenance.",
+  "introduction": [
+    "When you buy shoes online, it is hard to tell how they will look on your feet. This app adds virtual try-on to stores that run on Shopify, a platform where companies can run an online store without building it from scratch.",
+    "The merchant installs the app in the store and chooses from the catalogue which shoes shoppers can try on. The app prepares them in the background and shows which ones are ready. Virtual try-on then becomes available on the product page, and shoppers can add the shoes to the cart straight from there."
+  ],
+  "responsibility": "I designed the architecture of the app and built the merchant dashboard, the server, the theme extension and the cart integration. I was also responsible for releases and maintenance.",
   "problem": "Preparing a shoe for try-on takes so long that it has to run in the background, and it can fail. The merchant’s plan also caps the number of products. The merchant needs to see what is ready, what is waiting and what needs a decision.",
   "decisions": [
     {

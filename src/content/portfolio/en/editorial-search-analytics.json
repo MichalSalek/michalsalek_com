@@ -1,4 +1,8 @@
 {
+  "introduction": [
+    "Many readers find articles through a search engine, so a newsroom needs to know whether a story appears high in Google or only on later pages of the results. This tool records the position of an article at each measurement and shows the results to editors in the browser.",
+    "An editor opens an article and sees how its position has changed over time. That helps them notice when a story is slipping in the results and decide whether to improve it. Results from phones and computers are kept apart, because the same article can hold a different position on each."
+  ],
   "responsibility": "I took over the unfinished frontend, migrated it to TypeScript, built new views and prepared it for release. A separate team ran the Ruby on Rails backend.",
   "problem": "The newsroom wanted to replace a paid service with its own tool built around how editors work. A single ranking check says little, so editors needed a history tied to each article and editor account.",
   "decisions": [

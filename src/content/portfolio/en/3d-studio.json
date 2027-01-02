@@ -1,0 +1,28 @@
+{
+  "introduction": [
+    "In virtual try-on, shoppers point their phone’s camera at their feet and see on screen, before they buy, how the shoes they picked would look on them.",
+    "To make that possible, a store needs a three-dimensional model of every product, a digital copy that can be turned around and viewed from every side. Usually a 3D artist prepares it in specialist software, separately for each product. In 3D Studio, someone from the brand adds photos, and artificial intelligence creates the model from them. The same person then looks at the model in the browser, corrects it if needed and decides whether it is suitable for virtual try-on. No knowledge of 3D graphics software is needed."
+  ],
+  "steps": [
+    "Someone from the brand adds one to four photos of a shoe or a bag and requests a model. They can request models of many products at once.",
+    "When the model is ready, the person from the brand compares it with the photos and decides whether it is suitable for virtual try-on.",
+    "If the shoe in the model is too big or sits badly on the foot, they can correct it themselves in an editor that runs in the browser.",
+    "For more difficult errors, they use the app to request a correction. A 3D artist from the company that runs the virtual try-on then corrects the model by hand, and the person from the brand gets an email when the corrected model is ready."
+  ],
+  "responsibility": "I designed and built the application that the brands use: its screens, the server side, the database, the model editor and the system for correction requests. I also released its new versions. Another developer built the service that turns photos into a 3D model, and I connected it to the application.",
+  "decisions": [
+    {
+      "title": "Users do not have to wait at the computer for a model",
+      "text": "Creating a model takes time, so users can close the browser while they wait. That is why the application saves every request for a model in the database together with the stage it has reached. When users come back, they see which models are waiting for a decision and which ones failed, and they can repeat a failed request without adding the photos again. Preparing each model costs money, so an accidental double click does not request the same model twice."
+    },
+    {
+      "title": "The shoe on screen has to look as if it were really on the foot",
+      "text": "When someone tries on a shoe, the leg should hide the back part of it, as it does in real life. The model therefore has to include information about where the foot and the leg are inside the shoe. Users set the approximate shape of the foot and the leg in the editor, and the virtual try-on uses it to hide the right part of the shoe. They can also change the dimensions of the shoe, move it and rotate it. Previews show the effect before anything is saved. If someone else on the team saves a newer version of the same model while they are editing, the editor says so and does not overwrite it."
+    },
+    {
+      "title": "Correction requests come from two applications",
+      "text": "A correction can be requested in 3D Studio and in a separate app that adds the try-on to stores running on Shopify, a popular platform for online stores. I built one system that gathers requests from both places in a single list, so the 3D artist does not have to check two separate places. When the artist marks a correction as ready, the application automatically sends an email to the person who asked for it. If email is not working at that moment, the message waits and is sent later."
+    }
+  ],
+  "status": "3D Studio has been released and made available to brands. When I finished my work in November 2026, the newest version of the model editor was still in trial use. The project is covered by a non-disclosure agreement (NDA), so I do not name the client or share the code, and I show an illustration instead of a screenshot."
+}

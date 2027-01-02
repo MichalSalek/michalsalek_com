@@ -36,7 +36,7 @@ for (const locale of site.locales) {
         await introduction.getByRole('link', {name: labels.recruitment, exact: true}).click();
         await expect(page.locator('[name="subject"]')).toHaveValue(contactTopics.recruitment[locale]);
         await expect(page).toHaveURL(url => url.pathname === localePath(locale, '/contact/') && url.searchParams.get('from') === localePath(locale, '/portfolio/'));
-        await expect(page.locator('.contact-invitation')).toContainText(locale === 'pl' ? 'rekrutacji' : 'hiring');
+        await expect(page.locator('.contact-invitation')).toContainText('B2B');
     });
 
     test(`${locale}: the homepage stays a company page and names the developer behind it`, async ({page}) => {

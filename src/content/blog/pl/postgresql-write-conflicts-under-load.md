@@ -1,3 +1,5 @@
+PostgreSQL to popularna baza danych, czyli program, w którym aplikacja przechowuje między innymi konta i wiadomości użytkowników. Aby dane pozostały spójne, baza może odrzucić część zapisów i zgłosić błąd, gdy wiele osób zapisuje coś jednocześnie. Takie błędy pojawiły się w mojej aplikacji, więc opisuję, jak znalazłem i usunąłem ich przyczynę. Opis przyda się programistom, którzy mają podobny problem.
+
 > **W skrócie:** poziom izolacji Serializable pilnuje w PostgreSQL całych stron indeksu, więc pod obciążeniem przerywał zapisy, które nie miały ze sobą nic wspólnego. Pomogło przejście na Read Committed i blokada dwóch wierszy. Drugim ograniczeniem okazała się liczba połączeń z bazą, a nie procesor.
 
 W [Nailfolio](/portfolio/service-business-platform/), mojej aplikacji dla stylistek paznokci, klientki piszą do stylistek wiadomości. W teście obciążenia 300 symulowanych osób otworzyło aplikację w ciągu dwóch sekund i 24% wysyłanych przez nie wiadomości skończyło się błędem, bo baza zgłosiła konflikt zapisu.

@@ -1,5 +1,9 @@
 {
-  "responsibility": "Architektura, frontend, API, baza danych, rozliczenia w Stripe, wdrożenia i utrzymanie.",
+  "introduction": [
+    "Sklep, który chce udostępnić klientom wirtualną przymierzalnię, kupuje do niej dostęp w abonamencie i łączy ją ze swoją stroną. W tym panelu firma prowadząca sklep zarządza takim abonamentem.",
+    "Właściciel sklepu dodaje w panelu pracowników, wybiera plan i pobiera faktury. Programista sklepu dostaje klucz API, czyli poufny kod, dzięki któremu strona sklepu może korzystać z przymierzalni. Widać tam również, jaka część limitu z wybranego planu została już wykorzystana."
+  ],
+  "responsibility": "Zaprojektowałem architekturę panelu i zbudowałem frontend, API, bazę danych oraz rozliczenia w Stripe. Odpowiadałem też za wdrożenia i utrzymanie.",
   "problem": "Sklep chce mieć w jednym miejscu plan, limity, klucze API i faktury, a te dane powstają w różnych częściach systemu i w Stripe. Z jednego konta korzysta kilka osób, więc aplikacja musi rozróżniać, kto się loguje i do której firmy należą zasoby.",
   "decisions": [
     {

@@ -39,8 +39,9 @@ links. Links are either `https` or internal paths without a language prefix, suc
 `/portfolio/`; the renderer adds the prefix and refuses unknown paths. Raw HTML and
 images are refused. A `text` code block wraps on phones, other code scrolls sideways.
 
-A line with `[[figure:name]]` alone places an illustration. A blockquote at the start of the
-article is the short answer.
+A line with `[[figure:name]]` alone places an illustration. Every article opens with a paragraph for a
+reader who knows nothing about the topic: what it is, whom the article is for and what they will
+get from it. A blockquote with the short answer follows.
 
 Both languages have the same number of sections, the same links, the same code and the
 same figures in the same order.
@@ -55,7 +56,7 @@ figure or a table and delete the sentences it replaces. Do not add a figure that
 Every article has:
 
 - at least four figures, and at least eight figures and tables together,
-- no more than 200 words in Polish or 250 in English without a figure, a table or code in between.
+- no more than 200 words in Polish or 250 in English without a figure, a table or code in between, counted after the opening paragraph, which stands under the picture.
 
 | Type | Use it for |
 |---|---|

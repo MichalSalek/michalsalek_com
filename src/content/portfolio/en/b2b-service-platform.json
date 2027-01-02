@@ -1,5 +1,9 @@
 {
-  "responsibility": "Architecture, frontend, API, database, Stripe billing, releases and maintenance.",
+  "introduction": [
+    "A store that wants to offer virtual try-on pays a subscription for the service and connects it to its own website. In this dashboard, the company that runs the store manages that subscription.",
+    "The store owner adds team members, chooses a plan and downloads invoices. The store’s developer gets an API key, a secret code that lets the store’s website use the try-on service. The dashboard also shows how much of the plan’s limit has already been used."
+  ],
+  "responsibility": "I designed the architecture of the dashboard and built the frontend, the API, the database and Stripe billing. I was also responsible for releases and maintenance.",
   "problem": "A store wants its plan, limits, API keys and invoices in one place, but that data comes from different parts of the system and from Stripe. Several people share one account, so the application has to distinguish the person signing in from the company that owns the resources.",
   "decisions": [
     {

@@ -35,6 +35,7 @@ Generated from catalog.json and src/content/media-plan.mjs with npm run assets:c
 | [sound-wave](illustrations/sound-wave.svg) | 1200 x 800 | Reserve | vector |
 | [portfolio-b2b](portfolio/ac-b2b.svg) | 960 x 540 | Reserve | vector |
 | [portfolio-commerce](portfolio/ac-commerce.svg) | 960 x 540 | Reserve | vector |
+| [portfolio-studio](portfolio/ac-studio.svg) | 960 x 540 | Opening image: /portfolio/3d-studio/ | vector |
 | [portfolio-website](portfolio/ac-website.svg) | 960 x 540 | Opening image: /portfolio/technology-product-website/ | vector |
 | [portfolio-editorial](portfolio/ac-editorial.svg) | 960 x 540 | Opening image: /portfolio/editorial-search-analytics/ | vector |
 | [portfolio-services](portfolio/ac-services.svg) | 960 x 540 | Reserve | vector |

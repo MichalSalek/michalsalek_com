@@ -146,8 +146,8 @@ for (const locale of site.locales) {
             assert.equal(article?.headline, project[locale].title, `${label}: project article schema`);
             assert.equal(article?.dateModified, project.updatedAt, `${label}: editorial update date`);
             assert.equal(attr('meta[property="og:type"]', 'content'), 'article', `${label}: article preview`);
-            for (const id of ['context', 'engineering', 'delivery']) assert.equal(all(`main [id="${id}"]`).length, 1, `${label}: preserved section anchor ${id}`);
-            const text = [labels.kinds[project.kind], project[locale].product, content.responsibility, content.problem, content.status, ...content.decisions.flatMap(decision => [decision.title, decision.text])];
+            for (const id of ['about', ...(content.steps ? ['usage'] : []), ...(content.problem ? ['context'] : []), 'role', 'engineering', 'delivery']) assert.equal(all(`main [id="${id}"]`).length, 1, `${label}: preserved section anchor ${id}`);
+            const text = [labels.kinds[project.kind], project[locale].product, ...content.introduction, ...(content.steps ?? []), content.responsibility, ...(content.problem ? [content.problem] : []), content.status, ...content.decisions.flatMap(decision => [decision.title, decision.text])];
             for (const value of text) {
                 assert(visible(main.textContent).includes(visible(value)), `${label}: project text in HTML: ${value.slice(0, 55)}`);
                 assert(visible(mirror).includes(visible(value)), `${label}: project text in Markdown: ${value.slice(0, 55)}`);

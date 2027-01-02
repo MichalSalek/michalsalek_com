@@ -1,5 +1,9 @@
 {
-  "responsibility": "The whole project: architecture, Python services, a web panel with chat, model adapters and maintenance.",
+  "introduction": [
+    "An AI coding agent is a program that takes a task described in plain words, then reads the code, makes the changes and runs the tests on its own. People usually give it work at the computer it runs on. I therefore built an assistant that takes tasks from me by email or chat, including from my phone.",
+    "The assistant passes the task description to the agent and sends me the result when the work is done. When the agent is unsure about something, it asks in the same conversation and waits for my answer. If the computer shuts down or email stops working in the meantime, the task stays saved and the assistant can resume it."
+  ],
+  "responsibility": "I did the whole project myself: I designed the architecture and built the Python services, a web panel with chat and the adapters for AI models. I also maintain it.",
   "problem": "An agent can work on a task for a long time, and the mail server, a program or the computer itself can fail before it finishes. After an interruption the system has to know what is already done and not do it again.",
   "decisions": [
     {

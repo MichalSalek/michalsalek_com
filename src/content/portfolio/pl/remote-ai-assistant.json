@@ -1,5 +1,9 @@
 {
-  "responsibility": "Cały projekt, czyli architektura, usługi w Pythonie, panel z czatem, adaptery modeli i utrzymanie.",
+  "introduction": [
+    "Agent AI do programowania to program, któremu można opisać zadanie zwykłymi słowami, a on sam czyta kod, wprowadza zmiany i uruchamia testy. Zwykle zleca mu się pracę przy komputerze, na którym działa. Zbudowałem więc asystenta, który przyjmuje ode mnie zadania e-mailem albo na czacie, także z telefonu.",
+    "Asystent przekazuje opis zadania agentowi, a po zakończeniu pracy wysyła mi wynik. Gdy agent czegoś nie wie, zadaje pytanie w tej samej rozmowie i czeka na moją odpowiedź. Jeśli w trakcie pracy komputer się wyłączy albo poczta przestanie działać, zadanie pozostaje zapisane i asystent może je wznowić."
+  ],
+  "responsibility": "Cały projekt wykonałem sam: zaprojektowałem architekturę oraz zbudowałem usługi w Pythonie, panel z czatem i adaptery modeli AI. Zajmuję się też jego utrzymaniem.",
   "problem": "Agent pracuje nad zadaniem długo, a w tym czasie może zawieść poczta, program albo sam komputer. Po przerwie trzeba wiedzieć, co już zrobiono, i nie wykonywać tego drugi raz.",
   "decisions": [
     {

@@ -1,3 +1,5 @@
+Stripe to usługa, która przyjmuje płatności kartą w imieniu sklepów i aplikacji. Gdy klient zapłaci, Stripe wysyła aplikacji powiadomienie, a aplikacja włącza na przykład opłacony abonament. Czasem to samo powiadomienie przychodzi dwa razy. Programiści, którzy łączą swoją aplikację ze Stripe, dowiedzą się z tego artykułu, co zrobić, żeby powtórzone powiadomienie niczego już nie zmieniło.
+
 > **W skrócie:** to samo zdarzenie ze Stripe może przyjść dwa razy, także w tej samej chwili. Bezpieczna obsługa zaczyna się od oznaczenia zdarzenia w bazie, w tej samej transakcji co zmiana subskrypcji. E-mail zapisuje się obok jako wiersz do wysłania, dzięki czemu przetrwa awarię serwera.
 
 Stripe powiadamia aplikację o płatności webhookiem, czyli żądaniem HTTP z opisem zdarzenia. Jeśli nie dostanie potwierdzenia, wysyła je ponownie, [nawet przez trzy dni](https://docs.stripe.com/webhooks). To rozsądne, bo sieć bywa zawodna. Oznacza jednak, że aplikacja prędzej czy później dostanie to samo zdarzenie dwa razy i musi sobie z tym poradzić.

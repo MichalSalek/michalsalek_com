@@ -1,5 +1,9 @@
 {
-  "responsibility": "Agent AI wywołujący funkcje sklepu, wyszukiwanie, koszyk, testy i wdrożenie. Pracę nad wyglądem zacząłem od publicznego repozytorium dilums/kimi-k3-ecommerce-storefront, z którego pochodzi też część zdjęć.",
+  "introduction": [
+    "W zwykłym sklepie internetowym klient przegląda kategorie, ustawia filtry i sam porównuje produkty. Tutaj może po prostu napisać, czego potrzebuje, na przykład „urządź balkon dla dwóch osób do 250 euro”. Asystent dobiera wtedy produkty z oferty sklepu i podaje, ile kosztują razem.",
+    "Asystenta można też zapytać o produkt, który klient ma już w domu, na przykład o to, jak prać wełniany koc. Asystent szuka odpowiedzi w poradnikach sklepu i pokazuje, z którego skorzystał. Sklep nazywa się Aurelle i ma w ofercie wymyślone produkty do domu. Każdy może go wypróbować, a zakupy kończą się na koszyku."
+  ],
+  "responsibility": "Zbudowałem wyszukiwanie, koszyk i agenta AI, który wywołuje funkcje sklepu. Przygotowałem też testy i wdrożyłem sklep. Pracę nad wyglądem zacząłem od publicznego repozytorium dilums/kimi-k3-ecommerce-storefront, z którego pochodzi też część zdjęć.",
   "problem": "Model językowy dobrze rozumie, o co pyta klient, ale potrafi zmyślić cenę albo dodać do koszyka coś, o co nikt nie prosił. W tym sklepie model ustala, czego klient potrzebuje, i układa odpowiedź. Ceny, źródła i każdą zmianę koszyka sprawdza kod aplikacji.",
   "decisions": [
     {

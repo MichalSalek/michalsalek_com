@@ -9,7 +9,7 @@
     "talk": "Porozmawiajmy o współpracy",
     "ask": "Opisz swój pomysł",
     "general": "Inne pytanie",
-    "contactIntro": "**Odpowiadamy w ciągu jednego dnia.** Możesz napisać w sprawie projektu, współpracy technicznej lub rekrutacji. Nie potrzebujesz gotowej specyfikacji, żeby rozpocząć rozmowę.",
+    "contactIntro": "**Odpowiadamy w ciągu jednego dnia.** Możesz napisać w sprawie projektu, współpracy technicznej lub kontraktu B2B. Nie potrzebujesz gotowej specyfikacji, żeby rozpocząć rozmowę.",
     "email": "Twój e-mail",
     "name": "Twoje imię (opcjonalnie)",
     "subject": "Temat",
@@ -149,7 +149,7 @@
     },
     "/contact/": {
       "title": "Kontakt",
-      "description": "Skontaktuj się z Atomic Concept w sprawie projektu, współpracy technicznej lub rekrutacji. Odpowiadamy w ciągu jednego dnia."
+      "description": "Skontaktuj się z Atomic Concept w sprawie projektu, współpracy technicznej lub kontraktu B2B. Odpowiadamy w ciągu jednego dnia."
     },
     "/sitemap/": {
       "title": "Mapa strony",

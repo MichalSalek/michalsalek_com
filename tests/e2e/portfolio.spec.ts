@@ -19,7 +19,7 @@ const switchLabel: Record<Locale, string> = {
     en: 'PL: Zmień język na polski',
     pl: 'EN: Switch language to English',
 };
-const contentOf = (locale: Locale, id: string) => JSON.parse(readFileSync(`src/content/portfolio/${locale}/${id}.json`, 'utf8')) as {responsibility: string; problem: string; decisions: {title: string; text: string; code?: string[]}[]; status: string};
+const contentOf = (locale: Locale, id: string) => JSON.parse(readFileSync(`src/content/portfolio/${locale}/${id}.json`, 'utf8')) as {introduction: string[]; responsibility: string; steps?: string[]; problem?: string; decisions: {title: string; text: string; code?: string[]}[]; status: string};
 
 for (const locale of site.locales) {
     const other: Locale = locale === 'en' ? 'pl' : 'en';
@@ -51,8 +51,8 @@ for (const locale of site.locales) {
 
         const article = page.locator('main article[data-project]');
         await expect(article.getByText(labels.kinds[project.kind], {exact: true})).toBeVisible();
-        await expect(article.locator('header')).toContainText(content.responsibility);
-        for (const [id, name] of [['context', labels.problem], ['engineering', labels.decisions], ['delivery', labels.status]]) await expect(article.locator(`h2[id="${id}"]`)).toHaveText(name);
+        await expect(article.locator('section[aria-labelledby="role"]')).toContainText(content.responsibility);
+        for (const [id, name] of [['about', labels.about], ...(content.steps ? [['usage', labels.steps]] : []), ...(content.problem ? [['context', labels.problem]] : []), ['role', labels.role], ['engineering', labels.decisions], ['delivery', labels.status]]) await expect(article.locator(`h2[id="${id}"]`)).toHaveText(name);
         for (const link of project.links) await expect(article.getByRole('link', {name: new RegExp(`^${labels.links[link.kind]}`)})).toHaveAttribute('href', link.href);
         const code = content.decisions.flatMap(decision => (decision.code ?? []).map(file => sourceLink(project, file)));
         for (const file of code) await expect(article.getByRole('link', {name: file.label, exact: true})).toHaveAttribute('href', file.href);
@@ -91,7 +91,7 @@ for (const locale of site.locales) {
                 await page.goto(localePath(locale, portfolioPath(project)));
                 await expect(page.getByRole('heading', {level: 1})).toHaveText(project[locale].title);
                 await expect(page.locator('main article figure img')).toBeVisible();
-                for (const text of [content.problem, content.status, ...content.decisions.map(decision => decision.text)]) await expect(page.locator('main')).toContainText(text);
+                for (const text of [...content.introduction, ...(content.steps ?? []), ...(content.problem ? [content.problem] : []), content.status, ...content.decisions.map(decision => decision.text)]) await expect(page.locator('main')).toContainText(text);
                 await expect(page.getByRole('link', {name: switchLabel[locale]})).toHaveAttribute('href', localePath(other, portfolioPath(project)));
             }
         } finally {

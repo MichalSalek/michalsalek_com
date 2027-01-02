@@ -1,3 +1,5 @@
+Asystent AI w sklepie internetowym to czat, w którym klient pisze, czego szuka, a program proponuje mu produkty i odpowiada na pytania. Odpowiedzi układa model językowy, czyli program, który tworzy tekst, ale nie zawsze podaje prawdziwe informacje. Ten artykuł pokazuje właścicielom sklepów i programistom, jak zbudować takiego asystenta, żeby nie podawał klientom zmyślonych cen.
+
 > **W skrócie:** model językowy ma rozumieć klienta, a program ma podawać liczby. W moim demo ceny, sumy i zawartość koszyka wstawia kod sklepu, a to, co napisze model, sprawdza przed pokazaniem.
 
 Model językowy potrafi podać cenę, której nie ma w katalogu, i poda ją tym samym pewnym tonem co prawdziwą. W zwykłej rozmowie to drobiazg. W sklepie klient zobaczy w czacie 18 euro, a w koszyku 22 i nie będzie wiedział, której kwocie wierzyć.

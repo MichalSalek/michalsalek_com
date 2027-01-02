@@ -1,6 +1,10 @@
 {
-  "responsibility": "Feature design, architecture, the React and Next.js frontend, a separate API, PostgreSQL, Stripe subscriptions, releases and maintenance.",
-  "problem": "Nailfolio helps nail artists stay in touch with clients between appointments. Artists publish photos of their work and display a QR code in the salon that links to their profile. Clients ask to connect and can message right away. Once accepted, they can browse the full gallery and save designs from it. Artists keep each client’s visit history, photos of finished nails and notes in one place.",
+  "introduction": [
+    "Nail artists usually show their work on social media and arrange appointments in private messages. Nailfolio gives them one place for the gallery, the conversations and the client records. Artists publish photos of their work and put up a QR code in the salon that leads to their profile.",
+    "Clients open the profile, send a request to connect accounts and can write to the artist straight away. Once the artist accepts, they see the full gallery and save the designs they would like to have. The artist sees a client record with past appointments, photos of finished nails and notes."
+  ],
+  "responsibility": "I design the features and the architecture of the app. I am responsible for the React and Next.js frontend, a separate API, the PostgreSQL database and Stripe subscriptions, as well as releases and maintenance.",
+  "problem": "Between appointments it is easy to lose touch, and photos and arrangements end up scattered across different conversations. With Nailfolio, the artist opens the client’s record before the next appointment to see what was done last time and read the notes saved there.",
   "decisions": [
     {
       "title": "Account limits under concurrent requests",

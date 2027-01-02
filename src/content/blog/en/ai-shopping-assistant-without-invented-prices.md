@@ -1,3 +1,5 @@
+An AI assistant in an online shop is a chat where customers write what they are looking for, and the program suggests products and answers questions. The answers come from a language model, a program that writes text but does not always get the facts right. This article shows shop owners and developers how to build such an assistant so that it does not give customers invented prices.
+
 > **In short:** the language model should understand the customer, and a program should supply the numbers. In my demo, the shop’s code fills in prices, totals and the contents of the cart, and it checks whatever the model writes before showing it.
 
 A language model can state a price that is not in the catalogue, and it will do so in the same confident tone as a real one. In casual conversation that hardly matters. In a shop, the customer sees 18 euros in the chat and 22 in the cart, and does not know which amount to believe.

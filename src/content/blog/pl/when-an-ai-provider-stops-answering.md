@@ -1,3 +1,5 @@
+Aplikacje z funkcjami AI, na przykład z czatem dla klientów, zwykle nie mają własnego modelu językowego, czyli programu, który układa odpowiedzi. Wysyłają pytania do firmy, która taki model udostępnia, i czekają na odpowiedź. Osobom, które budują albo zamawiają takie aplikacje, pokazuję, co powinno się wydarzyć, gdy odpowiedź nie przychodzi.
+
 > **W skrócie:** dostawca modelu prędzej czy później odmówi odpowiedzi, najczęściej dlatego, że skończył się limit zużycia. Reszta aplikacji powinna wtedy działać dalej, a klient ma wiedzieć, kiedy spróbować ponownie. Drugi dostawca pomaga, ale tylko wtedy, gdy jego model naprawdę radzi sobie z tym samym zadaniem.
 
 Pierwsza wersja funkcji z AI wygląda zwykle tak: jeden model, jedno zapytanie i jeden klucz dostępu do usługi dostawcy. Działa, dopóki dostawca nie odmówi odpowiedzi, na przykład dlatego, że skończył się limit. Wtedy użytkownik widzi pusty ekran, a program próbuje w kółko tego samego.

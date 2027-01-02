@@ -39,9 +39,9 @@ test('the rules name what an author got wrong', async () => {
     assert.match(postProblems({...post, publishedAt: '2026-02-30', updatedAt: '2026-12-24'}, topics).join(), /^dates/, 'A date must exist in the calendar');
     const names = ['one', 'two', 'three', 'four', 'five'], table = '| a | b |\n|---|---|\n| c | d |';
     const figures = Object.fromEntries(names.map((name, index) => [name, index === 0 ? {type: 'screenshot', title: 'x', asset: 'x'} : {type: 'tokens', title: 'x', sentences: []}]));
-    const text = `> Krótko.\n\n[[figure:one]]\n\n## A\n\n[[figure:two]]\n\n${table}\n\n## B\n\n[[figure:three]]\n\n${table}\n\n[[figure:four]]\n\n## C\n\n${table}\n\n[[figure:five]]\n\n[x](/contact/)`;
+    const text = `Wstęp.\n\n> Krótko.\n\n[[figure:one]]\n\n## A\n\n[[figure:two]]\n\n${table}\n\n## B\n\n[[figure:three]]\n\n${table}\n\n[[figure:four]]\n\n## C\n\n${table}\n\n[[figure:five]]\n\n[x](/contact/)`;
     assert.deepEqual(textProblems({pl: text, en: text}, figures, 'two'), []);
-    assert.deepEqual(textProblems({pl: text.slice(2), en: `${text.replace('[x](/contact/)', 'y – z')}\n\n## D`}, figures), ['en: dash or middle dot', 'pl: the short answer at the start is missing', 'both languages need the same number of sections', 'both languages need the same links']);
+    assert.deepEqual(textProblems({pl: text.replace('Wstęp.\n\n', ''), en: `${text.replace('[x](/contact/)', 'y – z')}\n\n## D`}, figures), ['en: dash or middle dot', 'pl: start with a paragraph for a newcomer and then the short answer', 'both languages need the same number of sections', 'both languages need the same links']);
     const dry = `${text.replace(`${table}\n\n`, '')}\n\n${'słowo '.repeat(201)}`;
     assert.deepEqual(textProblems({pl: dry, en: text}, figures, 'one'), ['preview: one is not a drawn figure of the article', 'pl: at least eight figures and tables together', 'pl: 202 words without a figure, a table or code, from “[x](/contact/) słowo słowo słowo słowo słowo”', 'both languages need the same number of tables']);
     assert(textProblems({pl: text, en: text}, {...figures, one: {type: 'numbers', title: 'x', items: []}}).some(problem => problem.includes('Unknown figure type')), 'A strip of unrelated numbers is not available');

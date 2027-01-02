@@ -1,5 +1,9 @@
 {
-  "responsibility": "Site structure, responsive interface, forms, technical SEO, publishing and maintenance.",
+  "introduction": [
+    "Virtual try-on is easier to show than to describe. The company behind it therefore needed a website where brands and stores could quickly see how it works and what they could use it for.",
+    "Visitors can see the try-on in pictures and videos, read about how it is used and check the prices. Anyone who wants to talk about using it can send a message through the contact form."
+  ],
+  "responsibility": "I planned the site structure, built the responsive interface and the forms, and took care of technical SEO. I was also responsible for publishing and maintaining the site.",
   "problem": "The site presents virtual try-on through images and video, and large files slow down loading. New pages in the same layout also had to be easy to add.",
   "decisions": [
     {

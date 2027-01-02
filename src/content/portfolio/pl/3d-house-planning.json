@@ -1,5 +1,9 @@
 {
-  "responsibility": "Cały projekt, czyli koncepcja, generator geometrii, reguły budowlane, przeglądarka 3D i eksport.",
+  "introduction": [
+    "Zanim architekt narysuje projekt, przyszły właściciel domu musi podjąć wiele decyzji: gdzie dom ma stanąć, jak duże mają być pokoje i z której strony ma wpadać słońce. Zbudowałem więc na własny użytek program, w którym widać cały dom w trzech wymiarach, ustawiony na modelu działki.",
+    "Model można obracać i oglądać od środka, a także przeciąć w dowolnym miejscu, żeby zobaczyć układ pięter. Po wybraniu dnia i godziny widać, gdzie pada słońce, a gdzie cień. Program sprawdza też podstawowe wymagania budowlane, na przykład odległość domu od granicy działki."
+  ],
+  "responsibility": "Cały projekt wykonałem sam: opracowałem koncepcję oraz zbudowałem generator geometrii, sprawdzanie reguł budowlanych, przeglądarkę 3D i eksport.",
   "problem": "Rzut na papierze nie pokazuje, jak dom stanie na pochyłym terenie i skąd wpadnie światło. Narzędzie pomaga porównać warianty i przygotować konkretne pytania do architekta. Projektu architekta nie zastępuje.",
   "decisions": [
     {

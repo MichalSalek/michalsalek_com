@@ -1,3 +1,5 @@
+This article is for business owners who want to commission their own application, for example to take job requests or bookings, and do not know how to start the conversation with a software contractor. It shows what to prepare beforehand, what to ask and how to compare two quotes. That makes it easier to get a quote that covers what the business really needs.
+
 > **In short:** you do not need a specification before talking to a contractor. A description of one process, three jobs you have already done and a way to tell that the application works are enough. Compare quotes by what they cover, and ask what happens when something fails.
 
 A conversation about an application often starts with a list of features: sign-in, dashboard, notifications, reports. Such a list is hard to price, because it does not say who will use it and why. Below I describe what you can prepare yourself in one afternoon.

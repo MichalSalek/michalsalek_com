@@ -1,3 +1,5 @@
+Duże aplikacje często składają się z kilku mniejszych programów, nazywanych usługami, a każdy z nich można napisać w innym języku programowania. W tym artykule porównuję dwie wersje tej samej usługi, jedną w TypeScripcie, a drugą w Go. Piszę go z myślą o programistach i kierownikach zespołów, którzy zastanawiają się, czy warto przepisać część systemu z TypeScriptu na Go.
+
 > **W skrócie:** ta sama usługa magazynowa w Go obsługuje ponad trzy i pół raza więcej zamówień na sekundę niż w TypeScripcie i zużywa jedną piątą pamięci. Dopóki obie nadążają, kupujący nie zauważy różnicy. Najwięcej pracy zajęło ustalenie, co oryginał gwarantował, choć nikt tego nie zapisał.
 
 Łatwo powiedzieć, że język programowania to szczegół implementacji. Sprawdziłem to na usłudze ze sklepu internetowego, która decyduje, czy dla zamówienia wystarczy towaru. Powstały dwie wersje, w TypeScripcie i w Go, a potem jedna zastąpiła drugą, podczas gdy zamówienia wciąż napływały. Reszta systemu miała działać tak, jakby nic się nie zmieniło.

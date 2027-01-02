@@ -14,7 +14,13 @@ export type PortfolioProject = {
 } & Record<Locale, ProjectSummary>;
 /** Localized project details stored in portfolio/<locale>/<id>.json; `code` lists repository paths. */
 export type PortfolioContent = {
-    responsibility: string; problem: string; status: string;
+    /** Two paragraphs for a reader who has never heard of the project: what it is, whom it serves, how it is used. */
+    introduction: string[];
+    /** How people use the product, step by step; for products that are hard to picture. */
+    steps?: string[];
+    /** Left out when the introduction already explains it. */
+    problem?: string;
+    responsibility: string; status: string;
     /** `figure` borrows an illustration from an article: `<article>/<figure>`. */
     decisions: {title: string; text: string; figure?: string; code?: string[]}[];
 };
@@ -23,7 +29,7 @@ export const portfolioProjects: PortfolioProject[];
 export const openSourceProjects: OpenSourceProject[];
 export const portfolioIndex: Record<Locale, {title: string; description: string}>;
 export const portfolioMessages: Record<Locale, {
-    title: string; featured: string; more: string; openSource: string; kinds: Record<ProjectKind, string>;
+    title: string; featured: string; more: string; openSource: string; about: string; steps: string; role: string; kinds: Record<ProjectKind, string>;
     links: Record<ProjectLink['kind'] | 'details', string>; availability: string; scope: string; technologies: string; recruitment: string; recruiters: string; services: {question: string; link: string};
     problem: string; decisions: string; status: string; sources: string; next: string; all: string; selected: string; selectedIntro: string; related: string; film: string; filmError: string; filmRetry: string;
 }>;

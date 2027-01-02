@@ -136,8 +136,12 @@ test('all project pages have complete content and corresponding locale structure
         for (const locale of site.locales) {
             const data = JSON.parse(await readFile(`src/content/portfolio/${locale}/${project.id}.json`, 'utf8'));
             const label = `${project.id} ${locale}`;
-            assert.deepEqual(Object.keys(data), ['responsibility', 'problem', 'decisions', 'status'], label);
-            for (const field of ['responsibility', 'problem', 'status']) nonempty(data[field], `${label} ${field}`);
+            assert.deepEqual(Object.keys(data), ['introduction', ...(data.steps ? ['steps'] : []), 'responsibility', ...(data.problem ? ['problem'] : []), 'decisions', 'status'], label);
+            assert(data.steps || data.problem, `${label}: the page shows how it is used or what problem it solves`);
+            for (const step of data.steps ?? []) nonempty(step, `${label} step`);
+            assert.equal(data.introduction.length, 2, `${label}: two introductory paragraphs`);
+            for (const paragraph of data.introduction) nonempty(paragraph, `${label} introduction`);
+            for (const field of ['responsibility', 'status']) nonempty(data[field], `${label} ${field}`);
             assert(data.decisions.length >= 2 && data.decisions.length <= 3, `${label}: two or three decisions`);
             for (const decision of data.decisions) {
                 nonempty(decision.title, `${label} decision title`);
@@ -147,7 +151,7 @@ test('all project pages have complete content and corresponding locale structure
                     assert(sourceLink(project, file).href.startsWith(`${project.repository.url}/blob/${project.repository.commit}/`), `${label}: ${file}`);
                 }
             }
-            structures.push(data.decisions.map(decision => decision.code ?? []));
+            structures.push([data.steps?.length ?? 0, Boolean(data.problem), ...data.decisions.map(decision => decision.code ?? [])]);
         }
         assert.deepEqual(structures[0], structures[1], `${project.id}: locale structure differs`);
         if (project.repository) {

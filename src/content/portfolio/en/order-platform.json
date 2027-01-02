@@ -1,6 +1,10 @@
 {
-  "responsibility": "The split into three services, the rules for handling orders, performance measurements and shared tests for two versions of the inventory service.",
-  "problem": "One order takes several steps in separate parts of the system, called services, and any of these steps can fail. Customers should not pay for goods they will not receive, and the shop should not sell more units than it has. When a payment fails, the system undoes the earlier steps. The project also shows how to replace one service with a version written in another programming language while the shop is running.",
+  "introduction": [
+    "Buyers only see the “Place order” button and a confirmation. In the meantime, the shop has to check the stock, contact the bank and make sure that the order, the stock level and the payment agree. The system I built in this project does that work.",
+    "The system consists of three separate programs, called services. One handles orders, another the inventory and the third payments. They pass messages to each other, and the messages wait to be picked up when one of the services stops working for a while. The project shows how to build and test a system divided this way, and its payments are simulated."
+  ],
+  "responsibility": "I divided the system into three services and defined the rules for handling orders. I also prepared shared tests for the two versions of the inventory service and measured performance.",
+  "problem": "One order takes several steps in separate services, and any of these steps can fail. Customers should not pay for goods they will not receive, and the shop should not sell more units than it has. When a payment fails, the system undoes the earlier steps. The project also shows how to replace one service with a version written in another programming language while the shop is running.",
   "decisions": [
     {
       "title": "Money taken too late goes back to the customer",

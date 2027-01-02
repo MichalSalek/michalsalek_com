@@ -1,3 +1,5 @@
+Stripe is a service that takes card payments on behalf of shops and applications. When a customer pays, Stripe sends the application a notification, and the application responds, for example by activating the subscription that was paid for. Sometimes the same notification arrives twice. Developers who connect their application to Stripe will learn here how to make sure that the repeated notification changes nothing.
+
 > **In short:** the same Stripe event can arrive twice, even at the same moment. Safe handling starts with marking the event in the database, in the same transaction as the change to the subscription. The email is saved next to it as a row to be sent, so it survives a server crash.
 
 Stripe tells an application about a payment through a webhook, an HTTP request that describes an event. If Stripe gets no confirmation, it sends the event again, [for up to three days](https://docs.stripe.com/webhooks). That is sensible, because networks fail. It also means that sooner or later the application receives the same event twice and has to cope with it.

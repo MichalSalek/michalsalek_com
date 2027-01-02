@@ -1,6 +1,10 @@
 {
-  "responsibility": "Podział na trzy usługi, zasady obsługi zamówień, wspólne testy dla dwóch wersji usługi magazynu i pomiary wydajności.",
-  "problem": "Jedno zamówienie wymaga kilku kroków w osobnych częściach systemu, czyli usługach, a każdy z tych kroków może się nie udać. Klient nie powinien płacić za towar, którego nie dostanie, a sklep nie powinien sprzedać więcej sztuk, niż ma. Gdy płatność się nie uda, system cofa wcześniejsze kroki. Projekt pokazuje też, jak w działającym sklepie zastąpić jedną z usług wersją napisaną w innym języku programowania.",
+  "introduction": [
+    "Kupujący widzi tylko przycisk „Zamawiam” i potwierdzenie zakupu. W tym czasie sklep musi sprawdzić magazyn, porozumieć się z bankiem i dopilnować, żeby zamówienie, stan magazynu i płatność się ze sobą zgadzały. Zajmuje się tym system, który zbudowałem w tym projekcie.",
+    "System składa się z trzech osobnych programów, nazywanych usługami. Jeden zajmuje się zamówieniami, drugi magazynem, a trzeci płatnościami. Usługi przekazują sobie wiadomości, a te czekają na odbiór, gdy jedna z usług na chwilę przestanie działać. Projekt pokazuje, jak zbudować i przetestować system podzielony w ten sposób, a płatności są w nim symulowane."
+  ],
+  "responsibility": "Podzieliłem system na trzy usługi i określiłem zasady obsługi zamówień. Przygotowałem też wspólne testy dla dwóch wersji usługi magazynu i zmierzyłem wydajność.",
+  "problem": "Jedno zamówienie wymaga kilku kroków w osobnych usługach, a każdy z tych kroków może się nie udać. Klient nie powinien płacić za towar, którego nie dostanie, a sklep nie powinien sprzedać więcej sztuk, niż ma. Gdy płatność się nie uda, system cofa wcześniejsze kroki. Projekt pokazuje też, jak w działającym sklepie zastąpić jedną z usług wersją napisaną w innym języku programowania.",
   "decisions": [
     {
       "title": "Pieniądze pobrane po czasie wracają do klienta",

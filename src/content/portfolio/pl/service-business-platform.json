@@ -1,6 +1,10 @@
 {
-  "responsibility": "Projektowanie funkcji, architektura, frontend w React i Next.js, osobne API, PostgreSQL, subskrypcje Stripe, wdrożenia i utrzymanie.",
-  "problem": "Nailfolio pomaga stylistkom utrzymać kontakt z klientkami między wizytami. Stylistka publikuje zdjęcia prac i udostępnia w salonie kod QR do swojego profilu. Klientka wysyła stylistce prośbę o połączenie kont i od razu może do niej napisać. Gdy stylistka przyjmie prośbę, klientka ogląda pełną galerię i zapisuje z niej wzory. Stylistka ma w karcie klientki historię wizyt, zdjęcia efektów i notatki.",
+  "introduction": [
+    "Stylistka paznokci zwykle pokazuje swoje prace w mediach społecznościowych, a z klientkami umawia się w wiadomościach prywatnych. W Nailfolio ma jedno miejsce na galerię, rozmowy i informacje o klientkach. Publikuje zdjęcia prac, a w salonie udostępnia kod QR, który prowadzi do jej profilu.",
+    "Klientka otwiera profil, wysyła prośbę o połączenie kont i od razu może napisać do stylistki. Gdy stylistka przyjmie prośbę, klientka ogląda pełną galerię i zapisuje w niej wzory, które chciałaby mieć na paznokciach. Stylistka widzi z kolei kartę klientki z historią wizyt, zdjęciami gotowych paznokci i notatkami."
+  ],
+  "responsibility": "Projektuję funkcje i architekturę aplikacji. Odpowiadam za frontend w React i Next.js, osobne API, bazę danych PostgreSQL i subskrypcje w Stripe, a także za wdrożenia i utrzymanie.",
+  "problem": "Między wizytami kontakt z klientką łatwo się urywa, a zdjęcia i ustalenia zostają rozrzucone po różnych rozmowach. W Nailfolio stylistka przed kolejną wizytą sprawdza w karcie klientki, co robiła jej ostatnio i co sobie o niej zapisała.",
   "decisions": [
     {
       "title": "Limit klientek przy równoczesnym przyjmowaniu próśb",

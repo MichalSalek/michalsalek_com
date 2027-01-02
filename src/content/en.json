@@ -9,7 +9,7 @@
     "talk": "Discuss working together",
     "ask": "Tell us about your project",
     "general": "General question",
-    "contactIntro": "**We reply within one day.** Contact us about a project, technical collaboration or hiring. You do not need a finished specification to start the conversation.",
+    "contactIntro": "**We reply within one day.** Contact us about a project, technical collaboration or contract work (B2B). You do not need a finished specification to start the conversation.",
     "email": "Your email",
     "name": "Your name (optional)",
     "subject": "Subject",
@@ -149,7 +149,7 @@
     },
     "/contact/": {
       "title": "Contact",
-      "description": "Contact Atomic Concept about a project, technical collaboration or hiring. We reply within one day."
+      "description": "Contact Atomic Concept about a project, technical collaboration or contract work (B2B). We reply within one day."
     },
     "/sitemap/": {
       "title": "Sitemap",

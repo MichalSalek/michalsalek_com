@@ -14,7 +14,7 @@ import styles from './portfolio.module.css';
 
 const coverSizes = '(max-width: 899px) calc(100vw - 48px), (max-width: 1199px) 62vw, 752px';
 
-/** One project: product and responsibility first, then the problem, technical decisions and current state. */
+/** One project: what it is and how it is used, then the problem, his part, technical decisions and current state. */
 export function ProjectPage({project, title}: {project: ProjectPageContent; title: string}) {
     const {locale, path} = useLocale();
     const labels = portfolioMessages[locale];
@@ -26,15 +26,26 @@ export function ProjectPage({project, title}: {project: ProjectPageContent; titl
                     <p className={styles.kind}>{labels.kinds[project.kind]}</p>
                 </div>
                 <p className={styles.lead}>{project.product}</p>
-                <p><strong>{labels.scope}:</strong> {project.responsibility}</p>
                 {project.links.length > 0 && <div className={styles.links}><ProjectLinks links={project.links} title={title}/></div>}
             </header>
             <div className={styles.body}>
                 {project.film ? <ProjectFilm cover asset={project.artwork} film={project.film} sizes={coverSizes}/> : <ProjectArtwork asset={project.artwork} sizes={coverSizes} priority cover/>}
-                <Technologies names={project.technologies} label/>
-                <section aria-labelledby="context">
+                <section aria-labelledby="about">
+                    <h2 id="about">{labels.about}</h2>
+                    {project.introduction.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                </section>
+                {project.steps && <section aria-labelledby="usage">
+                    <h2 id="usage">{labels.steps}</h2>
+                    <ol className={styles.steps}>{project.steps.map(step => <li key={step}>{step}</li>)}</ol>
+                </section>}
+                {project.problem && <section aria-labelledby="context">
                     <h2 id="context">{labels.problem}</h2>
                     <p>{project.problem}</p>
+                </section>}
+                <section aria-labelledby="role">
+                    <h2 id="role">{labels.role}</h2>
+                    <p>{project.responsibility}</p>
+                    <Technologies names={project.technologies} label/>
                 </section>
                 <section aria-labelledby="engineering">
                     <h2 id="engineering">{labels.decisions}</h2>

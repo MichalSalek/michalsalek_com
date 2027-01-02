@@ -1,3 +1,5 @@
+Ten artykuł jest dla właścicieli firm, którzy chcą zamówić własną aplikację, na przykład do przyjmowania zleceń albo rezerwacji, i nie wiedzą, od czego zacząć rozmowę z wykonawcą. Pokazuję, co warto przygotować wcześniej, o co zapytać i jak porównać dwie oferty. Dzięki temu łatwiej dostać wycenę, która obejmuje to, czego firma naprawdę potrzebuje.
+
 > **W skrócie:** przed rozmową z wykonawcą nie potrzebujesz specyfikacji. Wystarczy opis jednego procesu, trzy prawdziwe zlecenia i odpowiedź na pytanie, po czym poznasz, że aplikacja działa. Oferty porównuj według tego, co obejmują, i zapytaj, co stanie się podczas awarii.
 
 Rozmowa o aplikacji często zaczyna się od listy funkcji: logowanie, panel, powiadomienia, raporty. Z takiej listy trudno cokolwiek wycenić, bo nie mówi, kto i po co będzie z tego korzystał. Poniżej opisuję, co możesz przygotować sam w jedno popołudnie.

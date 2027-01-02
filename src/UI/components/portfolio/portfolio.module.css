@@ -46,9 +46,11 @@
 .opening h1 { overflow-wrap: break-word; margin: 0 0 var(--space-1); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.12; letter-spacing: -.025em; }
 .lead { font-size: 1.125rem; line-height: 1.55; }
 .body { display: grid; gap: var(--space-5); min-width: 0; }
-.body > .technologies { margin-top: calc(var(--space-2) - var(--space-5)); }
+.body section .technologies { margin-top: var(--space-2); }
 .body h2 { margin-bottom: var(--space-2); }
-.body section p { max-width: 68ch; }
+.body section p, .steps { max-width: 68ch; }
+.steps { margin: 0; padding-left: 1.5em; display: grid; gap: var(--space-1); }
+.body section p + p { margin-top: var(--space-2); }
 .decision + .decision { margin-top: var(--space-4); }
 .decision h3 { margin: 0 0 var(--space-1); font-size: 1.1875rem; line-height: 1.35; }
 .code { display: flex; flex-wrap: wrap; column-gap: var(--space-3); padding: 0; list-style: none; }
@@ -76,7 +78,6 @@
   .opening > :not(.projectTitle) { order: 2; }
   .body > figure { order: 1; }
   .body > :not(figure) { order: 3; }
-  .body > .technologies { margin-top: 0; }
   .body > section { margin-top: var(--space-3); }
 }
 @media (max-width: 699px) {
