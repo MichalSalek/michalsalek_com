@@ -122,7 +122,7 @@ for (const locale of site.locales) {
         await figure.getByRole('button').click();
         await expect(figure.getByRole('alert')).toBeVisible();
         await page.unroute('**/*.mp4');
-        await figure.getByRole('button').click();
+        await figure.getByRole('alert').getByRole('button').click();
         await expect.poll(() => figure.locator('video').evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0.2);
     });
 
@@ -139,8 +139,8 @@ for (const locale of site.locales) {
 
     test(`${locale}: portfolio pages stay short on a phone`, async ({page}) => {
         // DECISION: The list keeps its length from before the redesign, plus 100px for the fourth repository and 300px for the order platform, and 545px for its film among the featured projects, all added by the owner; project pages stay under two thirds of theirs,
-        // with 400px more for a page with one figure borrowed from an article (the owner asked for more to look at).
-        for (const [path, limit] of [['/portfolio/', 8400], ...portfolioProjects.map(project => [portfolioPath(project), ['service-business-platform', 'ai-shopping-assistant'].includes(project.id) ? 6600 : 6200])] as [string, number][]) {
+        // with 400px more for a page with one figure borrowed from an article (the owner asked for more to look at) and 50px for the fifth project in the footer.
+        for (const [path, limit] of [['/portfolio/', 8400], ...portfolioProjects.map(project => [portfolioPath(project), ['service-business-platform', 'ai-shopping-assistant'].includes(project.id) ? 6650 : 6250])] as [string, number][]) {
             await open(page, localePath(locale, path), 390, 844);
             expect(await page.evaluate(() => document.documentElement.scrollHeight), path).toBeLessThanOrEqual(limit);
         }
