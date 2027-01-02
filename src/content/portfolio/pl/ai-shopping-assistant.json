@@ -1,5 +1,5 @@
 {
-  "responsibility": "Agent AI wywołujący funkcje sklepu, wyszukiwanie, koszyk, testy i wdrożenie. Wygląd sklepu oparłem na publicznym repozytorium dilums/kimi-k3-ecommerce-storefront, z którego pochodzi też część zdjęć.",
+  "responsibility": "Agent AI wywołujący funkcje sklepu, wyszukiwanie, koszyk, testy i wdrożenie. Pracę nad wyglądem zacząłem od publicznego repozytorium dilums/kimi-k3-ecommerce-storefront, z którego pochodzi też część zdjęć.",
   "problem": "Model językowy dobrze rozumie, o co pyta klient, ale potrafi zmyślić cenę albo dodać do koszyka coś, o co nikt nie prosił. W tym sklepie model ustala, czego klient potrzebuje, i układa odpowiedź. Ceny, źródła i każdą zmianę koszyka sprawdza kod aplikacji.",
   "decisions": [
     {

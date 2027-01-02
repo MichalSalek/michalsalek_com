@@ -494,7 +494,7 @@
       "pl": "Rozmowa z asystentem sklepu: prośba o coś do porannej kawy, do 40 euro, i znaleziony zaparzacz z ceną",
       "en": "A chat with the store assistant: a shopper asks for something for morning coffee, up to 40 euros, and gets a matching coffee dripper with its price"
     },
-    "notes": "Captured from the public demo with sample products. The phone crop leaves out the collection counters above the product."
+    "notes": "Captured from the public demo with sample products. Captured again on 2027-01-02 after the store got its new look."
   },
   {
     "id": "demo-shop-conversation",
@@ -502,20 +502,20 @@
     "source": "demos/shop-conversation-en-desktop.png",
     "localizedSources": {
       "en": "demos/shop-conversation-en-desktop.png",
-      "pl": "demos/shop-conversation-pl-desktop.png"
+      "pl": "demos/shop-conversation-en-desktop.png"
     },
     "mobileSources": {
       "en": "demos/shop-conversation-en-mobile.png",
-      "pl": "demos/shop-conversation-pl-mobile.png"
+      "pl": "demos/shop-conversation-en-mobile.png"
     },
     "origin": "application-demo",
     "credit": null,
     "webpQuality": 90,
     "alt": {
-      "pl": "Rozmowa z asystentem sklepu: pytanie, czy wełniany koc kurczy się w praniu, i odpowiedź z cytatem z poradnika sklepu i linkiem do źródła",
-      "en": "A chat with the store assistant: a shopper asks whether a wool throw shrinks in the wash and gets an answer with a quote from the store guide and a link to the source"
+      "pl": "Strona główna sklepu Aurelle: klient prosi o urządzenie balkonu dla dwóch osób do 250 euro, a asystent proponuje stolik, dwa krzesła i lampę za 206 euro",
+      "en": "The Aurelle store homepage: a shopper asks to furnish a balcony for two for up to 250 euros, and the assistant suggests a table, two chairs and a lantern for 206 euros"
     },
-    "notes": "Captured from the public demo on 2027-01-02. Only the question, the answer and its source; the product card below is left out."
+    "notes": "Captured from the public demo on 2027-01-02. The store interface is in English, so both languages use the same picture; the phone crop shows the suggested set and its total."
   },
   {
     "id": "demo-order-steps",
