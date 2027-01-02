@@ -22,8 +22,8 @@
       ]
     },
     {
-      "title": "78 test conversations check the assistant’s answers",
-      "text": "The test set consists of 78 whole conversations in Polish and English, and the most important ones are repeated three times. In each one, code checks the products, prices, language, sources and cart contents. In the test on 2 January 2027 with the Muse Ember 1.1 model, all 112 conversations, including repeats, ended correctly. The public demo runs on the GPT-OSS 120B model.",
+      "title": "80 test conversations check the assistant’s answers",
+      "text": "The test set consists of 80 whole conversations in Polish and English, and the most important ones are repeated three times. In each one, code checks the products, prices, language, sources and cart contents. In the test on 2 January 2027 with the Muse Ember 1.1 model, 113 of 114 conversations, including repeats, ended correctly. In the other one, the shopper asked to compare mugs with a carafe, and the assistant added a travel mug to the comparison. The public demo runs on the GPT-OSS 120B model.",
       "code": [
         "evals/agent/conversations.ts",
         "evals/results/agent-meta-low.json"

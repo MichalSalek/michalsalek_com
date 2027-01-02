@@ -22,8 +22,8 @@
       ]
     },
     {
-      "title": "Odpowiedzi asystenta sprawdza 78 testowych rozmów",
-      "text": "Zestaw testowy to 78 całych rozmów po polsku i angielsku, a najważniejsze z nich są powtarzane trzy razy. Kod sprawdza w nich produkty, ceny, język, źródła i zawartość koszyka. W pomiarze z 2 stycznia 2027 roku na modelu Muse Ember 1.1 wszystkie 112 rozmów, licząc z powtórzeniami, zakończyło się poprawnie. Publiczne demo działa na modelu GPT-OSS 120B.",
+      "title": "Odpowiedzi asystenta sprawdza 80 testowych rozmów",
+      "text": "Zestaw testowy to 80 całych rozmów po polsku i angielsku, a najważniejsze z nich są powtarzane trzy razy. Kod sprawdza w nich produkty, ceny, język, źródła i zawartość koszyka. W pomiarze z 2 stycznia 2027 roku na modelu Muse Ember 1.1 poprawnie zakończyło się 113 ze 114 rozmów, licząc z powtórzeniami. W jednej klient prosił o porównanie kubków z karafką, a asystent dołożył do niego kubek podróżny. Publiczne demo działa na modelu GPT-OSS 120B.",
       "code": [
         "evals/agent/conversations.ts",
         "evals/results/agent-meta-low.json"

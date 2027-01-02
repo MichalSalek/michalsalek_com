@@ -31,20 +31,20 @@ export const portfolioProjects = [
         services: ['/software/ai-automation/', '/software/fullstack/'],
         technologies: ['TypeScript', 'Next.js', 'React', 'Vercel AI SDK', 'LanceDB', 'Zod', 'Docker', 'Playwright'],
         links: [{kind: 'demo', href: 'https://ecommerce-agent.michalsalek.com/chat'}, {kind: 'code', href: 'https://github.com/MichalSalek/ecommerce-agent-ai'}],
-        repository: {url: 'https://github.com/MichalSalek/ecommerce-agent-ai', commit: 'dc272203724a67afbfbf29532d72f19e64b0a6c1'},
+        repository: {url: 'https://github.com/MichalSalek/ecommerce-agent-ai', commit: '4a1753586cd268fe58a1861abf583df34880ab7f'},
         pl: {
             short: 'Sklep z asystentem AI',
             title: 'Sklep z asystentem zakupowym AI',
             product: 'Klient pisze po polsku lub angielsku, czego szuka albo co chce wiedzieć. Asystent znajduje i porównuje produkty, odpowiada na podstawie poradników sklepu, podając źródło, i na prośbę klienta dodaje produkty do koszyka.',
             scope: 'Agent AI wywołujący funkcje sklepu, wyszukiwanie wektorowe, koszyk, testy i wdrożenie.',
-            description: 'Sklep demonstracyjny z asystentem AI, który podaje źródła odpowiedzi. Ceny i koszyk sprawdza kod, a działanie asystenta 78 testowych rozmów. Demo i kod.',
+            description: 'Sklep demonstracyjny z asystentem AI, który podaje źródła odpowiedzi. Ceny i koszyk sprawdza kod, a działanie asystenta 80 testowych rozmów. Demo i kod.',
         },
         en: {
             short: 'Store with an AI assistant',
             title: 'Store with an AI shopping assistant',
             product: 'Shoppers write in Polish or English what they are looking for or want to know. The assistant finds and compares products, answers questions from the store guides, citing the source, and adds products to the cart on request.',
             scope: 'Vector search, the cart, tests, deployment and the AI agent that calls store functions.',
-            description: 'A demo store with an AI assistant that names its sources. Code checks prices and the cart, and 78 test conversations check the assistant. Live demo and code.',
+            description: 'A demo store with an AI assistant that names its sources. Code checks prices and the cart, and 80 test conversations check the assistant. Live demo and code.',
         },
     },
     {
