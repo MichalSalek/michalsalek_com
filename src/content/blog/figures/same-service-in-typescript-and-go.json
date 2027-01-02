@@ -8,8 +8,8 @@
     "items": [
       {
         "value": {
-          "pl": "3,9×",
-          "en": "3.9×"
+          "pl": "3,6×",
+          "en": "3.6×"
         },
         "label": {
           "pl": "więcej zamówień na sekundę obsługuje wersja w Go",
@@ -87,8 +87,8 @@
       "en": "The cost of the same work in two versions"
     },
     "caption": {
-      "pl": "Mediana z pięciu przebiegów, 23 grudnia 2026.",
-      "en": "Median of five runs, 23 December 2026."
+      "pl": "Mediana z pięciu przebiegów, 2 stycznia 2027.",
+      "en": "Median of five runs, 2 January 2027."
     },
     "groups": [
       {
@@ -99,15 +99,15 @@
         "bars": [
           {
             "label": "TypeScript",
-            "value": 393,
-            "text": "393"
+            "value": 438,
+            "text": "438"
           },
           {
             "label": "Go",
-            "value": 1538,
+            "value": 1561,
             "text": {
-              "pl": "1538",
-              "en": "1,538"
+              "pl": "1561",
+              "en": "1,561"
             },
             "tone": "accent"
           }
@@ -121,18 +121,18 @@
         "bars": [
           {
             "label": "TypeScript",
-            "value": 2.06,
+            "value": 1.87,
             "text": {
-              "pl": "2,06 ms",
-              "en": "2.06 ms"
+              "pl": "1,87 ms",
+              "en": "1.87 ms"
             }
           },
           {
             "label": "Go",
-            "value": 0.64,
+            "value": 0.63,
             "text": {
-              "pl": "0,64 ms",
-              "en": "0.64 ms"
+              "pl": "0,63 ms",
+              "en": "0.63 ms"
             },
             "tone": "accent"
           }
@@ -146,8 +146,8 @@
         "bars": [
           {
             "label": "TypeScript",
-            "value": 117,
-            "text": "117 MiB"
+            "value": 120,
+            "text": "120 MiB"
           },
           {
             "label": "Go",
@@ -247,8 +247,8 @@
               "pl": "TypeScript, po",
               "en": "TypeScript, after"
             },
-            "value": 16,
-            "text": "16 ms"
+            "value": 17,
+            "text": "17 ms"
           },
           {
             "label": {
@@ -274,7 +274,7 @@
           "pl": "Czas procesora na zamówienie",
           "en": "CPU time per order"
         },
-        "max": 3,
+        "max": 3.1,
         "bars": [
           {
             "label": {
@@ -292,10 +292,10 @@
               "pl": "TypeScript, po",
               "en": "TypeScript, after"
             },
-            "value": 3,
+            "value": 3.1,
             "text": {
-              "pl": "3,00 ms",
-              "en": "3.00 ms"
+              "pl": "3,10 ms",
+              "en": "3.10 ms"
             }
           },
           {
@@ -314,10 +314,10 @@
               "pl": "Go, po",
               "en": "Go, after"
             },
-            "value": 2.24,
+            "value": 2.27,
             "text": {
-              "pl": "2,24 ms",
-              "en": "2.24 ms"
+              "pl": "2,27 ms",
+              "en": "2.27 ms"
             },
             "tone": "accent"
           }

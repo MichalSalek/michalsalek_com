@@ -1,4 +1,4 @@
-> **In short:** the same inventory service handles almost four times as many orders a second in Go as in TypeScript, with a fifth of the memory. As long as both keep up, a shopper will not notice the difference. The biggest part of the work was finding out what the original guaranteed although nobody had written it down.
+> **In short:** the same inventory service handles more than three and a half times as many orders a second in Go as in TypeScript, with a fifth of the memory. As long as both keep up, a shopper will not notice the difference. The biggest part of the work was finding out what the original guaranteed although nobody had written it down.
 
 [[figure:numbers]]
 
@@ -18,22 +18,22 @@ Here is how the two versions perform below the CPU limit, at 200 orders and 1,00
 
 | Measurement | TypeScript | Go |
 |---|---:|---:|
-| Half of the answers faster than | 16 ms | 4 ms |
-| 99% of the answers faster than | 32 ms | 11 ms |
-| Half of stock level reads faster than | 1.0 ms | 0.8 ms |
-| Memory when idle | 82 MiB | 5 MiB |
-| From start-up to first answer | 1,548 ms | 287 ms |
-| Image size | 444 MB | 31 MB |
+| Half of the answers faster than | 17 ms | 4 ms |
+| 99% of the answers faster than | 31 ms | 11 ms |
+| Half of stock level reads faster than | 0.9 ms | 0.8 ms |
+| Memory when idle | 82 MiB | 6 MiB |
+| From start-up to first answer | 1,614 ms | 342 ms |
+| Image size | 373 MB | 30 MB |
 
 ## When the difference turns into money
 
-A shopper cannot tell 16 ms from 4 ms. The difference matters when a service reaches its CPU limit, because it then decides how many instances you pay for. If instances share the traffic equally, the one-CPU measurement gives this estimate:
+A shopper cannot tell 17 ms from 4 ms. The difference matters when a service reaches its CPU limit, because it then decides how many instances you pay for. If instances share the traffic equally, the one-CPU measurement gives this estimate:
 
 | Peak traffic | TypeScript instances | Go instances |
 |---|---:|---:|
 | 100 orders a second | 1 | 1 |
 | 1,000 orders a second | 3 | 1 |
-| 2,000 orders a second | 6 | 2 |
+| 2,000 orders a second | 5 | 2 |
 
 A hundred orders a second for a whole day is more than eight million orders. Most shops will never see such traffic, so what matters more is which tools their team works faster and more reliably with.
 

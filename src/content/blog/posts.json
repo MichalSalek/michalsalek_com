@@ -34,7 +34,7 @@
   {
     "slug": "same-service-in-typescript-and-go",
     "publishedAt": "2026-12-24",
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2027-01-02",
     "featured": false,
     "contactTopic": "backend",
     "projects": [],
@@ -46,11 +46,11 @@
     "preview": "results",
     "highlight": {
       "pl": {
-        "value": "3,9×",
+        "value": "3,6×",
         "label": "więcej zamówień na sekundę obsługuje ta sama usługa napisana w Go"
       },
       "en": {
-        "value": "3.9×",
+        "value": "3.6×",
         "label": "as many orders a second are handled by the same service written in Go"
       }
     },

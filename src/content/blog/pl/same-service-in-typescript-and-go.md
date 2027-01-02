@@ -1,4 +1,4 @@
-> **W skrócie:** ta sama usługa magazynowa w Go obsługuje prawie cztery razy więcej zamówień na sekundę niż w TypeScripcie i zużywa jedną piątą pamięci. Dopóki obie nadążają, kupujący nie zauważy różnicy. Najwięcej pracy zajęło ustalenie, co oryginał gwarantował, choć nikt tego nie zapisał.
+> **W skrócie:** ta sama usługa magazynowa w Go obsługuje ponad trzy i pół raza więcej zamówień na sekundę niż w TypeScripcie i zużywa jedną piątą pamięci. Dopóki obie nadążają, kupujący nie zauważy różnicy. Najwięcej pracy zajęło ustalenie, co oryginał gwarantował, choć nikt tego nie zapisał.
 
 [[figure:numbers]]
 
@@ -18,22 +18,22 @@ Tak wypadają obie wersje poniżej limitu procesora, przy 200 zamówieniach i 10
 
 | Pomiar | TypeScript | Go |
 |---|---:|---:|
-| Połowa odpowiedzi trwa krócej niż | 16 ms | 4 ms |
-| 99% odpowiedzi trwa krócej niż | 32 ms | 11 ms |
-| Połowa odczytów stanu magazynu trwa krócej niż | 1,0 ms | 0,8 ms |
-| Pamięć w spoczynku | 82 MiB | 5 MiB |
-| Od uruchomienia do pierwszej odpowiedzi | 1548 ms | 287 ms |
-| Rozmiar obrazu | 444 MB | 31 MB |
+| Połowa odpowiedzi trwa krócej niż | 17 ms | 4 ms |
+| 99% odpowiedzi trwa krócej niż | 31 ms | 11 ms |
+| Połowa odczytów stanu magazynu trwa krócej niż | 0,9 ms | 0,8 ms |
+| Pamięć w spoczynku | 82 MiB | 6 MiB |
+| Od uruchomienia do pierwszej odpowiedzi | 1614 ms | 342 ms |
+| Rozmiar obrazu | 373 MB | 30 MB |
 
 ## Kiedy ta różnica przekłada się na pieniądze
 
-Kupujący nie odróżni 16 ms od 4 ms. Różnica ma znaczenie, gdy usługa dochodzi do limitu procesora, bo wtedy decyduje o liczbie instancji, za które płacisz. Z pomiaru dla jednego procesora wynika taki rachunek, jeśli instancje dzielą się ruchem po równo:
+Kupujący nie odróżni 17 ms od 4 ms. Różnica ma znaczenie, gdy usługa dochodzi do limitu procesora, bo wtedy decyduje o liczbie instancji, za które płacisz. Z pomiaru dla jednego procesora wynika taki rachunek, jeśli instancje dzielą się ruchem po równo:
 
 | Ruch w szczycie | Instancje w TypeScripcie | Instancje w Go |
 |---|---:|---:|
 | 100 zamówień na sekundę | 1 | 1 |
 | 1000 zamówień na sekundę | 3 | 1 |
-| 2000 zamówień na sekundę | 6 | 2 |
+| 2000 zamówień na sekundę | 5 | 2 |
 
 Sto zamówień na sekundę przez całą dobę to ponad osiem milionów zamówień. Większość sklepów nigdy nie zobaczy takiego ruchu, więc ważniejsze jest dla nich, w czym zespół pracuje szybciej i pewniej.
 
