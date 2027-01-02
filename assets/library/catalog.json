@@ -502,8 +502,8 @@
     "credit": null,
     "webpQuality": 90,
     "alt": {
-      "pl": "Rozmowa z asystentem sklepu: prośba o coś do porannej kawy, do 40 euro, i znaleziony zaparzacz z ceną",
-      "en": "A chat with the store assistant: a shopper asks for something for morning coffee, up to 40 euros, and gets a matching coffee dripper with its price"
+      "pl": "Rozmowa z asystentem sklepu: prośba o coś do porannej kawy, do 40 euro, i znalezione produkty z cenami",
+      "en": "A chat with the store assistant: a shopper asks for something for morning coffee, up to 40 euros, and gets matching products with their prices"
     },
     "notes": "Captured from the public demo with sample products. Captured again on 2027-01-02 after the store got its new look."
   },

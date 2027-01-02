@@ -1,6 +1,6 @@
 {
   "introduction": [
-    "In a typical online store, shoppers browse categories, set filters and compare products themselves. Here they can simply write what they need, for example “furnish a balcony for two people, up to €250”. The assistant then picks products from the store’s range and says what they cost together.",
+    "In a typical online store, shoppers browse categories, set filters and compare products themselves. Here they only have to write what they need and how much they want to spend. The assistant suggests products and explains why it chose each of them. Shoppers can then ask it to swap one for something cheaper or to add the whole set to the cart.",
     "The assistant can also answer a question about something the shopper already has at home, such as how to wash a wool throw. The assistant looks for the answer in the store’s guides and shows which one it used. The store is called Aurelle, and its home products are made up. Anyone can try it, and shopping ends at the cart."
   ],
   "responsibility": "I built the search, the cart and the AI agent that calls the store’s functions. I also prepared the tests and deployed the store. I based the initial design on the public repository dilums/kimi-k3-ecommerce-storefront, which is also the source of some of the photos.",
@@ -8,7 +8,7 @@
   "decisions": [
     {
       "title": "The application checks prices and quotes",
-      "text": "Where a price belongs, the model writes a placeholder, and the application fills in the amount from the catalogue. When a shopper asks, for example, whether a wool throw will shrink in the wash, the model has to quote the store’s guide. The application checks that the passage is really there and shows it under the answer with a link. If no guide covers the question, the assistant says that it does not know.",
+      "text": "Where a price belongs, the model writes a placeholder, and the application fills in the amount from the catalogue. It also checks that every product in a set is in stock and that the total fits the shopper’s budget. If not, it sends the proposal back to the model to be corrected. When a shopper asks, for example, whether a wool throw will shrink in the wash, the model has to quote the store’s guide. The application checks that the passage is really there and shows it under the answer with a link. If no guide covers the question, the assistant says that it does not know.",
       "figure": "ai-shopping-assistant-without-invented-prices/placeholders",
       "code": [
         "src/application/chat/answers/presentation-validation.ts",
@@ -26,11 +26,11 @@
       ]
     },
     {
-      "title": "80 test conversations check the assistant’s answers",
+      "title": "95 test conversations check the assistant’s answers",
       "text": "These are whole conversations in Polish and English, from a question about a product to the contents of the cart. A program checks that the products, prices, language and sources are right. This is how I find mistakes that are easy to miss. In one conversation, the shopper asked to compare mugs with a carafe, and the assistant added a travel mug to the comparison.",
       "code": [
         "evals/agent/conversations.ts",
-        "evals/results/agent-meta-low.json"
+        "evals/results/agent-meta-medium.json"
       ]
     }
   ],

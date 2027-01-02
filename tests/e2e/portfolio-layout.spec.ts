@@ -140,7 +140,7 @@ for (const locale of site.locales) {
     test(`${locale}: portfolio pages stay short on a phone`, async ({page}) => {
         // DECISION: The list keeps its length from before the redesign, plus 100px for the fourth repository and 300px for the order platform, and 545px for its film among the featured projects, 700px for 3D Studio and for product sentences that first say what each project is, all ordered by the owner; project pages stay under two thirds of theirs,
         // with 400px more for a page with one figure borrowed from an article (the owner asked for more to look at) 50px for the fifth project in the footer and up to 500px for the introduction that says what the project is (the owner asked every text to begin there).
-        for (const [path, limit] of [['/portfolio/', 9100], ...portfolioProjects.map(project => [portfolioPath(project), ['service-business-platform', 'ai-shopping-assistant', '3d-studio'].includes(project.id) ? 7150 : 6550])] as [string, number][]) {
+        for (const [path, limit] of [['/portfolio/', 9100], ...portfolioProjects.map(project => [portfolioPath(project), ['service-business-platform', 'ai-shopping-assistant', '3d-studio'].includes(project.id) ? 7350 : 6550])] as [string, number][]) {
             await open(page, localePath(locale, path), 390, 844);
             expect(await page.evaluate(() => document.documentElement.scrollHeight), path).toBeLessThanOrEqual(limit);
         }

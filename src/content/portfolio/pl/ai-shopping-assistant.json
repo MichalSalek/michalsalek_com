@@ -1,6 +1,6 @@
 {
   "introduction": [
-    "W zwykłym sklepie internetowym klient przegląda kategorie, ustawia filtry i sam porównuje produkty. Tutaj może po prostu napisać, czego potrzebuje, na przykład „urządź balkon dla dwóch osób do 250 euro”. Asystent dobiera wtedy produkty z oferty sklepu i podaje, ile kosztują razem.",
+    "W zwykłym sklepie internetowym klient przegląda kategorie, ustawia filtry i sam porównuje produkty. Tutaj wystarczy, że napisze, czego potrzebuje i ile chce wydać. Asystent proponuje produkty i przy każdym wyjaśnia, dlaczego go wybrał. Klient może potem poprosić, żeby zamienił jeden z nich na tańszy albo dodał cały zestaw do koszyka.",
     "Asystenta można też zapytać o produkt, który klient ma już w domu, na przykład o to, jak prać wełniany koc. Asystent szuka odpowiedzi w poradnikach sklepu i pokazuje, z którego skorzystał. Sklep nazywa się Aurelle i ma w ofercie wymyślone produkty do domu. Każdy może go wypróbować, a zakupy kończą się na koszyku."
   ],
   "responsibility": "Zbudowałem wyszukiwanie, koszyk i agenta AI, który wywołuje funkcje sklepu. Przygotowałem też testy i wdrożyłem sklep. Pracę nad wyglądem zacząłem od publicznego repozytorium dilums/kimi-k3-ecommerce-storefront, z którego pochodzi też część zdjęć.",
@@ -8,7 +8,7 @@
   "decisions": [
     {
       "title": "Ceny i cytaty sprawdza aplikacja",
-      "text": "W miejscu ceny model wpisuje znacznik, a aplikacja zastępuje go kwotą z katalogu. Gdy klient pyta na przykład, czy wełniany koc skurczy się w praniu, model musi zacytować poradnik sklepu. Aplikacja sprawdza, czy taki fragment naprawdę w nim jest, i pokazuje go pod odpowiedzią razem z linkiem. Jeśli żaden poradnik nie zawiera odpowiedzi, asystent mówi, że jej nie zna.",
+      "text": "W miejscu ceny model wpisuje znacznik, a aplikacja zastępuje go kwotą z katalogu. Sprawdza też, czy wszystkie produkty z zestawu są dostępne i czy ich suma mieści się w budżecie klienta. Jeśli nie, odsyła propozycję modelowi do poprawy. Gdy klient pyta na przykład, czy wełniany koc skurczy się w praniu, model musi zacytować poradnik sklepu. Aplikacja sprawdza, czy taki fragment naprawdę w nim jest, i pokazuje go pod odpowiedzią razem z linkiem. Jeśli żaden poradnik nie zawiera odpowiedzi, asystent mówi, że jej nie zna.",
       "figure": "ai-shopping-assistant-without-invented-prices/placeholders",
       "code": [
         "src/application/chat/answers/presentation-validation.ts",
@@ -26,11 +26,11 @@
       ]
     },
     {
-      "title": "Odpowiedzi asystenta sprawdza 80 testowych rozmów",
+      "title": "Odpowiedzi asystenta sprawdza 95 testowych rozmów",
       "text": "To całe rozmowy po polsku i angielsku, od pytania o produkt po zawartość koszyka. Program sprawdza w nich, czy zgadzają się produkty, ceny, język i źródła. Tak znajduję błędy, których nie widać na pierwszy rzut oka. W jednej z rozmów klient prosił o porównanie kubków z karafką, a asystent dołożył do niego kubek podróżny.",
       "code": [
         "evals/agent/conversations.ts",
-        "evals/results/agent-meta-low.json"
+        "evals/results/agent-meta-medium.json"
       ]
     }
   ],
