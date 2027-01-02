@@ -28,6 +28,6 @@ export const owner = {
  * @type {{pl: string, en: string} | null}
  */
 export const availability = {
-    pl: 'od zaraz, B2B lub UoP, zdalnie albo w Krakowie',
-    en: 'immediate. Contract (B2B) or employment. Remote or in Kraków, Poland.',
+    pl: 'od zaraz, współpraca B2B, zdalnie albo w Krakowie',
+    en: 'immediate, contract work (B2B), remote or in Kraków, Poland.',
 };
