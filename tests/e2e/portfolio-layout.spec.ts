@@ -1,5 +1,5 @@
 import {expect, test, type Page} from '@playwright/test';
-import {portfolioPath, portfolioProjects} from '../../src/content/portfolio.mjs';
+import {filmPath, portfolioPath, portfolioProjects} from '../../src/content/portfolio.mjs';
 import {localePath, site} from '../../src/content/site.mjs';
 
 const featured = portfolioProjects.filter(project => project.featured);
@@ -75,6 +75,30 @@ for (const locale of site.locales) {
             expect(await page.locator('main article[data-project] > header').evaluate(element => element.scrollWidth - element.clientWidth), `${project.id}: title fits its column`).toBeLessThanOrEqual(0);
             const source = await loadedSource(page, 'main article[data-project] figure[data-asset] img');
             if (await image.locator('source').count()) expect(source.includes('-mobile-'), source).toBe(width < 700);
+        }
+    });
+
+    for (const [width, shape] of [[1440, 'wide'], [390, 'narrow']] as const) test(`${locale}: a ${shape} film loads only on request and respects reduced motion`, async ({page}) => {
+        const project = portfolioProjects.find(item => item.film)!;
+        const requests: string[] = [];
+        page.on('request', request => { if (request.url().endsWith('.mp4')) requests.push(new URL(request.url()).pathname); });
+        for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+            await page.emulateMedia({reducedMotion});
+            await open(page, localePath(locale, portfolioPath(project)), width, 844);
+            await page.waitForLoadState('networkidle');
+            expect(requests).toEqual([]);
+            const figure = page.locator('main article[data-project] figure[data-asset]');
+            const height = (await figure.boundingBox())!.height;
+            await figure.locator('figcaption a').click();
+            const video = figure.locator('video');
+            await expect(video).toBeFocused();
+            await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.readyState)).toBeGreaterThan(0);
+            expect(new Set(requests)).toEqual(new Set([filmPath(project.film!, locale, shape)]));
+            expect(Math.round(await video.evaluate((element: HTMLVideoElement) => element.duration))).toBe(project.film!.seconds);
+            if (reducedMotion === 'reduce') expect(await video.evaluate((element: HTMLVideoElement) => element.paused && element.currentTime === 0)).toBe(true);
+            else await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0.2);
+            expect(Math.abs((await figure.boundingBox())!.height - height)).toBeLessThan(2);
+            requests.length = 0;
         }
     });
 

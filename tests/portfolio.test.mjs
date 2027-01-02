@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import sharp from 'sharp';
 import { owner, availability } from '../src/content/owner.mjs';
-import { portfolioProjects, openSourceProjects, portfolioMessages, sourceLink, portfolioIndex, portfolioPath, portfolioRoutes, findPortfolioProject, projectsForService } from '../src/content/portfolio.mjs';
+import { portfolioProjects, openSourceProjects, portfolioMessages, filmPath, sourceLink, portfolioIndex, portfolioPath, portfolioRoutes, findPortfolioProject, projectsForService } from '../src/content/portfolio.mjs';
 import { getPageMetadata } from '../src/content/page-metadata.mjs';
 import { keepShortWords, keepShortWordsIn } from '../src/content/typography.mjs';
 import { routes, site, standardRoutes } from '../src/content/site.mjs';
@@ -68,6 +68,13 @@ test('metadata resolver covers portfolio and regular pages and rejects unknown i
         assert.throws(() => getPageMetadata(locale, '/portfolio/nonexistent/', pages), /Missing page metadata/);
     }
     assert.throws(() => getPageMetadata('de', '/portfolio/', {}), /Unknown locale/);
+});
+
+test('project films exist in both languages and shapes and stay small', async () => {
+    for (const project of portfolioProjects) if (project.film) for (const locale of site.locales) for (const shape of ['wide', 'narrow']) {
+        const {size} = await stat(`public${filmPath(project.film, locale, shape)}`);
+        assert(size > 50_000 && size < 800_000, `${project.id} ${locale} ${shape}: ${size} bytes`);
+    }
 });
 
 test('project kind decides confidentiality and public links', () => {

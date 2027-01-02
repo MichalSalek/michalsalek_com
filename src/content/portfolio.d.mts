@@ -7,6 +7,8 @@ export type PortfolioProject = {
     id: string; slug: string; kind: ProjectKind; featured: boolean; contactTopic: string; cover: string;
     publishedAt: string; updatedAt: string; services: PagePath[]; technologies: string[];
     links: ProjectLink[]; repository?: {url: string; commit: string};
+    /** Silent films in public/films named `<name>-<locale>-<wide|narrow>.mp4`; a changed film gets a new name. */
+    film?: {name: string; seconds: number};
 } & Record<Locale, ProjectSummary>;
 /** Localized project details stored in portfolio/<locale>/<id>.json; `code` lists repository paths. */
 export type PortfolioContent = {
@@ -21,9 +23,10 @@ export const portfolioIndex: Record<Locale, {title: string; description: string}
 export const portfolioMessages: Record<Locale, {
     title: string; featured: string; more: string; openSource: string; kinds: Record<ProjectKind, string>;
     links: Record<ProjectLink['kind'] | 'details', string>; availability: string; scope: string; technologies: string; recruitment: string; recruiters: string; services: {question: string; link: string};
-    problem: string; decisions: string; status: string; sources: string; next: string; all: string; selected: string; selectedIntro: string; related: string;
+    problem: string; decisions: string; status: string; sources: string; next: string; all: string; selected: string; selectedIntro: string; related: string; film: string; filmSeconds: string; filmNote: string;
 }>;
 export function portfolioPath(project: Pick<PortfolioProject, 'slug'>): PortfolioPath;
+export function filmPath(film: {name: string}, locale: Locale, shape: 'wide' | 'narrow'): string;
 export function findPortfolioProject(path: string): PortfolioProject | undefined;
 export function projectsForService(locale: Locale, path: PagePath): {path: PortfolioPath; title: string}[];
 export function sourceLink(project: PortfolioProject, path: string): {label: string; href: string};

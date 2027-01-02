@@ -24,6 +24,7 @@ is part of the static export; there is no CMS, database or runtime service.
 | `links` | public destinations: `app`, `demo` or `code` |
 | `repository` | public repository and the full commit SHA that source links point to |
 | `cover` | asset ID in `assets/library/catalog.json` |
+| `film` | optional silent film that replaces the screenshot on request: `public/films/<name>-<locale>-<wide\|narrow>.mp4` with captions in the picture, 16:10 and 4:3; a changed film gets a new name |
 | `services`, `contactTopic` | related service pages and the prefilled contact subject |
 | `product`, `scope` | one sentence about the product and one about his part, used on cards |
 

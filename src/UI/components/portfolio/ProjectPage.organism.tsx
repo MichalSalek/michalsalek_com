@@ -27,7 +27,7 @@ export function ProjectPage({project, title}: {project: ProjectPageContent; titl
                 {project.links.length > 0 && <div className={styles.links}><ProjectLinks links={project.links} title={title}/></div>}
             </header>
             <div className={styles.body}>
-                <ProjectArtwork asset={project.artwork} sizes="(max-width: 899px) calc(100vw - 48px), (max-width: 1199px) 62vw, 752px" priority cover/>
+                <ProjectArtwork asset={project.artwork} sizes="(max-width: 899px) calc(100vw - 48px), (max-width: 1199px) 62vw, 752px" priority cover film={project.film}/>
                 <Technologies names={project.technologies} label/>
                 <section aria-labelledby="context">
                     <h2 id="context">{labels.problem}</h2>

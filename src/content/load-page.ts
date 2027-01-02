@@ -17,7 +17,7 @@ export type Section = {title: string; subtitle: string; paragraphs: string[]; fa
 export type ServiceCard = {path: PagePath; title: string; paragraphs: string[]; artwork: VisualAsset | null};
 export type PortfolioCard = {id: string; path: PagePath; kind: ProjectKind; featured: boolean; title: string; product: string; scope: string; technologies: string[]; links: ProjectLink[]; artwork: VisualAsset};
 export type ProjectPage = Omit<PortfolioContent, 'decisions'> & {
-    id: string; kind: ProjectKind; product: string; technologies: string[]; links: ProjectLink[]; artwork: VisualAsset;
+    id: string; kind: ProjectKind; product: string; technologies: string[]; links: ProjectLink[]; artwork: VisualAsset; film: PortfolioProject['film'] | null;
     decisions: {title: string; text: string; figure: SharedFigure | null; code: {label: string; href: string}[]}[];
     related: {path: PagePath; title: string}[];
     next: {path: PagePath; title: string};
@@ -84,7 +84,7 @@ export async function loadPage(locale: Locale, path: PagePath): Promise<SitePage
         project = {
             id: catalogueEntry.id, kind: catalogueEntry.kind, product: tidy(catalogueEntry[locale].product),
             responsibility: tidy(content.responsibility), problem: tidy(content.problem), status: tidy(content.status),
-            technologies: catalogueEntry.technologies, links: catalogueEntry.links, artwork: portfolioArtwork(catalogueEntry),
+            technologies: catalogueEntry.technologies, links: catalogueEntry.links, artwork: portfolioArtwork(catalogueEntry), film: catalogueEntry.film ?? null,
             decisions: await Promise.all(content.decisions.map(async ({title, text, figure, code = []}) => ({title: tidy(title), text: tidy(text), figure: figure ? await sharedFigure(figure) : null, code: code.map(file => sourceLink(catalogueEntry, file))}))),
             related: catalogueEntry.services.map(pageLink), next: {path: portfolioPath(following), title: tidy(following[locale].title)},
             articles: postsForProject(catalogueEntry.id).map(post => ({path: blogPath(post), title: tidy(post[locale].title)})),
